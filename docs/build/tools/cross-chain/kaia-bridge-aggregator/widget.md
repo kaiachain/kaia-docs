@@ -63,7 +63,7 @@ The widget's height changes as users move through it. The easiest way to keep th
 | `options` | (required) | The URL parameters above. `key` is required. |
 | `url` | `/widget` on the host the script came from | The widget page. Load the script from the QA host to embed the QA widget. |
 | `minHeight` | `560` | The iframe never gets shorter than this, in pixels. |
-| `onMessage` | none | Called with each message from the widget. |
+| `onMessage` | none | Called with each message from the widget. See [Listen for transfer events](#events). |
 
 If you'd rather write the iframe yourself, listen for the widget's height messages. The widget sends `{ type: "widget-resize", height }` only to your page. Check that each message comes from the widget before using it:
 
@@ -80,13 +80,59 @@ If you'd rather write the iframe yourself, listen for the widget's height messag
 </script>
 ```
 
+## 4. Listen for transfer events (optional) {#events}
+
+The widget also tells your page when a transfer moves forward. Use these messages for your own UI or analytics, for example to show a thank-you note or count completed transfers. Like the resize message, they go only to your page's origin.
+
+| Message | When it's sent |
+|---------|----------------|
+| `{ type: "widget-resize", height }` | The widget's height changed. |
+| `{ type: "transfer-sent", kind, adaptorId, fromChainId, toChainId, fromToken, toToken, fromAmount, txHash }` | The user signed and the transaction was sent. `kind` is `"bridge"` or `"swap"`. |
+| `{ type: "claim-ready", adaptorId, fromChainId, toChainId, txHash }` | Wormhole only: the claim can now be made on the destination chain. |
+| `{ type: "transfer-complete", kind, adaptorId, fromChainId, toChainId, txHash, toAmount?, destinationTxHash? }` | The tokens arrived. `toAmount` and `destinationTxHash` are included when known. |
+| `{ type: "transfer-failed", kind, adaptorId, txHash?, reason }` | The transfer failed. `txHash` is missing if nothing was sent. |
+
+`adaptorId` is the provider, `txHash` is the source chain transaction, and amounts are strings in the token's smallest unit (for example `"1000000"` is 1 USDT with 6 decimals).
+
+With the helper script, pass `onMessage`:
+
+```html
+<script>
+  KaiaBridgeWidget.init({
+    container: "#kaia-bridge-widget",
+    options: { key: "kaia_pk_YOUR_KEY" },
+    onMessage: (msg) => {
+      if (msg.type === "transfer-complete") console.log("Arrived", msg.adaptorId, msg.txHash, msg.toAmount);
+      if (msg.type === "transfer-failed") console.log("Failed", msg.reason);
+    },
+  });
+</script>
+```
+
+With your own iframe, add to the listener above, after the same `event.origin` and `event.source` check:
+
+```js
+window.addEventListener("message", (event) => {
+  if (event.origin !== WIDGET_ORIGIN || event.source !== frame.contentWindow) return;
+  const msg = event.data;
+  if (msg?.type === "transfer-sent") console.log("Sent", msg.kind, msg.fromAmount, msg.txHash);
+  if (msg?.type === "transfer-complete") console.log("Arrived", msg.txHash);
+});
+```
+
+These messages are a convenience, not proof of payment. If you need to act on a transfer, for example to credit a user, check the transaction hash on the chain. The chain is the source of truth.
+
 ## What your users see {#what-users-see}
 
-- **Bridge:** pick the source and destination, enter an amount, compare every provider's offer (amount received, fee and time), then sign. The widget asks for any token approval first and follows the transfer until it arrives.
-- **Wormhole routes:** the widget says up front that there are two steps, sending and then claiming on the destination chain, and shows a **Claim** button when the claim is ready. Transfers waiting to be claimed are listed again if the user comes back later.
+- **Bridge:** pick the source and destination, enter an amount, and compare every provider's offer. Each offer shows the amount received, the fee and the time. The offer that delivers the most is labelled **Best Return**, and the quickest is labelled **Fastest**. The offer that delivers the most is selected by default, and the user can pick another. Then the user signs. The widget asks for any token approval first and follows the transfer until it arrives.
+- **Wormhole routes:** a Wormhole transfer needs a second transaction, the claim, on the destination chain. The widget says this up front and shows a **Claim** button when the claim is ready. For the claim, the user needs:
+  - a little of the destination chain's native token for gas, for example BNB on BNB Chain (about $0.01 in our test), and
+  - that chain added in the wallet. The widget asks the wallet to add it and switch to it, and the user approves this in the wallet.
+
+  Transfers waiting to be claimed stay claimable. The user can come back later, and the widget lists them again.
 - **Swaps on Kaia:** when both sides are Kaia, the widget swaps between Kaia tokens.
-- **Earn:** users can deposit USDT on Kaia into SuperEarn. Withdrawals happen on [superearn.io](https://superearn.io/earn/earnusdt).
-- **Wallets:** browser-extension wallets (MetaMask, Rabby, Kaia Wallet and others), and WalletConnect for wallet apps on phones. On a phone with no wallet in the browser, the widget offers **Open in MetaMask** or **Open in Kaia Wallet**.
+- **Earn:** users can deposit USDT on Kaia into SuperEarn. Withdrawals happen on [superearn.io](https://superearn.io/earn/earnusdt). The Earn tab is on by default. To turn it off for your widget key, email [ecosystem@kaia.io](mailto:ecosystem@kaia.io).
+- **Wallets:** browser-extension wallets (MetaMask, Rabby, Kaia Wallet and others), and WalletConnect for wallet apps on phones. On a phone with no wallet in the browser, the widget offers **Open in MetaMask** or **Open in Kaia Wallet**. Some wallets, Kaia Wallet included, need the destination network added before a claim. The widget asks the wallet to add it, and the user approves that in the wallet.
 - **No surprise pop-ups:** opening the page never opens the wallet. A returning user whose wallet is unlocked and already approved your site is reconnected quietly.
 - **Clear outcomes:** after the user signs, the widget confirms the transaction through the wallet and through public chain RPCs. If nothing confirms within 10 minutes, it shows "Sent, but not confirmed yet" with an explorer link, instead of inviting a second send.
 
@@ -102,10 +148,16 @@ If you'd rather write the iframe yourself, listen for the widget's height messag
 | What you see | Likely cause |
 |--------------|--------------|
 | An empty frame, and the browser console mentions `frame-ancestors` | Your page's exact address isn't on your list. Check `https://` against `http://`, `www.`, subdomains and ports. Changes apply within a minute. |
+| An empty frame on an `http://` page | Only QA accepts `http://localhost` addresses. Production and any other `http://` page get the empty frame. See [Test on QA](#test-on-qa). |
 | "This widget isn't available" | The `key` is missing or mistyped, or the widget was turned off for your project. |
 | A chain or token is missing | It isn't in your access settings, or there's no live route to or from Kaia right now. |
-| No offers for an amount | The amount is below the providers' minimums. Try a larger amount. |
+| No offers for an amount | The amount is below the providers' minimums. Each provider has its own minimum, and minimums change. For example, from Kaia our tests saw Rhino.fi quote from about 0.06 USDT, and Layerswap from about 0.2 to 1 USDT depending on the destination. Wormhole has no practical minimum, but the user needs gas to claim. Try a larger amount. |
+| The **Claim** button isn't showing yet | The claim isn't ready. It takes about a minute from Kaia, BNB Chain or Polygon, and about 20 minutes from Ethereum, Arbitrum or Base. The transfer stays claimable, so the user can come back later. |
+| "Claim failed: could not detect network", or the wallet can't reach the chain | The wallet's network entry for the destination chain isn't responding. Remove the network from the wallet and add it again with a working RPC (for BNB Chain, for example `https://bsc-dataseed.binance.org`), switch to it, and click **Claim** again. The transfer stays claimable meanwhile. |
+| The claim fails for lack of gas | The wallet has no native token on the destination chain. Add a little, for example some BNB on BNB Chain, and click **Claim** again. |
 
 ## Test on QA {#test-on-qa}
 
 Use `https://bridge-aggregator-qa.kaia.io/widget?key=…` with a QA widget key, or load `widget-helper.js` from `https://bridge-aggregator-qa.kaia.io`. QA keys and websites are set up separately from production.
+
+The websites you list must use `https://`, for example `https://app.example.com`. For testing on your own computer, QA also accepts `http://localhost` addresses: ask Kaia to add, for example, `http://localhost:3000` to your QA widget's websites. Production never accepts `http://`.
