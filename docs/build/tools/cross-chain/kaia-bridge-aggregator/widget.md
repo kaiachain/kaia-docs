@@ -38,7 +38,7 @@ Browsers show the widget only on the websites you listed. On any other site, the
 | `fromChainId` | No | The source chain to start with, for example `1` for Ethereum. |
 | `toChainId` | No | The destination chain to start with. Defaults to Kaia (`8217`). |
 
-Kaia stays on one side of every route. If a user picks another chain on one side, the other side moves to Kaia, and a URL like `?fromChainId=1&toChainId=56` opens as Ethereum → Kaia.
+Widget keys usually keep Kaia on one side of every route; Kaia sets this with your access settings. Then, if a user picks another chain on one side, the other side moves to Kaia, and a URL like `?fromChainId=1&toChainId=56` opens as Ethereum → Kaia. A key without this setting opens the chains in the URL as they are.
 
 ## 3. Let the iframe fit its content (recommended) {#resize}
 
@@ -90,7 +90,7 @@ The widget also tells your page when a transfer moves forward. Use these message
 | `{ type: "transfer-sent", kind, adaptorId, fromChainId, toChainId, fromToken, toToken, fromAmount, txHash }` | The user signed and the transaction was sent. `kind` is `"bridge"` or `"swap"`. |
 | `{ type: "claim-ready", adaptorId, fromChainId, toChainId, txHash }` | Wormhole only: the claim can now be made on the destination chain. |
 | `{ type: "transfer-complete", kind, adaptorId, fromChainId, toChainId, txHash, toAmount?, destinationTxHash? }` | The tokens arrived. `toAmount` and `destinationTxHash` are included when known. |
-| `{ type: "transfer-failed", kind, adaptorId, txHash?, reason }` | The transfer failed. `txHash` is missing if nothing was sent. |
+| `{ type: "transfer-failed", kind, adaptorId, txHash?, reason }` | The transfer failed. `txHash` is missing if nothing was sent. When the provider gave the tokens back, `reason` is `"Refunded by the provider"`. |
 
 `adaptorId` is the provider, `txHash` is the source chain transaction, and amounts are strings in the token's smallest unit (for example `"1000000"` is 1 USDT with 6 decimals).
 
@@ -134,6 +134,7 @@ These messages are a convenience, not proof of payment. If you need to act on a 
 - **Earn:** users can deposit USDT on Kaia into SuperEarn. Withdrawals happen on [superearn.io](https://superearn.io/earn/earnusdt). The Earn tab is on by default. To turn it off for your widget key, email [ecosystem@kaia.io](mailto:ecosystem@kaia.io).
 - **Wallets:** browser-extension wallets (MetaMask, Rabby, Kaia Wallet and others), and WalletConnect for wallet apps on phones. On a phone with no wallet in the browser, the widget offers **Open in MetaMask** or **Open in Kaia Wallet**. Some wallets, Kaia Wallet included, need the destination network added before a claim. The widget asks the wallet to add it, and the user approves that in the wallet.
 - **No surprise pop-ups:** opening the page never opens the wallet. A returning user whose wallet is unlocked and already approved your site is reconnected quietly.
+- **Refunds:** if a provider can't complete a transfer, it may send the tokens back to the user's wallet on the source chain. The widget then shows **Refunded**, with the amount and a link to the refund transaction.
 - **Clear outcomes:** after the user signs, the widget confirms the transaction through the wallet and through public chain RPCs. If nothing confirms within 10 minutes, it shows "Sent, but not confirmed yet" with an explorer link, instead of inviting a second send.
 
 ## Security {#security}
@@ -154,6 +155,7 @@ These messages are a convenience, not proof of payment. If you need to act on a 
 | No offers for an amount | The amount is below the providers' minimums. Each provider has its own minimum, and minimums change. For example, from Kaia our tests saw Rhino.fi quote from about 0.06 USDT, and Layerswap from about 0.2 to 1 USDT depending on the destination. Wormhole has no practical minimum, but the user needs gas to claim. Try a larger amount. |
 | The **Claim** button isn't showing yet | The claim isn't ready. It takes about a minute from Kaia, BNB Chain or Polygon, and about 20 minutes from Ethereum, Arbitrum or Base. The transfer stays claimable, so the user can come back later. |
 | "Claim failed: could not detect network", or the wallet can't reach the chain | The wallet's network entry for the destination chain isn't responding. Remove the network from the wallet and add it again with a working RPC (for BNB Chain, for example `https://bsc-dataseed.binance.org`), switch to it, and click **Claim** again. The transfer stays claimable meanwhile. |
+| The transfer shows **Refunded** | The provider couldn't complete it and sent the tokens back to the user's wallet on the source chain, minus any network fee. Nothing was lost. The user can try again, for example with another provider's offer. |
 | The claim fails for lack of gas | The wallet has no native token on the destination chain. Add a little, for example some BNB on BNB Chain, and click **Claim** again. |
 
 ## Test on QA {#test-on-qa}
