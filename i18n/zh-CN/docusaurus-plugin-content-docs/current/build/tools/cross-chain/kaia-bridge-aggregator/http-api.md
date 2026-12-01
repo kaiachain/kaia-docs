@@ -434,7 +434,8 @@ curl -s "$BASE/api/v1/quote" -H "X-API-Key: $KEY" -H "Content-Type: application/
 
 一个用于执行整个转账或兑换操作的 Node.js 脚本。它会检查路由，打印出所有报价，并选择最佳的（或`PROVIDER`中指定的那个）。对于桥接，它会确认交易，在必要时批准代币，发起转账，跟踪转账直至到达，如果属于 Wormhole 转账，则在目标链上领取代币。对于 Kaia 上的兑换操作，系统会在必要时批准代币，重新报价，然后发送兑换请求。默认情况下它会使用少量代币；若要更改为其他交易路径，请修改 `ROUTE`：将 `fromToken` 设为原生代币（例如 `0x0000…0000`，即以太坊上的 ETH 兑换为 Kaia 上的 USDT），或者将两条链的 ID 均设为 `8217`，以在 Kaia 上进行兑换。
 
-<details><summary>显示完整的 Node.js 脚本</summary>
+<details>
+<summary>显示完整的 Node.js 脚本</summary>
 
 <Tabs groupId="evm-library">
   <TabItem value="ethers" label="ethers v6" default>

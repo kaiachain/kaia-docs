@@ -6,7 +6,7 @@ sidebar_label: SDK 사용
 
 [`@kaiachain/bridge-aggregator-sdk`](https://www.npmjs.com/package/@kaiachain/bridge-aggregator-sdk)는 [HTTP API](./http-api.md)를 위한 타입 지정된 TypeScript 클라이언트입니다. API 호출 외에도 토큰 승인, 서명, 확인 대기, 추적 및 Wormhole 청구까지 처리하므로, 전체 전송 과정이 하나의 호출로 이루어지며, 이는 모든 제공업체에서 동일하게 적용됩니다.
 
-## {#install} 설치
+## 설치 {#install}
 
 ```bash
 npm install @kaiachain/bridge-aggregator-sdk ethers
