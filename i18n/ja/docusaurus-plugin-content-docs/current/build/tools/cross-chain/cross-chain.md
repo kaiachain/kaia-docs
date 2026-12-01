@@ -23,3 +23,7 @@
 ### クロスチェーン・ブリッジ
 
 - [スターゲイト](https://stargate.finance/)
+
+### ブリッジ・アグリゲーター：
+
+- [Kaia Bridge Aggregator](./kaia-bridge-aggregator/kaia-bridge-aggregator.md): Rhino.fi、Layerswap、RocketX、Chainlink CCIP、Wormhole を通じて Kaia との間で送受信される価格情報や送金処理を、ウィジェット、TypeScript SDK、または HTTP API として一括して統合するサービスです。
