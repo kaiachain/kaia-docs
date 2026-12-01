@@ -23,3 +23,7 @@ Kaia 网络目前与领先的跨链解决方案兼容，增强了其在更广泛
 ### 跨链桥梁
 
 - [星际之门](https://stargate.finance/)
+
+### 桥接聚合商：
+
+- [Kaia Bridge Aggregator](./kaia-bridge-aggregator/kaia-bridge-aggregator.md)：通过 Rhino.fi、Layerswap、RocketX、Chainlink CCIP 和 Wormhole，实现与 Kaia 之间的报价和转账功能，支持以小部件、TypeScript SDK 或 HTTP API 的形式集成
