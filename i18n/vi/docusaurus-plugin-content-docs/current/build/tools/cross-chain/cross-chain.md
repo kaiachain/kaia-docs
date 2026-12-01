@@ -23,3 +23,7 @@ Kaia network is currently compatibile with leading cross-chain solutions, enhanc
 ### Cross-Chain Bridges:
 
 - [Stargate](https://stargate.finance/)
+
+### Các nhà tổng hợp cầu:
+
+- [Kaia Bridge Aggregator](./kaia-bridge-aggregator/kaia-bridge-aggregator.md): một giải pháp tích hợp duy nhất cho việc lấy báo giá và chuyển tiền đến và đi từ Kaia thông qua Rhino.fi, Layerswap, RocketX, Chainlink CCIP và Wormhole, dưới dạng tiện ích, SDK TypeScript hoặc API HTTP
