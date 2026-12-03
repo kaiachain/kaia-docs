@@ -141,7 +141,7 @@ Kaia is a hard fork of the Klaytn chain, and the chain ID remains unchanged. The
 ## Resources
 
 Here are the main information sources for the chain merge:
-- [Governance proposal](https://govforum.klaytn.foundation/t/kgp-25-klaytn-finschia-mainnet-merge/719)
+- [Governance proposal](https://govforum.kaia.io/t/kgp-25-klaytn-finschia-mainnet-merge/719)
 - [Our vision behind the merge](https://blog.kaia.io/finschia-klaytn-chain-merge-proposal-our-vision-for-asias-no-1-blockchain-ecosystem/)
 - [Crafting the core of Kaia DeFi](https://blog.kaia.io/crafting-the-core-of-project-dragons-defi-ecosystem/)
 - [Responding to institutional demand](https://blog.kaia.io/project-dragon-responding-to-institutional-demand/)

@@ -15,7 +15,7 @@ In this tutorial, you will utilize the VRF functionality from Orakl Network to r
 
 * [Kaia Wallet](https://chromewebstore.google.com/detail/kaia-wallet/jblndlipeogpafnldhgmapagcccfchpi)
 * [Remix IDE](https://remix.ethereum.org/)
-* [Kaia Plugin on Remix](https://klaytn.foundation/using-klaytn-plugin-on-remix/)
+* [Kaia Plugin on Remix](https://web.archive.org/web/20240529030753/https://klaytn.foundation/using-klaytn-plugin-on-remix/)
 * Test KAIA from [Faucet](https://faucet.kaia.io)
 
 ## Getting Started
