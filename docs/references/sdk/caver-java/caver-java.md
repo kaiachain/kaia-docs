@@ -2,8 +2,8 @@
 
 `caver-java` is a lightweight, high modular, convenient Java and Android library to interact with clients \(nodes\) on the kaia network.
 
-:::info[Archival Notice]
+:::warning[Deprecated]
 
-The caver-java SDK documentation is no longer available here. Refer to [the archived Docs](https://docs.klaytn.foundation/docs/references/sdk/caver-java/) for legacy `caver-java` information. For current Kaia development, please use [web3j-ext](../web3j-ext/getting-started.md).
+`caver-java` is deprecated and receives no further updates. Use [web3j-ext](../web3j-ext/getting-started.md) instead. For legacy `caver-java` information, refer to the [caver-java repository](https://github.com/kaiachain/caver-java).
 
 :::

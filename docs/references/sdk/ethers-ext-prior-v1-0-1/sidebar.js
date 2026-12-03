@@ -1,6 +1,7 @@
 export const sidebar = {
     type: 'category',
     label: 'ethers-ext < v1.0.1',
+    className: 'sidebar-status sidebar-status--discontinued',
     link: {type: 'doc', id: 'references/sdk/ethers-ext-prior-v1-0-1/getting-started'},
     items: [
         {type: 'doc', label: 'Getting-Started', key: 'getting-started-ethers-v1', id: 'references/sdk/ethers-ext-prior-v1-0-1/getting-started'},

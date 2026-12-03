@@ -35,7 +35,7 @@ For basic web3j usage, you can learn through [Web3j tutorial](https://docs.web3j
 
 ### Send Fee Delegated Transaction on Kairos Testnet
 
-If you want to know more about the concept of fee delegated transaction supported by kaia network, please refer to [kaiadocs](https://docs.klaytn.foundation/content/klaytn/design/transactions).
+If you want to know more about the concept of fee delegated transaction supported by kaia network, please refer to [Fee Delegation](../../../build/transactions/fee-delegation.md).
 
 Check FeeDelegatedValueTransferExample.java file in web3j-ext [examples](https://github.com/kaiachain/kaia-sdk/tree/dev/web3j-ext/web3j-ext/src/main/java/org/web3j/example).
 ```java
