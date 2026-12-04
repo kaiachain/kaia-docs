@@ -322,3 +322,49 @@ html {
   flex: 1;
   min-width: 0; /* Allow flex item to shrink below content size */
 }
+
+/* Status badges on sidebar items (SDK support policy).
+   Set className: 'sidebar-status sidebar-status--<status>' on the sidebar item.
+   Badges are right-aligned so they line up in one column. */
+.sidebar-status > .menu__link::before,
+.sidebar-status > .menu__list-item-collapsible > .menu__link::before {
+  order: 1;
+  flex: none;
+  margin-left: auto;
+  margin-right: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+/* Keep the expand arrow of link-less categories after the badge. */
+.sidebar-status > .menu__list-item-collapsible > .menu__link--sublist-caret::after {
+  order: 2;
+  margin-left: 0;
+}
+.sidebar-status--recommended > .menu__link::before,
+.sidebar-status--recommended > .menu__list-item-collapsible > .menu__link::before {
+  content: 'Recommended';
+  color: var(--ifm-color-success-contrast-foreground);
+  background: var(--ifm-color-success-contrast-background);
+}
+.sidebar-status--security > .menu__link::before,
+.sidebar-status--security > .menu__list-item-collapsible > .menu__link::before {
+  content: 'Security fixes only';
+  color: var(--ifm-color-warning-contrast-foreground);
+  background: var(--ifm-color-warning-contrast-background);
+}
+.sidebar-status--deprecated > .menu__link::before,
+.sidebar-status--deprecated > .menu__list-item-collapsible > .menu__link::before {
+  content: 'Deprecated';
+  color: var(--ifm-color-warning-contrast-foreground);
+  background: var(--ifm-color-warning-contrast-background);
+}
+.sidebar-status--discontinued > .menu__link::before,
+.sidebar-status--discontinued > .menu__list-item-collapsible > .menu__link::before {
+  content: 'Discontinued';
+  color: var(--ifm-color-danger-contrast-foreground);
+  background: var(--ifm-color-danger-contrast-background);
+}
