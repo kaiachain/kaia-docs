@@ -435,6 +435,7 @@ Every response has an `X-Request-ID` header. Include it when you report a proble
 One Node.js script that runs a whole transfer or swap. It checks the route, prints every offer and takes the best one (or the one named in `PROVIDER`). For a bridge, it commits the offer, approves the token if needed, sends the transfer, tracks it until it arrives, and claims it on the destination chain if it's a Wormhole transfer. For a swap on Kaia, it approves the token if needed, quotes again, and sends the swap. It uses a small amount by default; change `ROUTE` for another route: a native coin as `fromToken` (`0x0000…0000`, for example ETH on Ethereum to USDT on Kaia), or both chain IDs `8217` for a swap on Kaia.
 
 <details>
+
 <summary>Show the full Node.js script</summary>
 
 <Tabs groupId="evm-library">
