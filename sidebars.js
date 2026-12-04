@@ -571,7 +571,6 @@ const sidebars = {
         // Active
         require('./docs/references/sdk/ethers-ext/sidebar').sidebar,
         require('./docs/references/sdk/viem-ext/sidebar').sidebar,
-        require('./docs/references/sdk/web3j-ext/sidebar').sidebar,
         require('./docs/references/sdk/web3py-ext/sidebar').sidebar,
         'references/sdk/viem/viem',
         // Legacy: older versions, deprecated and discontinued SDKs
@@ -589,6 +588,7 @@ const sidebars = {
           label: 'caver-java',
           className: 'sidebar-status sidebar-status--deprecated',
         },
+        require('./docs/references/sdk/web3j-ext/sidebar').sidebar,
         require('./docs/references/sdk/web3js-ext/sidebar').sidebar,
       ],
     },
