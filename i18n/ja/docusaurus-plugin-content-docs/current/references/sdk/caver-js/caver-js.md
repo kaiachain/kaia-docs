@@ -2,8 +2,8 @@
 
 `caver-js`はJavaScript APIライブラリで、HTTPまたはWebsocket接続を使ってkaiaノードと対話することができる。
 
-:::info[Archival お知らせ］
+:::warning\[Deprecated]
 
-caver-js SDKのドキュメントは、もはやここでは入手できません。レガシーな `caver-js` の情報は [the archived Docs](https://docs.klaytn.foundation/docs/references/sdk/caver-js/) を参照してください。現在のKaia開発については、[ether-ext](../ethers-ext/getting-started.md)または[web3js-ext](../web3js-ext/getting-started.md)をご利用ください。
+`caver-js` は非推奨となっており、今後の更新は行われません。代わりに、[ethers-ext v6](../ethers-ext/getting-started.md) または [viem-ext](../viem-ext/getting-started.md) をご利用ください。旧バージョンの `caver-js` に関する情報については、[caver-js リポジトリ](https://github.com/kaiachain/caver-js)をご参照ください。
 
 :::
