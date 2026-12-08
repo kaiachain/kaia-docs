@@ -12,7 +12,7 @@
 
 - [Kaia 钱包](https://chromewebstore.google.com/detail/kaia-wallet/jblndlipeogpafnldhgmapagcccfchpi)
 - [Remix IDE](https://remix.ethereum.org/)
-- [Kaia Plugin on Remix](https://klaytn.foundation/using-klaytn-plugin-on-remix/)
+- [Remix 上的 Kaia 插件](https://web.archive.org/web/20240529030753/https://klaytn.foundation/using-klaytn-plugin-on-remix/)
 - 测试来自 [龙头] 的 KAIA(https://faucet.kaia.io)
 
 ## 开始
@@ -42,7 +42,7 @@ contract ISupraSValueFeedExample {
 }
 ```
 
-在本例中，我们在 Kaia Kairos TestNet 上实现了 S-Value Feed。您可以在 [此处](https://supraoracles.com/docs/get-started/networks/) 验证 Kaia Kairos S-Value Feed 地址。
+在本例中，我们在 Kaia Kairos TestNet 上实现了 S-Value Feed。您可以在[此处](https://docs.supra.com/oracles/data-feeds/pull-oracle/networks)验证 Kaia Kairos 的 S-Value 转账地址。
 
 ### 第 3 步：获取 S-Value 加密货币价格
 
@@ -145,4 +145,4 @@ getEthUsdtPrice()
 
 ## 结论
 
-在本教程中，您将学习如何使用 SupraOracle 价格馈送解决方案请求 ETH/USD 价格。有了 SupraOracle，您还可以在智能合约中生成随机数。如果您想了解这一过程，请访问有关在 Kaia 上集成 SupraVRF 的 [指南](https://metaverse-knowledge-kit.klaytn.foundation/docs/decentralized-oracle/oracle-providers/supraOracles-tutorial)。有关 SupraOracles 的更多深入指南，请参阅 [SupraOracles 文档](https://supraoracles.com/docs/development-guides)。
+在本教程中，您将学习如何使用 SupraOracle 价格馈送解决方案请求 ETH/USD 价格。有了 SupraOracle，您还可以在智能合约中生成随机数。如果您对这一流程感兴趣，请访问 [Supra dVRF 文档](https://docs.supra.com/dvrf)。如需了解有关 SupraOracles 的更深入指南，请参阅 [Supra 文档](https://docs.supra.com/oracles/data-feeds)。
