@@ -14,7 +14,7 @@
 
 - [Kaia 钱包](https://chromewebstore.google.com/detail/kaia-wallet/jblndlipeogpafnldhgmapagcccfchpi)
 - [Remix IDE](https://remix.ethereum.org/)
-- [Kaia Plugin on Remix](https://klaytn.foundation/using-klaytn-plugin-on-remix/)
+- [Remix 上的 Kaia 插件](https://web.archive.org/web/20240529030753/https://klaytn.foundation/using-klaytn-plugin-on-remix/)
 - 测试来自 [龙头] 的 KAIA(https://faucet.kaia.io)
 
 ## 开始
