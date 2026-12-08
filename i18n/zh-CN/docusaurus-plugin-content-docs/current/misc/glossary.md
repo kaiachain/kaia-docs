@@ -84,7 +84,7 @@ Kaia 基金会设立的基金，旨在支持有助于 Kaia 区块链生态系统
 
 为 Kaia 利益相关者提供有关 Kaia 区块链网络新功能或流程信息的设计文件。 KIP 的目的是为提出、审查和通过协议升级和创新提供一个一致和受控的机制。他们允许倡导者与 Kaia 社区合作，完善任何可能的协议升级，然后再考虑将其纳入软件。
 
-KIP 的一些典型例子有 [KIP-7](http://kips.klaytn.foundation/KIPs/kip-7)、[KIP-17](http://kips.klaytn.foundation/KIPs/kip-17) 和 [KIP-37](http://kips.klaytn.foundation/KIPs/kip-37)。
+KIP的一些典型示例包括 [KIP-7](https://kips.kaia.io/KIPs/kip-7)、[KIP-17](https://kips.kaia.io/KIPs/kip-17) 和 [KIP-37](https://kips.kaia.io/KIPs/kip-37)。
 
 ### Kaia State
 
