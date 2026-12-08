@@ -17,7 +17,7 @@
 
 ### 摘要
 
-在 [v1.12.0 版] (https://github.com/klaytn/klaytn/releases/tag/v1.12.0) 中引入了 Randao hardfork。它根据[KIP-113](https://kips.klaytn.foundation/KIPs/kip-113)、[KIP-114](https://kips.klaytn.foundation/KIPs/kip-114)、[KIP-146](https://kips.klaytn.foundation/KIPs/kip-146)实现了一个可选的硬叉，实现了 Randao 链上随机性。
+在 [v1.12.0 版] (https://github.com/klaytn/klaytn/releases/tag/v1.12.0) 中引入了 Randao hardfork。它实现了一个可选的硬分叉，根据 [KIP-113](https://kips.kaia.io/KIPs/kip-113)、[KIP-114](https://kips.kaia.io/KIPs/kip-114) 和 [KIP-146](https://kips.kaia.io/KIPs/kip-146) 实现了 Randao 链上随机性机制。
 
 ## 坎昆
 
@@ -50,7 +50,7 @@
 
 ### 摘要
 
-KIP-103 hardfork 是在 [v1.10.2 版本] (https://github.com/klaytn/klaytn/releases/tag/v1.10.2) 中引入的。它包括[KIP-103](https://kips.klaytn.foundation/KIPs/kip-103)的实施，是国库再平衡的技术规范（[KGP-6](https://govforum.klaytn.foundation/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157)）。
+KIP-103 hardfork 是在 [v1.10.2 版本] (https://github.com/klaytn/klaytn/releases/tag/v1.10.2) 中引入的。它实现了[KIP-103](https://kips.kaia.io/KIPs/kip-103)，该规范是关于国库再平衡的技術规范([KGP-6](https://govforum.kaia.io/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157))。
 
 ### 国库再平衡<a id="treasury-rebalance"></a>
 
@@ -70,7 +70,7 @@ KIP-103 hardfork 是在 [v1.10.2 版本] (https://github.com/klaytn/klaytn/relea
 
 ### 摘要
 
-Kore 硬分叉是在[v1.10.0 版本](https://github.com/klaytn/klaytn/releases/tag/v1.10.0) 中引入的。它是链上治理投票方法（[KIP-81](https://kips.klaytn.foundation/KIPs/kip-81)）、新的 GC 奖励结构（[KIP-82](https://kips.klaytn.foundation/KIPs/kip-82)）和 EVM 变化的一种实现。
+Kore 硬分叉是在[v1.10.0 版本](https://github.com/klaytn/klaytn/releases/tag/v1.10.0) 中引入的。该版本实现了链上治理投票机制（[KIP-81](https://kips.kaia.io/KIPs/kip-81)）、新的 GC 奖励结构（[KIP-82](https://kips.kaia.io/KIPs/kip-82)）以及 EVM 相关变更。
 
 ## 岩浆<a id="magma"></a>
 
@@ -81,7 +81,7 @@ Kore 硬分叉是在[v1.10.0 版本](https://github.com/klaytn/klaytn/releases/t
 
 ### 摘要
 
-在 [v1.9.0 版] (https://github.com/klaytn/klaytn/releases/tag/v1.9.0) 中引入了 Magma 硬分叉。它包括动态燃气费定价机制 [#1493](https://github.com/klaytn/klaytn/pull/1493)) 和 [KIP-71](https://kips.klaytn.foundation/KIPs/kip-71) 的实施。
+在 [v1.9.0 版] (https://github.com/klaytn/klaytn/releases/tag/v1.9.0) 中引入了 Magma 硬分叉。它包含动态 gas 费用定价机制，[#1493](https://github.com/klaytn/klaytn/pull/1493))，并且是 [KIP-71](https://kips.kaia.io/KIPs/kip-71) 的实现。
 
 ## EthTxType<a id="eth-tx-type"></a>
 
