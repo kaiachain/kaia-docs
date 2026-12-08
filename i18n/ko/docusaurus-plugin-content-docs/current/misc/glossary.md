@@ -84,7 +84,7 @@ Kaia 블록체인의 관리를 담당하는 조직들의 협의체입니다. GC 
 
 Kaia 블록체인 네트워크의 새로운 기능이나 프로세스에 관한 정보를 Kaia 이해관계자들에게 제공하는 설계 문서입니다. KIP는 프로토콜 업그레이드와 혁신을 제안, 검토, 채택하기 위한 일관되고 통제된 메커니즘을 제공하기 위한 것입니다. 이를 통해 지지자들은 Kaia 커뮤니티와 협력하여 잠재적인 프로토콜 업그레이드를 소프트웨어에 포함하기 전에 구체화할 수 있습니다.
 
-KIP의 대표적인 예로는 [KIP-7](http://kips.klaytn.foundation/KIPs/kip-7), [KIP-17](http://kips.klaytn.foundation/KIPs/kip-17), [KIP-37](http://kips.klaytn.foundation/KIPs/kip-37)이 있습니다.
+KIP의 대표적인 예로는 [KIP-7](https://kips.kaia.io/KIPs/kip-7), [KIP-17](https://kips.kaia.io/KIPs/kip-17), [KIP-37](https://kips.kaia.io/KIPs/kip-37) 등이 있습니다.
 
 ### Kaia State
 
