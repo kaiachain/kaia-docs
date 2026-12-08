@@ -1,5 +1,11 @@
 # レガシー
 
+:::warning[Deprecated]
+
+`web3j-ext` は非推奨となっており、新機能は追加されません。そこで新しいプロジェクトを開始しないでください。 Javaで標準的なイーサリアム形式のトランザクションを行う場合は、[web3j](https://docs.web3j.io/)を直接ご利用ください。手数料の委任など、Kaia固有の機能については、[ethers-ext v6](../../ethers-ext/getting-started.md)、[viem-ext](../../viem-ext/getting-started.md)、または[web3py-ext](../../web3py-ext/getting-started.md)をご利用ください。
+
+:::
+
 TxTypeLegacyTransactionは、kaiaに以前存在したトランザクションのタイプを表す。
 
 この種の取引は、アカウントの作成、トークンの送金、スマートコントラクトの展開、スマートコントラクトの実行、または前述の組み合わせの実行が可能である。
@@ -184,7 +190,7 @@ Web3jとkaiaライブラリ(`web3j-ext`)から必要なクラスをインポー�
 
 ---
 
-`ethSendRawTransaction`メソッドを使用して、署名されたトランザクションをブロックチェーンに送信する。
+`ethSendRawTransaction` メソッドを使用して、署名済みのトランザクションをブロックチェーンに送信します。
 
 ```java txTypeLegacyTransaction.java focus=51:52
 
