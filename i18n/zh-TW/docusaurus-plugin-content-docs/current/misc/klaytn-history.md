@@ -17,7 +17,7 @@
 
 ### 摘要
 
-Randao hardfork 隨 [v1.12.0 版本] (https://github.com/klaytn/klaytn/releases/tag/v1.12.0) 推出。它根據 [KIP-113](https://kips.klaytn.foundation/KIPs/kip-113)、[KIP-114](https://kips.klaytn.foundation/KIPs/kip-114)、[KIP-146](https://kips.klaytn.foundation/KIPs/kip-146)，實作了一個執行 Randao on-chain 隨機性的可選硬叉。
+Randao hardfork 隨 [v1.12.0 版本] (https://github.com/klaytn/klaytn/releases/tag/v1.12.0) 推出。此更新實現了一項可選的硬分叉，根據 [KIP-113](https://kips.kaia.io/KIPs/kip-113)、[KIP-114](https://kips.kaia.io/KIPs/kip-114) 及 [KIP-146](https://kips.kaia.io/KIPs/kip-146) 實作 Randao 鏈上隨機數機制。
 
 ## 坎昆
 
@@ -50,7 +50,7 @@ Ethereum 的上海硬分叉項目是隨著 [v1.11.0 版本](https://github.com/k
 
 ### 摘要
 
-KIP-103 hardfork 是在 [v1.10.2 版本] (https://github.com/klaytn/klaytn/releases/tag/v1.10.2) 中引入的。它包含了 [KIP-103](https://kips.klaytn.foundation/KIPs/kip-103) 的實作，是庫務再平衡的技術規格（[KGP-6](https://govforum.klaytn.foundation/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157) ）。
+KIP-103 hardfork 是在 [v1.10.2 版本] (https://github.com/klaytn/klaytn/releases/tag/v1.10.2) 中引入的。其中包含對 [KIP-103](https://kips.kaia.io/KIPs/kip-103) 的實作，該文件是關於國庫再平衡的技術規範（[KGP-6](https://govforum.kaia.io/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157)）。
 
 ### 庫務再平衡<a id="treasury-rebalance"></a>
 
@@ -70,7 +70,7 @@ KIP-103 hardfork 是在 [v1.10.2 版本] (https://github.com/klaytn/klaytn/relea
 
 ### 摘要
 
-Kore hardfork 是在 [v1.10.0 版] (https://github.com/klaytn/klaytn/releases/tag/v1.10.0) 推出的。它是鏈上治理投票方法 ([KIP-81](https://kips.klaytn.foundation/KIPs/kip-81))、新的 GC 獎勵結構 ([KIP-82](https://kips.klaytn.foundation/KIPs/kip-82))，以及 EVM 變更的實作。
+Kore hardfork 是在 [v1.10.0 版] (https://github.com/klaytn/klaytn/releases/tag/v1.10.0) 推出的。此版本實作了一種鏈上治理投票方法（[KIP-81](https://kips.kaia.io/KIPs/kip-81)）、一套新的 GC 獎勵機制（[KIP-82](https://kips.kaia.io/KIPs/kip-82)），以及 EVM 的變更。
 
 ## 岩漿<a id="magma"></a>
 
@@ -81,7 +81,7 @@ Kore hardfork 是在 [v1.10.0 版] (https://github.com/klaytn/klaytn/releases/ta
 
 ### 摘要
 
-Magma hardfork 是在 [v1.9.0 版] (https://github.com/klaytn/klaytn/releases/tag/v1.9.0) 推出的。它包含動態瓦斯收費機制，[#1493](https://github.com/klaytn/klaytn/pull/1493))，並且是[KIP-71](https://kips.klaytn.foundation/KIPs/kip-71)的實作。
+Magma hardfork 是在 [v1.9.0 版] (https://github.com/klaytn/klaytn/releases/tag/v1.9.0) 推出的。它包含動態 gas 費用定價機制，[#1493](https://github.com/klaytn/klaytn/pull/1493))，並實作 [KIP-71](https://kips.kaia.io/KIPs/kip-71)。
 
 ## EthTxType<a id="eth-tx-type"></a>
 
