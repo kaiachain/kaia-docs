@@ -1,6 +1,11 @@
 # Units
 
-對於單位轉換，Kaia-sdk 支持用於轉換 `kaia`、`Gkei` 和 `kei` 的實用程序。請參閱 [支持的單位](https://docs.kaia.io/learn/kaia-native-token/#units-of-kaia-) 。
+:::warning\[Deprecated]
+
+`web3j-ext` 已宣告過時，且不再新增任何功能。請勿在該平台上啟動新專案。若要在 Java 中進行標準的以太坊風格交易，請直接使用 [web3j](https://docs.web3j.io/)。若需使用 Kaia 專屬功能（例如手續費委派），請使用 [ethers-ext v6](../../ethers-ext/getting-started.md)、[viem-ext](../../viem-ext/getting-started.md) 或 [web3py-ext](../../web3py-ext/getting-started.md)。
+
+:::
+關於單位轉換，Kaia-sdk 提供用於轉換 `kaia`、`Gkei` 和 `kei` 的實用工具。請參閱 [支持的單位](https://docs.kaia.io/learn/kaia-native-token/#units-of-kaia-) 。
 
 <CH.Spotlight>
 <CH.Code>
@@ -41,7 +46,7 @@ Convert from kaia to kei 1000000000000000000
 
 ---
 
-要將其他單位轉換為 kaia，請使用 `KaiaConvert.fromKei`。第一個參數是值，第二個參數是 `kei/Gkei/kaia` 的單位類型
+要將其他單位轉換為 kaia，請使用 `KaiaConvert.fromKei`。第一個參數是數值，第二個參數則是 `kei/Gkei/kaia` 的單位類型
 
 <CH.Code>
 
