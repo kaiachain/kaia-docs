@@ -141,7 +141,7 @@ KaiaはKlaytnチェーンのハードフォークであり、チェーンIDは�
 
 チェーン・マージの主な情報源は以下の通り：
 
-- [ガバナンス提案](https://govforum.klaytn.foundation/t/kgp-25-klaytn-finschia-mainnet-merge/719)
+- [ガバナンス提案](https://govforum.kaia.io/t/kgp-25-klaytn-finschia-mainnet-merge/719)
 - [合併に隠されたビジョン](https://blog.kaia.io/finschia-klaytn-chain-merge-proposal-our-vision-for-asias-no-1-blockchain-ecosystem/)
 - [カイア・デフィのコアを作る](https://blog.kaia.io/crafting-the-core-of-project-dragons-defi-ecosystem/)
 - [機関の需要に応える】(https://blog.kaia.io/project-dragon-responding-to-institutional-demand/)
