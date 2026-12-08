@@ -17,7 +17,7 @@ Tài liệu này liệt kê các hard fork đã xảy ra trước khi chuyển �
 
 ### Tóm tắt
 
-Randao hardfork đã được giới thiệu cùng với bản phát hành [v1.12.0](https://github.com/klaytn/klaytn/releases/tag/v1.12.0). Nó thực hiện một hardfork tùy chọn để triển khai tính ngẫu nhiên trên chuỗi Randao theo [KIP-113](https://kips.klaytn.foundation/KIPs/kip-113), [KIP-114](https://kips.klaytn.foundation/KIPs/kip-114), [KIP-146](https://kips.klaytn.foundation/KIPs/kip-146).
+Randao hardfork đã được giới thiệu cùng với bản phát hành [v1.12.0](https://github.com/klaytn/klaytn/releases/tag/v1.12.0). Nó triển khai một hard fork tùy chọn nhằm thực hiện cơ chế ngẫu nhiên trên chuỗi Randao theo các tài liệu [KIP-113](https://kips.kaia.io/KIPs/kip-113), [KIP-114](https://kips.kaia.io/KIPs/kip-114) và [KIP-146](https://kips.kaia.io/KIPs/kip-146).
 
 ## Cancún
 
@@ -50,7 +50,7 @@ Các tính năng của bản hardfork Shanghai của Ethereum đã được gi�
 
 ### Tóm tắt
 
-KIP-103 hardfork đã được giới thiệu cùng với bản phát hành [v1.10.2](https://github.com/klaytn/klaytn/releases/tag/v1.10.2). Nó bao gồm một triển khai của [KIP-103](https://kips.klaytn.foundation/KIPs/kip-103), đây là một thông số kỹ thuật về việc tái cân bằng kho bạc ([KGP-6](https://govforum.klaytn.foundation/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157)).
+KIP-103 hardfork đã được giới thiệu cùng với bản phát hành [v1.10.2](https://github.com/klaytn/klaytn/releases/tag/v1.10.2). Nó bao gồm việc triển khai [KIP-103](https://kips.kaia.io/KIPs/kip-103), vốn là một thông số kỹ thuật về việc tái cân bằng quỹ dự trữ ([KGP-6](https://govforum.kaia.io/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157)).
 
 ### Cân đối lại Kho bạc <a id="treasury-rebalance"></a>
 
@@ -70,7 +70,7 @@ KIP-103 hardfork đã được giới thiệu cùng với bản phát hành [v1.
 
 ### Tóm tắt
 
-Kore hardfork đã được giới thiệu cùng với bản phát hành [v1.10.0](https://github.com/klaytn/klaytn/releases/tag/v1.10.0). Đây là việc triển khai phương pháp bỏ phiếu quản trị trên chuỗi ([KIP-81](https://kips.klaytn.foundation/KIPs/kip-81)), cấu trúc phần thưởng GC mới ([KIP-82](https://kips.klaytn.foundation/KIPs/kip-82)), và các thay đổi liên quan đến EVM.
+Kore hardfork đã được giới thiệu cùng với bản phát hành [v1.10.0](https://github.com/klaytn/klaytn/releases/tag/v1.10.0). Đây là bản triển khai phương thức bỏ phiếu quản trị trên chuỗi ([KIP-81](https://kips.kaia.io/KIPs/kip-81)), cơ cấu phần thưởng GC mới ([KIP-82](https://kips.kaia.io/KIPs/kip-82)), cùng với các thay đổi đối với EVM.
 
 ## Magma <a id="magma"></a>
 
@@ -81,7 +81,7 @@ Kore hardfork đã được giới thiệu cùng với bản phát hành [v1.10.
 
 ### Tóm tắt
 
-Magma hardfork đã được giới thiệu cùng với bản phát hành [v1.9.0](https://github.com/klaytn/klaytn/releases/tag/v1.9.0). Nó bao gồm cơ chế định giá phí gas động, [#1493](https://github.com/klaytn/klaytn/pull/1493)) và là một triển khai của [KIP-71](https://kips.klaytn.foundation/KIPs/kip-71).
+Magma hardfork đã được giới thiệu cùng với bản phát hành [v1.9.0](https://github.com/klaytn/klaytn/releases/tag/v1.9.0). Nó bao gồm cơ chế định giá phí gas động, [#1493](https://github.com/klaytn/klaytn/pull/1493)) và là bản triển khai của [KIP-71](https://kips.kaia.io/KIPs/kip-71).
 
 ## Loại EthTx <a id="eth-tx-type"></a>
 
