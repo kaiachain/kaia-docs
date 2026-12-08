@@ -14,7 +14,7 @@
 
 - [Kaia Wallet](https://chromewebstore.google.com/detail/kaia-wallet/jblndlipeogpafnldhgmapagcccfchpi)
 - [Remix IDE](https://remix.ethereum.org/)
-- [Remix Kaia 플러그인](https://klaytn.foundation/using-klaytn-plugin-on-remix/)
+- [Remix의 Kaia 플러그인](https://web.archive.org/web/20240529030753/https://klaytn.foundation/using-klaytn-plugin-on-remix/)
 - Test KAIA from [Faucet](https://faucet.kaia.io)
 
 ## 시작하기
