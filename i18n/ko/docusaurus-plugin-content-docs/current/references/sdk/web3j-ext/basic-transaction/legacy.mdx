@@ -1,5 +1,11 @@
 # 레거시
 
+:::warning[Deprecated]
+
+`web3j-ext`는 더 이상 지원되지 않으며, 새로운 기능이 추가되지 않습니다. 이곳에서 새로운 프로젝트를 시작하지 마십시오. 자바에서 표준 이더리움 방식의 트랜잭션을 처리하려면 [web3j](https://docs.web3j.io/)를 직접 사용하십시오. 수수료 위임과 같은 Kaia 전용 기능을 사용하려면 [ethers-ext v6](../../ethers-ext/getting-started.md), [viem-ext](../../viem-ext/getting-started.md) 또는 [web3py-ext](../../web3py-ext/getting-started.md)를 사용하십시오.
+
+:::
+
 TxTypeLegacyTransaction represents a type of transactions existed previously in kaia.
 
 이러한 유형의 트랜잭션은 계정 생성, 토큰 전송, 스마트 컨트랙트 배포, 스마트 컨트랙트 실행, 또는 앞서 언급한 여러 가지를 혼합하여 수행할 수 있습니다.
@@ -184,7 +190,7 @@ For **web3j-credentials**, sign transaction with with `KlayTransactionEncoder.si
 
 ---
 
-Using `ethSendRawTransaction` method to send the signed transaction to the blockchain.
+`ethSendRawTransaction` 메서드를 사용하여 서명된 트랜잭션을 블록체인으로 전송합니다.
 
 ```java txTypeLegacyTransaction.java focus=51:52
 
