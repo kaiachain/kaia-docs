@@ -84,7 +84,7 @@ Kaiaブロックチェーンを管理する責任を負う組織の協議会。 
 
 Kaiaブロックチェーンネットワークの新しい機能やプロセスに関する情報をKaiaのステークホルダーに提供する設計文書。 KIPは、プロトコルのアップグレードや技術革新を提案、検討、採用するための一貫した管理されたメカニズムを提供することを目的としている。これらは、ソフトウェアに含めることを検討する前に、プロトコルのアップグレードの可能性を改良するために、支持者がKaiaコミュニティと協力することを可能にする。
 
-KIPの代表的な例としては、[KIP-7](http://kips.klaytn.foundation/KIPs/kip-7)、[KIP-17](http://kips.klaytn.foundation/KIPs/kip-17)、[KIP-37](http://kips.klaytn.foundation/KIPs/kip-37)などがある。
+KIPの代表的な例としては、[KIP-7](https://kips.kaia.io/KIPs/kip-7)、[KIP-17](https://kips.kaia.io/KIPs/kip-17)、および[KIP-37](https://kips.kaia.io/KIPs/kip-37)などが挙げられます。
 
 ### カイア州
 
