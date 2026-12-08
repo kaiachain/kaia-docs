@@ -141,7 +141,7 @@ Kaia 是 Klaytn 链的硬分叉，链 ID 保持不变。之前的测试网络 "B
 
 以下是链合并的主要信息：
 
-- [治理建议](https://govforum.klaytn.foundation/t/kgp-25-klaytn-finschia-mainnet-merge/719)
+- [治理提案](https://govforum.kaia.io/t/kgp-25-klaytn-finschia-mainnet-merge/719)
 - [合并背后的愿景](https://blog.kaia.io/finschia-klaytn-chain-merge-proposal-our-vision-for-asias-no-1-blockchain-ecosystem/)
 - [制作 Kaia DeFi 的核心](https://blog.kaia.io/crafting-the-core-of-project-dragons-defi-ecosystem/)
 - [回应机构需求](https://blog.kaia.io/project-dragon-responding-to-institutional-demand/)
