@@ -435,6 +435,7 @@ curl -s "$BASE/api/v1/quote" -H "X-API-Key: $KEY" -H "Content-Type: application/
 一個能執行整個轉帳或兌換流程的 Node.js 腳本。它會檢查路徑、列印每項報價，並選擇最佳方案（或 `PROVIDER` 中指定的方案）。就橋接器而言，它會確認交易提案、在必要時核准代幣、發起轉帳、追蹤轉帳直至代幣送達，若屬 Wormhole 轉帳，則會在目標區塊鏈上領取代幣。在 Kaia 上進行兌換時，系統會視需要核准代幣、重新報價，並執行兌換。預設會使用少量代幣；若要變更為其他路徑，請修改 `ROUTE`：將 `fromToken` 設為原生代幣（例如 `0x0000…0000`，即以太坊上的 ETH 兌換為 Kaia 上的 USDT），或同時將兩條鏈的 ID 設為 `8217`，以在 Kaia 上進行兌換。
 
 <details>
+
 <summary>顯示完整的 Node.js 腳本</summary>
 
 <Tabs groupId="evm-library">
