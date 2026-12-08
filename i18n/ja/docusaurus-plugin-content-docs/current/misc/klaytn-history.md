@@ -17,7 +17,7 @@
 
 ### 概要
 
-ランダオハードフォークは[v1.12.0リリース](https://github.com/klaytn/klaytn/releases/tag/v1.12.0)で導入された。 KIP-113](https://kips.klaytn.foundation/KIPs/kip-113)、[KIP-114](https://kips.klaytn.foundation/KIPs/kip-114)、[KIP-146](https://kips.klaytn.foundation/KIPs/kip-146)に従って、Randaoオンチェーンランダムネスを実装するオプションのハードフォークを実装しています。
+ランダオハードフォークは[v1.12.0リリース](https://github.com/klaytn/klaytn/releases/tag/v1.12.0)で導入された。本アップデートでは、[KIP-113](https://kips.kaia.io/KIPs/kip-113)、[KIP-114](https://kips.kaia.io/KIPs/kip-114)、[KIP-146](https://kips.kaia.io/KIPs/kip-146) に基づき、Randao オンチェーン乱数生成機能を実装するオプションのハードフォークを実施します。
 
 ## カンクン
 
@@ -50,7 +50,7 @@
 
 ### 概要
 
-KIP-103ハードフォークが[v1.10.2リリース](https://github.com/klaytn/klaytn/releases/tag/v1.10.2)で導入されました。 KIP-103](https://kips.klaytn.foundation/KIPs/kip-103) の実装が含まれており、これはトレジャリー・リバランスの技術仕様である([KGP-6](https://govforum.klaytn.foundation/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157))。
+KIP-103ハードフォークが[v1.10.2リリース](https://github.com/klaytn/klaytn/releases/tag/v1.10.2)で導入されました。これには、トレジャリーのリバランス（[KGP-6](https://govforum.kaia.io/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157)）に関する技術仕様である[KIP-103](https://kips.kaia.io/KIPs/kip-103)の実装が含まれています。
 
 ### 財務省のリバランス<a id="treasury-rebalance"></a>
 
@@ -70,7 +70,7 @@ KIP-103ハードフォークが[v1.10.2リリース](https://github.com/klaytn/k
 
 ### 概要
 
-コレハードフォークは[v1.10.0リリース](https://github.com/klaytn/klaytn/releases/tag/v1.10.0)で導入された。これは、オンチェーンガバナンス投票法([KIP-81](https://kips.klaytn.foundation/KIPs/kip-81)、新しいGC報酬構造([KIP-82](https://kips.klaytn.foundation/KIPs/kip-82)、およびEVMの変更の実装である。
+コレハードフォークは[v1.10.0リリース](https://github.com/klaytn/klaytn/releases/tag/v1.10.0)で導入された。これは、オンチェーン・ガバナンスの投票方式（[KIP-81](https://kips.kaia.io/KIPs/kip-81)）、新しいGC報酬体系（[KIP-82](https://kips.kaia.io/KIPs/kip-82)）、およびEVMの変更を実装したものです。
 
 ## マグマ<a id="magma"></a>
 
@@ -81,7 +81,7 @@ KIP-103ハードフォークが[v1.10.2リリース](https://github.com/klaytn/k
 
 ### 概要
 
-Magmaハードフォークは[v1.9.0リリース](https://github.com/klaytn/klaytn/releases/tag/v1.9.0)で導入された。ダイナミック・ガス料金メカニズム、[#1493](https://github.com/klaytn/klaytn/pull/1493)を含み、[KIP-71](https://kips.klaytn.foundation/KIPs/kip-71)を実装している。）
+Magmaハードフォークは[v1.9.0リリース](https://github.com/klaytn/klaytn/releases/tag/v1.9.0)で導入された。これには、動的なガス料金設定メカニズムである [#1493](https://github.com/klaytn/klaytn/pull/1493) が含まれており、[KIP-71](https://kips.kaia.io/KIPs/kip-71) の実装となっています。
 
 ## EthTxType<a id="eth-tx-type"></a>
 
