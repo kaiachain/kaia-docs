@@ -1,5 +1,11 @@
 # kaia用Web3j拡張
 
+:::warning\[Deprecated]
+
+`web3j-ext` は非推奨となっており、新機能は追加されません。そこで新しいプロジェクトを開始しないでください。 Javaで標準的なイーサリアム形式のトランザクションを行う場合は、[web3j](https://docs.web3j.io/)を直接ご利用ください。手数料の委任など、Kaia固有の機能については、[ethers-ext v6](../ethers-ext/getting-started.md)、[viem-ext](../viem-ext/getting-started.md)、または[web3py-ext](../web3py-ext/getting-started.md)をご利用ください。
+
+:::
+
 ## 必要条件
 
 ### Javaの設定
@@ -35,11 +41,11 @@ Web3jの基本的な使い方については、[Web3jチュートリアル](http
 
 ### Kairos Testnetで手数料の委任取引を送信する
 
-kaiaネットワークがサポートする手数料委任トランザクションの概念についてさらに詳しく知りたい場合は、[kaiadocs] を参照してください。(https://docs.klaytn.foundation/content/klaytn/design/transactions)をご参照ください。
+Kaiaネットワークがサポートする「手数料委任取引」の概念について詳しく知りたい場合は、[手数料委任](../../../build/transactions/fee-delegation.md)をご参照ください。
 
 web3j-ext [examples](https://github.com/kaiachain/kaia-sdk/tree/dev/web3j-ext/web3j-ext/src/main/java/org/web3j/example) の FeeDelegatedValueTransferExample.java ファイルを確認してください。
 
-```file
+```java
 package org.web3j.example;
 
 import java.io.IOException;
@@ -119,7 +125,7 @@ public class FeeDelegatedValueTransferExample implements keySample {
 
 実行例
 
-```file
+```java
 import org.web3j.example.FeeDelegatedValueTransferExample;
 
 public class quickstart {
