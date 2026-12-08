@@ -4,7 +4,7 @@
 
 ネットワークの性能は、ネットワーク内の最悪のハードウェア仕様に基づいて測定される。 According to the blockchain network structure, it is only possible to be scaled up vertically (increasing hardware capacity). したがって、ネットワーク内のすべてのノードは、少なくとも互いに似たような仕様を持つ最高のハードウエアを持つことが推奨される。
 
-このハードウェア仕様の根拠が気になる方は、MEDIAの記事[Kaiaノード運用者に最適なハードウェア仕様の決定](https://klaytn.foundation/node-operator-optimal-specs/)が参考になるだろう。
+このハードウェア仕様の根拠についてご興味をお持ちの方は、Mediumの記事『Kaiaノードオペレーターのための最適なハードウェア仕様の決定』（https://web.archive.org/web/20240624095936/https://klaytn.foundation/node-operator-optimal-specs/）をご覧いただければ、理解の一助となるでしょう。
 
 以下のセクションでは、CNの推奨仕様について説明します。
 
