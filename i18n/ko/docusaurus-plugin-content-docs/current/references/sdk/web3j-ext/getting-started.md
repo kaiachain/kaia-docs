@@ -1,5 +1,11 @@
 # Web3j extension for kaia
 
+:::warning\[Deprecated]
+
+`web3j-ext`는 더 이상 지원되지 않으며, 새로운 기능이 추가되지 않습니다. 이곳에서 새로운 프로젝트를 시작하지 마십시오. 자바에서 표준 이더리움 방식의 트랜잭션을 처리하려면 [web3j](https://docs.web3j.io/)를 직접 사용하십시오. 수수료 위임과 같은 Kaia 전용 기능을 사용하려면 [ethers-ext v6](../ethers-ext/getting-started.md), [viem-ext](../viem-ext/getting-started.md) 또는 [web3py-ext](../web3py-ext/getting-started.md)를 사용하십시오.
+
+:::
+
 ## Requirements
 
 ### Setting Java
@@ -35,11 +41,11 @@ For basic web3j usage, you can learn through [Web3j tutorial](https://docs.web3j
 
 ### Send Fee Delegated Transaction on Kairos Testnet
 
-If you want to know more about the concept of fee delegated transaction supported by kaia network, please refer to [kaiadocs](https://docs.klaytn.foundation/content/klaytn/design/transactions).
+카이아 네트워크에서 지원하는 수수료 위임 거래 개념에 대해 더 자세히 알고 싶으시다면, [수수료 위임](../../../build/transactions/fee-delegation.md)을 참고해 주세요.
 
 Check FeeDelegatedValueTransferExample.java file in web3j-ext [examples](https://github.com/kaiachain/kaia-sdk/tree/dev/web3j-ext/web3j-ext/src/main/java/org/web3j/example).
 
-```file
+```java
 package org.web3j.example;
 
 import java.io.IOException;
@@ -119,7 +125,7 @@ public class FeeDelegatedValueTransferExample implements keySample {
 
 Run examples
 
-```file
+```java
 import org.web3j.example.FeeDelegatedValueTransferExample;
 
 public class quickstart {
