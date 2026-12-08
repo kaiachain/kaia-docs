@@ -6,7 +6,7 @@ This page serves as an archive of information for existing Finschia users, inclu
 
 Finschia is a Cosmos-SDK-based chain that migrated the state of the former LINE Blockchain Mainnet and launched on December 22, 2022.
 
-Following the approval of Klaytn's [KGP-25](https://govforum.klaytn.foundation/t/kgp-25-klaytn-finschia-mainnet-merge/719) and Finschia's [FGP-23](https://www.mintscan.io/finschia/proposals/23) on-chain proposals, the two chains are undergoing phased technical integration.
+Sau khi các đề xuất trên chuỗi [KGP-25](https://govforum.kaia.io/t/kgp-25-klaytn-finschia-mainnet-merge/719) của Klaytn và [FGP-23](https://www.mintscan.io/finschia/proposals/23) của Finschia được phê duyệt, hai chuỗi này đang tiến hành tích hợp kỹ thuật theo từng giai đoạn.
 
 The FNSA token, which is the native (base) coin of the Finschia mainnet, can be converted (swap & bridge) into the KAIA token through the Kaia Portal once it launches with the Kaia Mainnet. KAIA is the native coin of the Kaia Mainnet.
 
