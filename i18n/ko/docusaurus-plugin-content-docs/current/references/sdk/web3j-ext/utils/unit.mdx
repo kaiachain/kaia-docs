@@ -1,6 +1,11 @@
 # Units
 
-For units conversion, Kaia-sdk supports utils for converting `kaia`, `Gkei` and `kei`. See [supported units](https://docs.kaia.io/learn/kaia-native-token/#units-of-kaia-) .
+:::warning\[Deprecated]
+
+`web3j-ext`는 더 이상 지원되지 않으며, 새로운 기능이 추가되지 않습니다. 이곳에서 새로운 프로젝트를 시작하지 마십시오. 자바에서 표준 이더리움 방식의 트랜잭션을 처리하려면 [web3j](https://docs.web3j.io/)를 직접 사용하십시오. 수수료 위임과 같은 Kaia 전용 기능을 사용하려면 [ethers-ext v6](../../ethers-ext/getting-started.md), [viem-ext](../../viem-ext/getting-started.md) 또는 [web3py-ext](../../web3py-ext/getting-started.md)를 사용하십시오.
+
+:::
+단위 변환과 관련하여, Kaia-sdk는 `kaia`, `Gkei` 및 `kei`를 변환하는 유틸리티를 지원합니다. See [supported units](https://docs.kaia.io/learn/kaia-native-token/#units-of-kaia-) .
 
 <CH.Spotlight>
 <CH.Code>
@@ -41,7 +46,7 @@ Import the `KaiaConvert` from **org.web3j.utils.KaiaConvert** packages
 
 ---
 
-To convert other units to kaia, use `KaiaConvert.fromKei`. The first param is the value and the second param is the unit types of `kei/Gkei/kaia`
+To convert other units to kaia, use `KaiaConvert.fromKei`. 첫 번째 매개변수는 값이고, 두 번째 매개변수는 `kei/Gkei/kaia`의 단위 유형입니다.
 
 <CH.Code>
 
