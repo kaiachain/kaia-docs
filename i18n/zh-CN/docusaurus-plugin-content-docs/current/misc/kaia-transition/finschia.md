@@ -6,7 +6,7 @@
 
 Finschia 是一个基于 Cosmos-SDK 的链，它迁移了前 LINE 区块链主网的状态，于 2022 年 12 月 22 日推出。
 
-在 Klaytn [KGP-25](https://govforum.klaytn.foundation/t/kgp-25-klaytn-finschia-mainnet-merge/719) 和 Finschia [FGP-23](https://www.mintscan.io/finschia/proposals/23) 的链上提案获得批准之后，这两条链正在进行分阶段的技术整合。
+随着 Klaytn 的 [KGP-25](https://govforum.kaia.io/t/kgp-25-klaytn-finschia-mainnet-merge/719) 和 Finschia 的 [FGP-23](https://www.mintscan.io/finschia/proposals/23) 链上提案获得批准，这两条链正在分阶段进行技术整合。
 
 FNSA 代币是 Finschia 主网的原生（基础）代币，在 Kaia 主网启动后，可通过 Kaia 门户网站将其转换（交换和桥接）为 KAIA 代币。 KAIA 是 Kaia 主网的原生币。
 
