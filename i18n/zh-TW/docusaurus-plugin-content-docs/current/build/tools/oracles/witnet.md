@@ -11,5 +11,5 @@ Witnet](https://docs.witnet.io/) 多鏈去中心化甲骨文使智能合約能�
 
 該甲骨文網絡目前在 Kaia 主網和 Kaia Kairos 測試網上運行。要開始連接 Kaia 上的數據源和隨機性，請參閱以下指南：
 
-- [Witnet價格饋送教程](https://metaverse-knowledge-kit.klaytn.foundation/docs/decentralized-oracle/oracle-providers/witnet-tutorial)
+- [Witnet 價格資料源](https://docs.witnet.io/smart-contracts/witnet-data-feeds)
 - [利用 Witnet 在 Kaia 上生成隨機數](https://medium.com/klaytn/random-number-generation-on-klaytn-with-witnet-ae136dad0562)
