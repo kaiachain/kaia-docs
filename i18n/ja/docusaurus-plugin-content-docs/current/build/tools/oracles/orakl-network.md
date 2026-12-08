@@ -14,7 +14,7 @@ Orakl Networkを使えば、ユーザーはスマートコントラクトに予�
 
 - [カイア・ウォレット](https://chromewebstore.google.com/detail/kaia-wallet/jblndlipeogpafnldhgmapagcccfchpi)
 - [Remix IDE](https://remix.ethereum.org/)
-- [KaiaプラグインをRemixで](https://klaytn.foundation/using-klaytn-plugin-on-remix/)
+- [Remix上のKaiaプラグイン](https://web.archive.org/web/20240529030753/https://klaytn.foundation/using-klaytn-plugin-on-remix/)
 - [Faucet](https://faucet.kaia.io)からKAIAをテストする。
 
 ## はじめに
