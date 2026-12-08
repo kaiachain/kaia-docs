@@ -12,7 +12,7 @@ With SupraOracles, your smart contract can get access to price data feeds to bui
 
 - [Kaia Wallet](https://chromewebstore.google.com/detail/kaia-wallet/jblndlipeogpafnldhgmapagcccfchpi)
 - [Remix IDE](https://remix.ethereum.org/)
-- [Kaia Plugin on Remix](https://klaytn.foundation/using-klaytn-plugin-on-remix/)
+- [Plugin Kaia trên Remix](https://web.archive.org/web/20240529030753/https://klaytn.foundation/using-klaytn-plugin-on-remix/)
 - Test KAIA from [Faucet](https://faucet.kaia.io)
 
 ## Getting Started
@@ -42,7 +42,7 @@ contract ISupraSValueFeedExample {
 }
 ```
 
-In this example, we are implementing the S-Value Feed on the Kaia Kairos TestNet. You can verify the Kaia Kairos S-Value Feed Address [here](https://supraoracles.com/docs/get-started/networks/).
+In this example, we are implementing the S-Value Feed on the Kaia Kairos TestNet. Bạn có thể xác minh địa chỉ nhận S-Value của Kaia Kairos [tại đây](https://docs.supra.com/oracles/data-feeds/pull-oracle/networks).
 
 ### Step 3: Get The S-Value Crypto Price
 
@@ -145,4 +145,4 @@ getEthUsdtPrice()
 
 ## Conclusion
 
-In this tutorial, you learned how to request an ETH/USD price using the SupraOracle price feed solution. With SupraOracle, you can also generate random numbers in your smart contract. Curious about this process, visit this [guide](https://metaverse-knowledge-kit.klaytn.foundation/docs/decentralized-oracle/oracle-providers/supraOracles-tutorial) on integrating SupraVRF on Kaia. For more in-depth guides on SupraOracles, please refer to the [SupraOracles Docs](https://supraoracles.com/docs/development-guides).
+In this tutorial, you learned how to request an ETH/USD price using the SupraOracle price feed solution. With SupraOracle, you can also generate random numbers in your smart contract. Nếu bạn tò mò về quy trình này, hãy truy cập [Tài liệu Supra dVRF](https://docs.supra.com/dvrf). Để biết thêm các hướng dẫn chi tiết về SupraOracles, vui lòng tham khảo [Supra Docs](https://docs.supra.com/oracles/data-feeds).
