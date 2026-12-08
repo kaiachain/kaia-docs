@@ -1,6 +1,7 @@
 export const sidebar = {
     type: 'category',
     label: 'web3j-ext',
+    className: 'sidebar-status sidebar-status--deprecated',
     link: {type: 'doc', id: 'references/sdk/web3j-ext/getting-started'},
     items: [
         {type: 'doc', label: 'Getting-Started', key: 'getting-started-web3j', id: 'references/sdk/web3j-ext/getting-started'},

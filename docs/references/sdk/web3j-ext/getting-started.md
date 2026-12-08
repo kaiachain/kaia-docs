@@ -1,5 +1,11 @@
 # Web3j extension for kaia
 
+:::warning[Deprecated]
+
+`web3j-ext` is deprecated and gets no new features. Do not start new projects on it. For standard Ethereum-style transactions in Java, use [web3j](https://docs.web3j.io/) directly. For Kaia-specific features such as fee delegation, use [ethers-ext v6](../ethers-ext/getting-started.md), [viem-ext](../viem-ext/getting-started.md) or [web3py-ext](../web3py-ext/getting-started.md).
+
+:::
+
 ## Requirements
 
 ### Setting Java
@@ -35,7 +41,7 @@ For basic web3j usage, you can learn through [Web3j tutorial](https://docs.web3j
 
 ### Send Fee Delegated Transaction on Kairos Testnet
 
-If you want to know more about the concept of fee delegated transaction supported by kaia network, please refer to [kaiadocs](https://docs.klaytn.foundation/content/klaytn/design/transactions).
+If you want to know more about the concept of fee delegated transaction supported by kaia network, please refer to [Fee Delegation](../../../build/transactions/fee-delegation.md).
 
 Check FeeDelegatedValueTransferExample.java file in web3j-ext [examples](https://github.com/kaiachain/kaia-sdk/tree/dev/web3j-ext/web3j-ext/src/main/java/org/web3j/example).
 ```java

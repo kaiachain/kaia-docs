@@ -547,7 +547,6 @@ const sidebars = {
   refSidebar: [
     'references/references',
     'references/public-en',
-    'references/migrate-from-ankr',
     {
       type: 'category',
       label: 'RPC API Reference',
@@ -569,21 +568,34 @@ const sidebars = {
       label: 'SDKs and Libraries',
       link: { type: 'doc', id: 'references/sdk/sdk' },
       items: [
+        // Active
         require('./docs/references/sdk/ethers-ext/sidebar').sidebar,
-        require('./docs/references/sdk/ethers-ext-prior-v1-0-1/sidebar')
-          .sidebar,
-        require('./docs/references/sdk/web3js-ext/sidebar').sidebar,
         require('./docs/references/sdk/viem-ext/sidebar').sidebar,
-        require('./docs/references/sdk/web3j-ext/sidebar').sidebar,
         require('./docs/references/sdk/web3py-ext/sidebar').sidebar,
         'references/sdk/viem/viem',
-        'references/sdk/caver-js/caver-js',
-        'references/sdk/caver-java/caver-java',
+        // Legacy: older versions, deprecated and discontinued SDKs
+        require('./docs/references/sdk/ethers-ext-prior-v1-0-1/sidebar')
+          .sidebar,
+        {
+          type: 'doc',
+          id: 'references/sdk/caver-js/caver-js',
+          label: 'caver-js',
+          className: 'sidebar-status sidebar-status--deprecated',
+        },
+        {
+          type: 'doc',
+          id: 'references/sdk/caver-java/caver-java',
+          label: 'caver-java',
+          className: 'sidebar-status sidebar-status--deprecated',
+        },
+        require('./docs/references/sdk/web3j-ext/sidebar').sidebar,
+        require('./docs/references/sdk/web3js-ext/sidebar').sidebar,
       ],
     },
     'references/signed-message',
     'references/transaction-error-codes',
     'references/contract-addresses',
+    'references/migrate-from-ankr',
     ...commonSidebar,
   ],
   miniDappSidebar: [
