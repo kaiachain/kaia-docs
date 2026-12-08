@@ -1,6 +1,11 @@
 # 単位
 
-単位変換のために、Kaia-sdkは kaia、Gkei、および kei の変換をサポートするユーティリティを提供しています。対応ユニット](https://docs.kaia.io/learn/kaia-native-token/#units-of-kaia-)を参照。
+:::warning\[Deprecated]
+
+`web3j-ext` は非推奨となっており、新機能は追加されません。そこで新しいプロジェクトを開始しないでください。 Javaで標準的なイーサリアム形式のトランザクションを行う場合は、[web3j](https://docs.web3j.io/)を直接ご利用ください。手数料の委任など、Kaia固有の機能については、[ethers-ext v6](../../ethers-ext/getting-started.md)、[viem-ext](../../viem-ext/getting-started.md)、または[web3py-ext](../../web3py-ext/getting-started.md)をご利用ください。
+
+:::
+単位変換については、Kaia-sdk では `kaia`、`Gkei`、`kei` を変換するためのユーティリティがサポートされています。対応ユニット](https://docs.kaia.io/learn/kaia-native-token/#units-of-kaia-)を参照。
 
 <CH.Spotlight>
 <CH.Code>
@@ -41,7 +46,7 @@ Convert from kaia to kei 1000000000000000000
 
 ---
 
-他の単位をKaiaに変換するには、`KaiaConvert.fromKei`を使う。最初のパラメータは値、2番目のパラメータは `kei/Gkei/kaia` の単位型である。
+他の単位をKaiaに変換するには、`KaiaConvert.fromKei`を使う。最初の引数は値、2番目の引数は `kei/Gkei/kaia` の単位タイプです。
 
 <CH.Code>
 
