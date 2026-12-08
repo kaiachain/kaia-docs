@@ -8,6 +8,15 @@
   Kaia 固有の RPC の両方にアクセスできるようにする。
 - MetaMask（`window.ethereum`）とKaia Wallet（`window.klaytn`）の両方に対応するための、`ethers.Web3Provider`のそのまま置き換え可能な代替プロバイダー
 
+:::info[Version [サポート]
+
+- **ethers v6** (`@kaiachain/ethers-ext/v6`)：推奨されます。すべての新機能はここに追加されます。
+- **ethers v5** (`@kaiachain/ethers-ext/v5`)：セキュリティ修正のみです。新機能は追加されず、今後のKaiaハードフォークにも対応されません。
+
+必ず `@kaiachain/ethers-ext/v6` または `@kaiachain/ethers-ext/v5` からインポートしてください。バージョン指定のないインポートパスは、現在 v5 に解決されますが、今後のメジャーリリースでは v6 に変更される予定です。
+
+:::
+
 ## エーテルV6に関する注意事項
 
 `kaiachain/ethers-ext`はethers v5とv6の両方をサポートしている。ただし、各 `ethers` バージョンで指定されている正しいパッケージを使用する必要がある。そのため、ethers v5は`@kaiachain/ethers-ext/v5`のパッケージと使用する必要があり、ethers v6は`@kaiachain/ethers-ext/v6`とのみ互換性がある。
