@@ -4,7 +4,7 @@
 
 The network performance is measured based on the worst hardware specification within the network. According to the blockchain network structure, it is only possible to be scaled up vertically \(increasing hardware capacity\). Hence, it is recommended that all the nodes within the network should have the best hardwares having the similar specifications with each other at least.
 
-If you're curious about the rationale of this hardware spec, the medium article [Determining optimal hardware specs for Kaia node operators](https://klaytn.foundation/node-operator-optimal-specs/) would help you understand.
+Nếu bạn tò mò về cơ sở lý luận đằng sau thông số kỹ thuật phần cứng này, bài viết trên Medium [Xác định thông số kỹ thuật phần cứng tối ưu cho các nhà điều hành nút Kaia](https://web.archive.org/web/20240624095936/https://klaytn.foundation/node-operator-optimal-specs/) sẽ giúp bạn hiểu rõ hơn.
 
 Các phần sau đây trình bày các thông số kỹ thuật được khuyến nghị cho các CN.
 
