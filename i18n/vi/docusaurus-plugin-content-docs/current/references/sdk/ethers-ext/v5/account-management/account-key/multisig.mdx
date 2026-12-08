@@ -1,5 +1,11 @@
 # Multisig Account Key
 
+:::warning[Security [chỉ các bản sửa lỗi]
+
+`@kaiachain/ethers-ext/v5` (dành cho ethers v5) chỉ nhận các bản vá lỗi bảo mật. Phiên bản này không có tính năng mới nào và cũng không được cập nhật để tương thích với các bản hard fork Kaia trong tương lai. Đối với các dự án mới, hãy sử dụng [phiên bản v6 của trang này](../../../v6/account-management/account-key/multisig.mdx).
+
+:::
+
 **AccountKeyWeightedMultiSig** is an account key type containing a threshold and WeightedPublicKeys which contains a list consisting of a public key and its weight.
 
 In order for a transaction to be valid for an account associated with **AccountKeyWeightedMultiSig**, the following conditions should be satisfied:
