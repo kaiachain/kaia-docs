@@ -12,7 +12,7 @@
 
 - [カイア・ウォレット](https://chromewebstore.google.com/detail/kaia-wallet/jblndlipeogpafnldhgmapagcccfchpi)
 - [Remix IDE](https://remix.ethereum.org/)
-- [KaiaプラグインをRemixで](https://klaytn.foundation/using-klaytn-plugin-on-remix/)
+- [Remix上のKaiaプラグイン](https://web.archive.org/web/20240529030753/https://klaytn.foundation/using-klaytn-plugin-on-remix/)
 - [Faucet](https://faucet.kaia.io)からKAIAをテストする。
 
 ## はじめに
@@ -42,7 +42,7 @@ contract ISupraSValueFeedExample {
 }
 ```
 
-この例では、Kaia Kairos TestNetにS-Value Feedを実装しています。カイア・カイロスS-Valueのフィードアドレスは[こちら](https://supraoracles.com/docs/get-started/networks/)で確認できます。
+この例では、Kaia Kairos TestNetにS-Value Feedを実装しています。 Kaia KairosのS-Valueフィードアドレスは、[こちら](https://docs.supra.com/oracles/data-feeds/pull-oracle/networks)でご確認いただけます。
 
 ### ステップ3: S-Value暗号価格を取得する
 
@@ -145,4 +145,4 @@ getEthUsdtPrice()
 
 ## 結論
 
-このチュートリアルでは、SupraOracle 価格フィードソリューションを使用して ETH/USD 価格を要求する方法を学びました。 SupraOracleを使えば、スマートコントラクト内で乱数を生成することもできる。このプロセスに興味がある方は、カイアにSupraVRFを統合するための[ガイド](https://metaverse-knowledge-kit.klaytn.foundation/docs/decentralized-oracle/oracle-providers/supraOracles-tutorial)をご覧ください。 SupraOraclesに関するより詳細なガイドについては、[SupraOracles Docs](https://supraoracles.com/docs/development-guides) を参照してください。
+このチュートリアルでは、SupraOracle 価格フィードソリューションを使用して ETH/USD 価格を要求する方法を学びました。 SupraOracleを使えば、スマートコントラクト内で乱数を生成することもできる。このプロセスについて詳しく知りたい方は、[Supra dVRF ドキュメント](https://docs.supra.com/dvrf)をご覧ください。 SupraOraclesに関するより詳しいガイドについては、[Supra Docs](https://docs.supra.com/oracles/data-feeds)をご覧ください。
