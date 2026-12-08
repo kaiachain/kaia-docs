@@ -17,7 +17,7 @@
 
 ### 요약
 
-랜다오 하드포크는 [v1.12.0 릴리스](https://github.com/klaytn/klaytn/releases/tag/v1.12.0)와 함께 도입되었습니다. KIP-113](https://kips.klaytn.foundation/KIPs/kip-113), [KIP-114](https://kips.klaytn.foundation/KIPs/kip-114), [KIP-146](https://kips.klaytn.foundation/KIPs/kip-146)에 따라 랜다오 온체인 무작위성을 구현하는 선택적 하드포크를 구현합니다.
+랜다오 하드포크는 [v1.12.0 릴리스](https://github.com/klaytn/klaytn/releases/tag/v1.12.0)와 함께 도입되었습니다. 이 업데이트는 [KIP-113](https://kips.kaia.io/KIPs/kip-113), [KIP-114](https://kips.kaia.io/KIPs/kip-114), [KIP-146](https://kips.kaia.io/KIPs/kip-146)에 따라 Randao 온체인 난수 생성 방식을 구현하는 선택적 하드포크를 적용합니다.
 
 ## 칸쿤
 
@@ -50,7 +50,7 @@
 
 ### 요약
 
-KIP-103 하드포크는 [v1.10.2 릴리스](https://github.com/klaytn/klaytn/releases/tag/v1.10.2)와 함께 도입되었습니다. 여기에는 트레이더 리밸런싱의 기술 사양인 [KIP-103](https://kips.klaytn.foundation/KIPs/kip-103)의 구현([KGP-6](https://govforum.klaytn.foundation/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157))이 포함되어 있습니다.
+KIP-103 하드포크는 [v1.10.2 릴리스](https://github.com/klaytn/klaytn/releases/tag/v1.10.2)와 함께 도입되었습니다. 여기에는 재무 재조정([KGP-6](https://govforum.kaia.io/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157))에 대한 기술 사양인 [KIP-103](https://kips.kaia.io/KIPs/kip-103)의 구현 내용이 포함되어 있습니다.
 
 ### 재무 재조정 <a id="treasury-rebalance"></a>
 
@@ -70,7 +70,7 @@ KIP-103 하드포크는 [v1.10.2 릴리스](https://github.com/klaytn/klaytn/rel
 
 ### 요약
 
-코레 하드포크는 [v1.10.0 릴리스](https://github.com/klaytn/klaytn/releases/tag/v1.10.0)와 함께 도입되었습니다. 온체인 거버넌스 투표 방식([KIP-81](https://kips.klaytn.foundation/KIPs/kip-81)), 새로운 GC 보상 구조([KIP-82](https://kips.klaytn.foundation/KIPs/kip-82)) 및 EVM 변경 사항을 구현한 것입니다.
+코레 하드포크는 [v1.10.0 릴리스](https://github.com/klaytn/klaytn/releases/tag/v1.10.0)와 함께 도입되었습니다. 이는 온체인 거버넌스 투표 방식([KIP-81](https://kips.kaia.io/KIPs/kip-81)), 새로운 GC 보상 구조([KIP-82](https://kips.kaia.io/KIPs/kip-82)), 그리고 EVM 변경 사항을 구현한 것입니다.
 
 ## 마그마 <a id="magma"></a>
 
@@ -81,7 +81,7 @@ KIP-103 하드포크는 [v1.10.2 릴리스](https://github.com/klaytn/klaytn/rel
 
 ### 요약
 
-마그마 하드포크는 [v1.9.0 릴리스](https://github.com/klaytn/klaytn/releases/tag/v1.9.0)와 함께 도입되었습니다. 여기에는 동적 가스 요금 책정 메커니즘인 [#1493](https://github.com/klaytn/klaytn/pull/1493))이 포함되며 [KIP-71](https://kips.klaytn.foundation/KIPs/kip-71)의 구현입니다.
+마그마 하드포크는 [v1.9.0 릴리스](https://github.com/klaytn/klaytn/releases/tag/v1.9.0)와 함께 도입되었습니다. 이 기능에는 동적 가스 수수료 책정 메커니즘인 [#1493](https://github.com/klaytn/klaytn/pull/1493)이 포함되어 있으며, [KIP-71](https://kips.kaia.io/KIPs/kip-71)을 구현한 것입니다.
 
 ## EthTxType <a id="eth-tx-type"></a>
 
