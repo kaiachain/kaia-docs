@@ -8,6 +8,15 @@
   Kaia 特定 RPC 的访问。
 - 可直接替换 `ethers.Web3Provider`，同时支持 MetaMask（`window.ethereum`）和 Kaia Wallet（`window.klaytn`）
 
+:::info[Version [支持]
+
+- **ethers v6** (`@kaiachain/ethers-ext/v6`)：推荐使用。所有新功能都会添加到这里。
+- **ethers v5** (`@kaiachain/ethers-ext/v5`)：仅包含安全修复。它不会新增任何功能，也不会为未来的Kaia硬分叉进行更新。
+
+请务必从 `@kaiachain/ethers-ext/v6` 或 `@kaiachain/ethers-ext/v5` 导入。目前，不带版本子路径的导入路径解析为 v5，计划在未来的一个主要版本中更改为 v6。
+
+:::
+
 ## ethers v6 注意事项
 
 `@kaiachain/ethers-ext` 同时支持 ethers v5 和 v6。不过，您需要使用为每个 `ethers` 版本指定的正确软件包。因此，ethers v5 必须与 `@kaiachain/ethers-ext/v5` 中的软件包一起使用，而 ethers v6 只能与 `@kaiachain/ethers-ext/v6`兼容。
