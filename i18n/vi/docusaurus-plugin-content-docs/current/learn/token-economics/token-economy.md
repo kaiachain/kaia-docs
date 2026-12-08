@@ -55,7 +55,7 @@ The Kaia Ecosystem Fund will be used to fund activities that improve the Kaia ec
 5. **Governance Committee Budget**: This budget is allocated for the operation of committees in specific sectors such as Gaming, DeFi, and Community. These committees aim to grow the Kaia Blockchain ecosystem in their respective sectors.
 6. **Other ecosystem and community-building activities**
 
-The administration of the Kaia Ecosystem Fund follows a process in which the Governance Council (GC) reviews and approves the use of funds in public forums on [Kaia Square](https://square.klaytn.foundation/Home). The Foundation will submit a quarterly budget proposal for each category to the GC for approval. Within the approved budget, each specific use will be reviewed and approved again by the GC. All execution details are transparently disclosed.
+Việc quản lý Quỹ Hệ sinh thái Kaia tuân theo một quy trình trong đó Hội đồng Quản trị (GC) xem xét và phê duyệt việc sử dụng quỹ thông qua các diễn đàn công khai trên [Kaia Square](https://square.kaia.io/Home). The Foundation will submit a quarterly budget proposal for each category to the GC for approval. Within the approved budget, each specific use will be reviewed and approved again by the GC. All execution details are transparently disclosed.
 
 New proposals for the use of KEF can be made via the GC, requiring individual approval. Plans are in place to develop a structure allowing more ecosystem participants to efficiently propose and participate in KEF use. For categories requiring specialized and rapid decision-making, separate governance committees may operate.
 
