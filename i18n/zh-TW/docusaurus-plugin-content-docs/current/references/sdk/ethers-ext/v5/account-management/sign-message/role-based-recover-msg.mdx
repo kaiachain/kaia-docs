@@ -1,5 +1,11 @@
 # 基於角色的賬戶密鑰
 
+:::warning[Security [僅限修正]
+
+`@kaiachain/ethers-ext/v5`（適用於 ethers v5）僅接收安全性修補程式。它不會新增任何功能，也不會針對未來的 Kaia 硬分叉進行更新。對於新專案，請使用 [此頁面的 v6 版本](../../../v6/account-management/sign-message/role-based-recover-msg.mdx)。
+
+:::
+
 **AccountKeyRoleBased** 表示基於角色的密鑰。如果賬戶有一個**基於賬戶密鑰角色的**對象，且交易類型為**除賬戶更新外的**，那麼驗證過程將根據每個角色進行，如下所示：
 
 <CH.Spotlight>
