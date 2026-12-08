@@ -11,5 +11,5 @@
 
 このオラクルネットワークは現在、KaiaメインネットとKaia Kairosテストネットで稼働している。カイアのデータフィードとランダム性への接続を開始するには、以下のガイドを参照してください：
 
-- [ウィットネット・プライス・フィード・チュートリアル](https://metaverse-knowledge-kit.klaytn.foundation/docs/decentralized-oracle/oracle-providers/witnet-tutorial)
+- [Witnet 価格フィード](https://docs.witnet.io/smart-contracts/witnet-data-feeds)
 - [Witnetを利用したKaia上のランダム数作成](https://medium.com/klaytn/random-number-generation-on-klaytn-with-witnet-ae136dad0562)
