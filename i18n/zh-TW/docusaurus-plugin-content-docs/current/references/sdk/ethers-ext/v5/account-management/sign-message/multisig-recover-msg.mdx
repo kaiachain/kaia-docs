@@ -1,5 +1,11 @@
 # 多用戶賬戶密鑰
 
+:::warning[Security [僅限修正]
+
+`@kaiachain/ethers-ext/v5`（適用於 ethers v5）僅接收安全性修補程式。它不會新增任何功能，也不會針對未來的 Kaia 硬分叉進行更新。對於新專案，請使用 [此頁面的 v6 版本](../../../v6/account-management/sign-message/multisig-recover-msg.mdx)。
+
+:::
+
 **AccountKeyWeightedMultiSig** 是一種賬戶密鑰類型，包含一個閾值和加權公鑰（WeightedPublicKeys），後者包含一個由公鑰及其權重組成的列表。
 
 要使與 **AccountKeyWeightedMultiSig** 關聯的賬戶的交易有效，必須滿足以下條件：
