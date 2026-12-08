@@ -1,5 +1,11 @@
 # Di sản
 
+:::warning[Deprecated]
+
+`web3j-ext` đã bị loại bỏ và sẽ không còn được bổ sung tính năng mới. Đừng bắt đầu các dự án mới trên đó. Đối với các giao dịch tiêu chuẩn theo kiểu Ethereum trong Java, hãy sử dụng trực tiếp [web3j](https://docs.web3j.io/). Đối với các tính năng dành riêng cho Kaia như ủy quyền phí, hãy sử dụng [ethers-ext v6](../../ethers-ext/getting-started.md), [viem-ext](../../viem-ext/getting-started.md) hoặc [web3py-ext](../../web3py-ext/getting-started.md).
+
+:::
+
 TxTypeLegacyTransaction represents a type of transactions existed previously in kaia.
 
 Loại giao dịch này có thể tạo tài khoản, chuyển mã thông báo, triển khai hợp đồng thông minh, thực hiện hợp đồng thông minh hoặc thực hiện kết hợp những hoạt động đã đề cập ở trên.
@@ -184,7 +190,7 @@ For **web3j-credentials**, sign transaction with with `KlayTransactionEncoder.si
 
 ---
 
-Using `ethSendRawTransaction` method to send the signed transaction to the blockchain.
+Sử dụng phương thức `ethSendRawTransaction` để gửi giao dịch đã được ký lên blockchain.
 
 ```java txTypeLegacyTransaction.java focus=51:52
 
