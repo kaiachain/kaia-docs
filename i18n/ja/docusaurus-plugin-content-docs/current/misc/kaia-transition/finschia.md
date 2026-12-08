@@ -6,7 +6,7 @@
 
 Finschiaは旧LINE Blockchain Mainnetの状態を移行したCosmos-SDKベースのチェーンで、2022年12月22日にローンチされた。
 
-Klaytnの[KGP-25](https://govforum.klaytn.foundation/t/kgp-25-klaytn-finschia-mainnet-merge/719)とFinschiaの[FGP-23](https://www.mintscan.io/finschia/proposals/23)のオンチェーン提案が承認された後、2つのチェーンは段階的な技術統合を進めている。
+Klaytnの[KGP-25](https://govforum.kaia.io/t/kgp-25-klaytn-finschia-mainnet-merge/719)およびFinschiaの[FGP-23](https://www.mintscan.io/finschia/proposals/23)というオンチェーン提案が承認されたことを受け、両チェーンでは段階的な技術統合が進められています。
 
 フィンシャ・メインネットのネイティブ（ベース）コインであるFNSAトークンは、カイア・メインネットと共に起動すると、カイア・ポータルを通じてKAIAトークンに変換（スワップ＆ブリッジ）することができます。 KAIAはKaiaメインネットのネイティブコインです。
 
