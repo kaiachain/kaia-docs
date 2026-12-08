@@ -435,6 +435,7 @@ Mỗi phản hồi đều có tiêu đề `X-Request-ID`. Hãy đính kèm thôn
 Một tập lệnh Node.js thực hiện toàn bộ quá trình chuyển nhượng hoặc hoán đổi. Nó kiểm tra lộ trình, in ra tất cả các đề xuất và chọn đề xuất tốt nhất (hoặc đề xuất được chỉ định trong `PROVIDER`). Đối với một cầu nối, nó sẽ xác nhận đề nghị, phê duyệt token nếu cần thiết, thực hiện chuyển khoản, theo dõi giao dịch cho đến khi nó đến nơi và nhận token trên chuỗi đích nếu đó là giao dịch Wormhole. Đối với giao dịch hoán đổi trên Kaia, hệ thống sẽ xác nhận token nếu cần thiết, đưa ra báo giá lại và thực hiện giao dịch hoán đổi. Theo mặc định, hệ thống sẽ sử dụng một lượng nhỏ; hãy thay đổi `ROUTE` để chọn một lộ trình khác: sử dụng một loại tiền điện tử gốc làm `fromToken` (ví dụ: `0x0000…0000`, tương ứng với việc hoán đổi từ ETH trên Ethereum sang USDT trên Kaia), hoặc cả hai ID chuỗi `8217` để thực hiện giao dịch hoán đổi trên Kaia.
 
 <details>
+
 <summary>Hiển thị toàn bộ đoạn mã Node.js</summary>
 
 <Tabs groupId="evm-library">
