@@ -1,5 +1,11 @@
 # Web3.js Extension for kaia
 
+:::danger\[Discontinued]
+
+`@kaiachain/web3js-ext` đã ngừng phát triển và sẽ không còn nhận được các bản cập nhật nào nữa, vì [web3.js đã bị ngừng hỗ trợ](https://blog.chainsafe.io/web3-js-sunset/) bởi các nhà phát triển chính. Hãy sử dụng [ethers-ext v6](../ethers-ext/getting-started.md) hoặc [viem-ext](../viem-ext/getting-started.md) thay thế.
+
+:::
+
 [Phần mở rộng Web3.js cho kaia](https://github.com/kaiachain/kaia-sdk/tree/main/web3js-ext) cung cấp:
 
 - Drop-in replacement to `new Web3(...)` that supports both Ethereum and kaia transaction types involving AccountKey and TxTypes. See [Modifications to the Web3 object](#modifications-to-the-web3-object) section for details
