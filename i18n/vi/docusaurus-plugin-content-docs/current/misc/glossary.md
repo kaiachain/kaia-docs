@@ -84,7 +84,7 @@ A council of organizations that are responsible for governing the Kaia blockchai
 
 A design document providing information to Kaia stakeholders regarding new features or processes for the Kaia blockchain network. KIPs are intended to provide a consistent and controlled mechanism for proposing, reviewing and adopting protocol upgrades and innovations. They allow advocates to collaborate with the Kaia community to refine any potential protocol upgrades before being considered for inclusion in the software.
 
-Some of typical examples of KIP are [KIP-7](http://kips.klaytn.foundation/KIPs/kip-7), [KIP-17](http://kips.klaytn.foundation/KIPs/kip-17), and [KIP-37](http://kips.klaytn.foundation/KIPs/kip-37).
+Một số ví dụ điển hình về KIP là [KIP-7](https://kips.kaia.io/KIPs/kip-7), [KIP-17](https://kips.kaia.io/KIPs/kip-17) và [KIP-37](https://kips.kaia.io/KIPs/kip-37).
 
 ### Kaia State
 
