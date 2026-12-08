@@ -8,6 +8,15 @@
   Kaia-specific RPCs.
 - MetaMask(`window.ethereum`)와 Kaia Wallet(`window.klaytn`) 모두에서 작동하도록 `ethers.Web3Provider`를 바로 대체할 수 있는 솔루션
 
+:::info[Version [지원]
+
+- **ethers v6** (`@kaiachain/ethers-ext/v6`): 권장합니다. 모든 새로운 기능은 여기에 추가됩니다.
+- **ethers v5** (`@kaiachain/ethers-ext/v5`): 보안 수정 사항만 포함되어 있습니다. 새로운 기능이 추가되지 않으며, 향후 Kaia 하드포크에 맞춰 업데이트되지도 않습니다.
+
+항상 `@kaiachain/ethers-ext/v6` 또는 `@kaiachain/ethers-ext/v5`에서 가져오십시오. 버전 하위 경로가 없는 임포트 경로는 현재 v5로 해석되지만, 향후 주요 릴리스에서 v6로 변경될 예정입니다.
+
+:::
+
 ## Note for ethers v6
 
 `@kaiachain/ethers-ext` supports both ethers v5 and v6. However, you need to use the right packages which are specified for each `ethers` version. So ethers v5 must be used with packages from `@kaiachain/ethers-ext/v5` and ethers v6 is only compatible with `@kaiachain/ethers-ext/v6`.
