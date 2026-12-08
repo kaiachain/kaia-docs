@@ -4,7 +4,7 @@
 
 网络性能是根据网络内最差的硬件规格来衡量的。根据区块链网络结构，它只能纵向扩展（增加硬件容量）。因此，建议网络内的所有节点至少都应拥有规格相似的最佳硬件。
 
-如果你想了解这一硬件规格的原理，medium 上的文章[为 Kaia 节点操作员确定最佳硬件规格](https://klaytn.foundation/node-operator-optimal-specs/) 会帮助你理解。
+如果您想了解这一硬件配置的依据，Medium 上那篇题为《确定 Kaia 节点运营商的最佳硬件配置》的文章（https://web.archive.org/web/20240624095936/https://klaytn.foundation/node-operator-optimal-specs/）将有助于您理解。
 
 以下各节列出了对 CN 的推荐规格。
 
