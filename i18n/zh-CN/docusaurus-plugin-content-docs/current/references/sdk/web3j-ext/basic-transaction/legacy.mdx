@@ -1,5 +1,11 @@
 # 传统
 
+:::warning[Deprecated]
+
+`web3j-ext` 已被废弃，且不再添加新功能。请不要在该平台上启动新项目。在 Java 中进行标准的以太坊风格交易时，请直接使用 [web3j](https://docs.web3j.io/)。对于 Kaia 特有的功能（如费用委托），请使用 [ethers-ext v6](../../ethers-ext/getting-started.md)、[viem-ext](../../viem-ext/getting-started.md) 或 [web3py-ext](../../web3py-ext/getting-started.md)。
+
+:::
+
 TxTypeLegacyTransaction 代表 kaia 以前存在的一种事务类型。
 
 这种类型的交易可以创建账户、转移代币、部署智能合约、执行智能合约，或执行上述交易的组合。
@@ -184,7 +190,7 @@ public class LegacyExample implements keySample {
 
 ---
 
-使用 `ethSendRawTransaction` 方法将签名交易发送到区块链。
+使用 `ethSendRawTransaction` 方法将已签名的交易发送至区块链。
 
 ```java txTypeLegacyTransaction.java focus=51:52
 
