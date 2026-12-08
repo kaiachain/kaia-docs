@@ -1,5 +1,11 @@
 # Web3j extension for kaia
 
+:::warning\[Deprecated]
+
+`web3j-ext` đã bị loại bỏ và sẽ không còn được bổ sung tính năng mới. Đừng bắt đầu các dự án mới trên đó. Đối với các giao dịch tiêu chuẩn theo kiểu Ethereum trong Java, hãy sử dụng trực tiếp [web3j](https://docs.web3j.io/). Đối với các tính năng dành riêng cho Kaia như ủy quyền phí, hãy sử dụng [ethers-ext v6](../ethers-ext/getting-started.md), [viem-ext](../viem-ext/getting-started.md) hoặc [web3py-ext](../web3py-ext/getting-started.md).
+
+:::
+
 ## Requirements
 
 ### Setting Java
@@ -35,11 +41,11 @@ For basic web3j usage, you can learn through [Web3j tutorial](https://docs.web3j
 
 ### Send Fee Delegated Transaction on Kairos Testnet
 
-If you want to know more about the concept of fee delegated transaction supported by kaia network, please refer to [kaiadocs](https://docs.klaytn.foundation/content/klaytn/design/transactions).
+Nếu bạn muốn tìm hiểu thêm về khái niệm giao dịch ủy quyền phí được hỗ trợ bởi mạng Kaia, vui lòng tham khảo [Ủy quyền phí](../../../build/transactions/fee-delegation.md).
 
 Check FeeDelegatedValueTransferExample.java file in web3j-ext [examples](https://github.com/kaiachain/kaia-sdk/tree/dev/web3j-ext/web3j-ext/src/main/java/org/web3j/example).
 
-```file
+```java
 package org.web3j.example;
 
 import java.io.IOException;
@@ -119,7 +125,7 @@ public class FeeDelegatedValueTransferExample implements keySample {
 
 Run examples
 
-```file
+```java
 import org.web3j.example.FeeDelegatedValueTransferExample;
 
 public class quickstart {
