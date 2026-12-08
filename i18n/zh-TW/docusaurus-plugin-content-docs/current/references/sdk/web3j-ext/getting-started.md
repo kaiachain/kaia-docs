@@ -1,5 +1,11 @@
 # Web3j extension for kaia
 
+:::warning\[Deprecated]
+
+`web3j-ext` 已宣告過時，且不再新增任何功能。請勿在該平台上啟動新專案。若要在 Java 中進行標準的以太坊風格交易，請直接使用 [web3j](https://docs.web3j.io/)。若需使用 Kaia 專屬功能（例如手續費委派），請使用 [ethers-ext v6](../ethers-ext/getting-started.md)、[viem-ext](../viem-ext/getting-started.md) 或 [web3py-ext](../web3py-ext/getting-started.md)。
+
+:::
+
 ## 要求
 
 ### 設置 Java
@@ -35,11 +41,11 @@ dependencies {
 
 ### 在 Kairos Testnet 上發送費用委託交易
 
-如果您想進一步瞭解 kaia 網絡支持的收費委託交易的概念，請參閱 [kaiadocs](https://docs.klaytn.foundation/content/klaytn/design/transactions)。
+若您想進一步了解 Kaia 網路所支援的「手續費委託交易」概念，請參閱 [手續費委託](../../../build/transactions/fee-delegation.md)。
 
 檢查 web3j-ext [examples](https://github.com/kaiachain/kaia-sdk/tree/dev/web3j-ext/web3j-ext/src/main/java/org/web3j/example) 中的 FeeDelegatedValueTransferExample.java 文件。
 
-```file
+```java
 package org.web3j.example;
 
 import java.io.IOException;
@@ -119,7 +125,7 @@ public class FeeDelegatedValueTransferExample implements keySample {
 
 運行示例
 
-```file
+```java
 import org.web3j.example.FeeDelegatedValueTransferExample;
 
 public class quickstart {
