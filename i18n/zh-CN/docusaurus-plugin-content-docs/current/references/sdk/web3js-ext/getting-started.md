@@ -1,5 +1,11 @@
 # kaia 的 Web3.js 扩展
 
+:::danger\[Discontinued]
+
+`@kaiachain/web3js-ext` 已停止维护，不再进行更新，因为 [web3.js 已被其维护者宣布终止支持](https://blog.chainsafe.io/web3-js-sunset/)。请改用 [ethers-ext v6](../ethers-ext/getting-started.md) 或 [viem-ext](../viem-ext/getting-started.md)。
+
+:::
+
 [Web3.js Extension for kaia](https://github.com/kaiachain/kaia-sdk/tree/main/web3js-ext) 提供：
 
 - 可直接替代 `new Web3(...)`，支持涉及 AccountKey 和 TxTypes 的以太坊和 kaia 交易类型。详见[修改 Web3 对象]（#modifications-to-the-web3-object）部分
