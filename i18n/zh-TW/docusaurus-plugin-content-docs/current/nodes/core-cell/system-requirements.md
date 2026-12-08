@@ -4,7 +4,7 @@
 
 網絡性能是根據網絡內最差的硬件規格來衡量的。根據區塊鏈網絡結構，它只能縱向擴展（增加硬件容量）。因此，建議網絡內的所有節點至少都應擁有規格相似的最佳硬件。
 
-如果你想了解這一硬件規格的原理，medium 上的文章[為 Kaia 節點操作員確定最佳硬件規格](https://klaytn.foundation/node-operator-optimal-specs/) 會幫助你理解。
+若您對這項硬體規格的依據感到好奇，Medium 上的這篇文章 [為 Kaia 節點營運商確定最佳硬體規格](https://web.archive.org/web/20240624095936/https://klaytn.foundation/node-operator-optimal-specs/) 將有助於您理解。
 
 以下各節列出針對 CN 的建議規格。
 
