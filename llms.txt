@@ -160,7 +160,6 @@ Information about supported wallets on Kaia and how to configure them.
 - Install Core Cell: 
   - [Before You Install](https://docs.kaia.io/nodes/core-cell/install/before-you-install): Prerequisites and initial setup steps before installing Core Cell nodes.
   - [Install Consensus Nodes](https://docs.kaia.io/nodes/core-cell/install/install-consensus-nodes): To install Consensus Nodes (CNs), download the latest Kaia release, extract it, configure the kscnd.conf file with network settings, and start the node using the kscnd binary.
-  - [Install Proxy Nodes](https://docs.kaia.io/nodes/core-cell/install/install-proxy-nodes): To install Proxy Nodes (PNs), download the latest Kaia release, extract it, configure the kscnd.conf file with network settings, and start the node using the kscnd binary.
 - [Monitor Core Cell](https://docs.kaia.io/nodes/core-cell/monitoring-setup): To monitor Core Cell nodes, install and configure Telegraf on each node, then view metrics at the official Kaia monitoring site.
 - [Configure High Availability](https://docs.kaia.io/nodes/core-cell/h-a-setup/): To ensure continuous Core Cell operation, set up active-standby CNs for bare-metal (manual failover), or use cloud snapshots for rapid, automatic node replacement.
 - [Node Security](https://docs.kaia.io/nodes/core-cell/node-security): (Best Practice) Secure your node: update software, use strong access controls, limit open ports, and safeguard cryptographic keys—follow best practices to prevent compromise.

@@ -1,8 +1,107 @@
-# Install Proxy Nodes
+---
+sidebar_label: Proxy Node (PN)
+---
 
-## Download
+# Proxy Node (PN)
 
-You can download the latest version of the `kpn`  on [Download](../../downloads/downloads.md) page.
+:::warning[Retired in Kaia v3.0]
+
+The proxy node (PN) role was retired by the Permissionless hardfork ([KIP-311](https://kips.kaia.io/KIPs/kip-311)). Kaia v3.0.0 and later have no `kpn` or `kspn` binary or package, and `--nodetype pn` fails at startup. Endpoint Nodes now connect to Consensus Nodes directly.
+
+This page is kept for operators who still run a PN on a version before v3.0. Do not use it to set up a new node.
+
+:::
+
+## What a Proxy Node was <a id="what-a-proxy-node-was"></a>
+
+Before Kaia v3.0, the network had three node types: Consensus Node (CN), Proxy Node (PN) and Endpoint Node (EN). A Core Cell was one CN with two or more PNs.
+
+- A PN was the Core Cell's interface to the rest of the network. It passed transaction requests from ENs to its CN and propagated new blocks down to the ENs.
+- A CN accepted connections only from other CNs and from the PNs of its own Core Cell. The PNs kept the CN off the public Internet and reduced the direct load between ENs and CNs.
+- PNs found each other and the ENs through the EN bootnode, and could scale out as the number of ENs grew.
+
+![Core Cell with Proxy Nodes](/img/nodes/cn_set.png)
+
+| Name | Description | Network Security | Quantity |
+| :--- | :--- | :--- | :--- |
+| PN | - A node that submitted transactions received from the Endpoint Node Network to the CN. <br/>- It propagated the created blocks to the Endpoint Node Network. <br/>- It could scale out horizontally depending on the number of ENs. | - It was connected to the CN in the Core Cell, and its IP and ports were public to accept connections from other Kaia nodes on the Internet. <br/>- It could connect to PNs in other Core Cells via the PN bootnode. <br/>- It could connect to ENs via the EN bootnode. | At least 1 PN. 2 or more were recommended. |
+
+## What replaced it <a id="what-replaced-it"></a>
+
+| Before v3.0 | From v3.0 |
+| :--- | :--- |
+| EN → PN → CN | EN → CN directly. A CN reserves 3 connection slots for ENs and an EN reserves 2 slots for CNs by default (`--reserved-cross-type-slots`). |
+| A Core Cell is one CN and two or more PNs | A Core Cell is its CN. See [Core Cell](../core-cell/core-cell.md). |
+| Separate bootnodes for CNs and for ENs and PNs | One bootnode list for every node type |
+| `kpn`, `kpnd`, `kspn` binaries and packages | Removed. Use `kcn` and `ken`. |
+| `homi --pn-num`, `--spn-num`, `--pn-nodekey-dir` | Removed |
+
+A v3.0 node still accepts connections from PNs that run an older version and treats them as ENs. This compatibility may be dropped without notice.
+
+## If you still run a PN <a id="if-you-still-run-a-pn"></a>
+
+PNs on v2.2.2 cannot follow the Permissionless hardfork. Before the hardfork block of your network:
+
+1. Upgrade your CNs and ENs to the release that carries the hardfork for your network. See the [Kaia release notes](https://github.com/kaiachain/kaia/releases).
+2. Connect your ENs to your CNs directly. If your ENs list your PNs in `static-nodes.json`, replace those entries.
+3. Stop your PNs.
+
+| Network | Permissionless hardfork block | Release |
+| :--- | :--- | :--- |
+| Kairos | 233366400 (18 Nov 2026) | [v3.0.0](https://github.com/kaiachain/kaia/releases/tag/v3.0.0) |
+| Mainnet | 237081600 (estimated 7 Jan 2027) | [v3.0.1](https://github.com/kaiachain/kaia/releases/tag/v3.0.1) |
+
+## Network layout with a PN subnet <a id="network-layout-with-a-pn-subnet"></a>
+
+Before v3.0, the recommended Core Cell layout had a CN subnet, a PN subnet and a management subnet. The PN subnet held the PN servers that connected to external ENs.
+
+A PN subnet was connected to the following nodes:
+
+* CNs in Core Cells
+* Some PNs of other Core Cells
+* Core Cell Management Servers (Mgmt, Monitoring)
+* EN nodes
+
+![CN Subnet](/img/nodes/cn_subnet.png)
+
+![PN Subnet](/img/nodes/pn_subnet.png)
+
+| Origin Subnet | Target Subnet | Ingress | Egress |
+| :--- | :--- | :--- | :--- |
+| CN Subnet | PN Subnet | P2P: 32323 (32324 for multichannel) | All |
+| PN Subnet | CN Subnet | P2P: 32323 (32324 for multichannel) | All |
+| PN Subnet | Mgmt Subnet | SSH: 22, Monitoring: 61001 | All |
+| PN Subnet | Public (Internet) | P2P: 32323 | All |
+| Mgmt Subnet | PN Subnet | All | All |
+
+![Management Subnet](/img/nodes/admin_subnet.png)
+
+![Core Cell with a Single Subnet](/img/nodes/cc_single_subnet.png)
+
+![Tiered architecture with CN, PN and EN networks](/img/learn/klaytn_network_node.png)
+
+For the current layout, see [Network Configuration](../core-cell/network-configuration.md).
+
+## Legacy installation guide (v2.2.2 and earlier) <a id="legacy-installation-guide"></a>
+
+The rest of this page is the PN installation guide as it stood before v3.0. Current releases do not ship `kpn`; the packages are on the [release pages](https://github.com/kaiachain/kaia/releases) of v2.2.2 and earlier.
+
+The recommended txpool sizes for a PN were:
+
+```text
+TXPOOL_EXEC_SLOTS_ALL=8192
+TXPOOL_NONEXEC_SLOTS_ALL=8192
+TXPOOL_EXEC_SLOTS_ACCOUNT=8192
+TXPOOL_NONEXEC_SLOTS_ACCOUNT=8192
+```
+
+A PN node URI was created with `kgen` in the same way as for a CN (see [Before You Install](../core-cell/install/before-you-install.md)):
+
+```text
+Company: Kakao
+PN URI : kni://
+4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
+```
 
 ## Installation <a id="installation"></a>
 
@@ -100,7 +199,7 @@ $ mkdir -p /var/kpnd/data
 
 ### Install Node Key <a id="install-node-key"></a>
 
-In order to operate a PN, a `nodekey` is required. The KPN binary will create a new one for you if you do not have it. If you have one, you need to put your `nodekey` into the PN data directory. The way to create a `nodekey` is in the "[Before You Install](./before-you-install.md)" section. The following command line copies the `nodekey` into the PN data directory.
+In order to operate a PN, a `nodekey` is required. The KPN binary will create a new one for you if you do not have it. If you have one, you need to put your `nodekey` into the PN data directory. The way to create a `nodekey` is in the "[Before You Install](../core-cell/install/before-you-install.md)" section. The following command line copies the `nodekey` into the PN data directory.
 
 ```bash
 $ cp nodekey /var/kpnd/data
@@ -119,7 +218,7 @@ The `static-nodes.json` should be created from the PN operator. It contains the 
 ]
 ```
 
-The node URI of the PN is in the "[Before You Install](./before-you-install.md)" section. \(Note: This IP address is different from CN public IP.\) The following command line copies the `static-nodes.json` file into the PN data directory.
+The node URI of the PN is in the "[Before You Install](../core-cell/install/before-you-install.md)" section. \(Note: This IP address is different from CN public IP.\) The following command line copies the `static-nodes.json` file into the PN data directory.
 
 ```bash
 $ cp static-nodes.json /var/kpnd/data
@@ -144,7 +243,7 @@ DATA_DIR=/var/kpnd/data
 
 ### (Optional) Download Chaindata Snapshot
 
-Syncing from the genesis block is time-consuming. You may use [Chaindata Snapshot](../../../misc/operation/chaindata-snapshot.md) to skip the [Full Sync](../../../learn/storage/block-sync.md#full-sync) process.
+Syncing from the genesis block is time-consuming. You may use [Chaindata Snapshot](../../misc/operation/chaindata-snapshot.md) to skip the [Full Sync](../../learn/storage/block-sync.md#full-sync) process.
 
 ## Startup the PN <a id="startup-the-pn"></a>
 

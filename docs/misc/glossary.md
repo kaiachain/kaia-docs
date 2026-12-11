@@ -18,9 +18,9 @@ The block explorers available in Kaia are [Kaiascan](https://www.kaiascan.io/) a
 
 ### core cell (CC)
 
-An entity in the Kaia blockchain architecture that is responsible for executing transactions and generating blocks. A core cell typically consists of a consensus node and multiple proxy nodes. 
+An entity in the Kaia blockchain architecture that is responsible for executing transactions and generating blocks. A core cell runs a consensus node. 
 
-See also [consensus node (CN)](#consensus-node-cn), [proxy node (PN)](#proxy-node-pn).
+See also [consensus node (CN)](#consensus-node-cn).
 
 ### core cell node network (CCN)
 
@@ -32,7 +32,7 @@ A node that is responsible for generating and propagating blocks, and for reachi
 
 ### endpoint node (EN)
 
-A node that serves as an entry point for service chains and DApps to interact with the Kaia blockchain through its exposed RPC APIs. Endpoint nodes synchronize the entire blockchain ledger and allow reading blockchain data or submitting transactions directly to the network without going through a proxy node.
+A node that serves as an entry point for service chains and DApps to interact with the Kaia blockchain through its exposed RPC APIs. Endpoint nodes synchronize the entire blockchain ledger and allow reading blockchain data or submitting transactions directly to the network.
 
 ### endpoint node network (ENN)
 
@@ -104,7 +104,9 @@ A role assigned to a consensus node (CN) in each round of block creation. The pr
 
 ### proxy node (PN)
 
-A node that is responsible for relaying transactions from endpoint nodes (ENs) to consensus nodes (CNs). It aids in enhancing the performance of the network by reducing the direct communication load between ENs and CNs.
+Retired in Kaia v3.0. A node that relayed transactions from endpoint nodes (ENs) to consensus nodes (CNs), which reduced the direct communication load between them. ENs now connect to CNs directly.
+
+See also [Proxy Node (PN)](../nodes/retired/proxy-node.md).
 
 ### recursive-length prefix (RLP)
 

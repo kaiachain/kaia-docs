@@ -46,11 +46,8 @@ kcnd-baobab.x86_64    v1.8.0-0.el7      packages-klaytn-prod
 kend.x86_64           v1.8.0-0.el7      packages-klaytn-prod 
 kend-baobab.x86_64    v1.8.0-0.el7      packages-klaytn-prod 
 kgen.x86_64           v1.8.0-0.el7      packages-klaytn-prod 
-kpnd.x86_64           v1.8.0-0.el7      packages-klaytn-prod 
-kpnd-baobab.x86_64    v1.8.0-0.el7      packages-klaytn-prod 
 kscnd.x86_64          v1.8.0-0.el7      packages-klaytn-prod 
 ksend.x86_64          v1.8.0-0.el7      packages-klaytn-prod 
-kspnd.x86_64          v1.8.0-0.el7      packages-klaytn-prod 
 
 $ yum install kscnd
 ```

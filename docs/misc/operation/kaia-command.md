@@ -3,10 +3,10 @@
 ## How to find the Kaia Directory (Normally “Kaia DIR”)
 
 ---
-You can check Kaia directory at `kcn` or `kpn` config. Config file is located under `/etc/kcnd/conf` or `/etc/kpnd/conf`.
+You can check Kaia directory at `kcn` or `ken` config. Config file is located under `/etc/kcnd/conf` or `/etc/kend/conf`.
 
 ```bash
-cat /etc/kcnd/conf/kcnd.conf (or /etc/kpnd/conf/kpnd.conf)
+cat /etc/kcnd/conf/kcnd.conf (or /etc/kend/conf/kend.conf)
 
 # Find DATA_DIR and LOG_DIR path as below example
 DATA_DIR=/var/kcnd/data/

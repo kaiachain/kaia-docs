@@ -37,7 +37,7 @@ This comprehensive comparison reveals the key differences and similarities betwe
 | **RPC API** | Standard Ethereum JSON-RPC API (`eth_` namespace) | [Largely compatible](https://docs.kaia.io/references/public-en/). Provides `eth_` namespace for Ethereum compatibility. `kaia_` namespace for Kaia-specific features. |
 | **Websockets** | Supported | [Supported](https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints) |
 | **Consensus** | Proof-of-Stake (Gasper: Casper-FFG \+ LMD-GHOST) | Optimized version of Istanbul BFT (IBFT), a PBFT-variant. Uses [Verifiable Random Function (VRF) for proposer selection](https://docs.kaia.io/learn/consensus-mechanism/#consensus-mechanism-in-kaia-). |
-| **Node Architecture** | Execution clients, Consensus clients | [Multi-layered](https://docs.kaia.io/learn/#network-architecture): Core Cells (CCs) with Consensus Nodes (CNs) and Proxy Nodes (PNs); Endpoint Nodes (ENs); Service Chain Nodes. |
+| **Node Architecture** | Execution clients, Consensus clients | [Multi-layered](https://docs.kaia.io/learn/#network-architecture): Core Cells (CCs) with Consensus Nodes (CNs); Endpoint Nodes (ENs); Service Chain Nodes. |
 | **Governance** | Primarily off-chain, community-driven. | [On-chain governance](https://docs.kaia.io/learn/governance/) involves a Governance Council (GC) composed of reputable organizations. Voting rights proportional to staked KAIA. |
 
 ## What Stays the Same

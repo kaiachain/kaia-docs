@@ -26,7 +26,7 @@ Read the [Kaia Scaling Solution](../../learn/scaling-solutions.md) for more deta
 
 ## Download <a id="download"></a>
 
-You can get packages for SCN, SPN, and SEN in the [download page](../downloads/downloads.md).
+You can get packages for SCN and SEN in the [download page](../downloads/downloads.md).
 
 ## Installation <a id="installation-guide"></a>
 

@@ -11,15 +11,6 @@ The configuration file is located in the `conf` directory, whose default locatio
 * For the archive distribution, the config directory location defaults to `$INSTALL_PATH/kcn-linux-amd64/conf/`.
 * For the package distribution, the config directory defaults to `/etc/kcnd/conf/`.
 
-## PN Configuration File location <a id="pn-configuration-file-location"></a>
-
-* `kpnd.conf` for configuring the Proxy Node
-
-The configuration file is located in the `conf` directory, whose default location depends on whether or not the installation is from an archive distribution \(`tar.gz`\) or a package distribution \(RPM\).
-
-* For the archive distribution, the config directory location defaults to `$INSTALL_PATH/kpn-linux-amd64/conf/`.
-* For the package distribution, the config directory defaults to `/etc/kpnd/conf/`.
-
 ## EN Configuration File location <a id="configuration-file-location"></a>
 
 * `kend.conf` for configuring the Endpoint Node
@@ -32,7 +23,7 @@ The configuration file is located in the `conf` directory, whose default locatio
 
 ## Configuration File Format  <a id="configuration-file-format"></a>
 
-CN and PN have the same configuration file format and the properties. 
+CN and EN have the same configuration file format and the properties.
 
 Below is a sample configuration file for the CN that participates in the mainnet and stores the blockchain data in the default location, which is `~/kcnd_home` with the archive distribution, `/var/kcnd/data` with the package distribution.
 
@@ -66,15 +57,6 @@ TXPOOL_EXEC_SLOTS_ACCOUNT=16384
 TXPOOL_NONEXEC_SLOTS_ACCOUNT=16384
 ```
 
-The recommended txpool sizes for PN are as follows.
-
-```text
-TXPOOL_EXEC_SLOTS_ALL=8192
-TXPOOL_NONEXEC_SLOTS_ALL=8192
-TXPOOL_EXEC_SLOTS_ACCOUNT=8192
-TXPOOL_NONEXEC_SLOTS_ACCOUNT=8192
-```
-
 The recommended txpool sizes for EN are as follows.
 
 ```text
@@ -86,7 +68,7 @@ TXPOOL_NONEXEC_SLOTS_ACCOUNT=4096
 
 ## Properties <a id="properties"></a>
 
-The configuration file has the following configurable properties. CN and PN configuration files have the same properties except `REWARDBASE.`
+The configuration file has the following configurable properties. CN and EN configuration files have the same properties except `REWARDBASE.`
 
 | Name | Description |
 | --- | --- |

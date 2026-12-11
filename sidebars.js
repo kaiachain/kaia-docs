@@ -478,7 +478,6 @@ const sidebars = {
           items: [
             'nodes/core-cell/install/before-you-install',
             'nodes/core-cell/install/install-consensus-nodes',
-            'nodes/core-cell/install/install-proxy-nodes',
           ],
         },
         'nodes/core-cell/monitoring-setup',
@@ -541,6 +540,12 @@ const sidebars = {
       label: 'Node Package Downloads',
       link: { type: 'doc', id: 'nodes/downloads/downloads' },
       items: [],
+    },
+    {
+      type: 'category',
+      label: 'Retired',
+      link: { type: 'doc', id: 'nodes/retired/retired' },
+      items: ['nodes/retired/proxy-node'],
     },
     ...commonSidebar,
   ],
