@@ -38,7 +38,7 @@ PORT=32323
 SERVER_TYPE="fasthttp"
 SYNCMODE="full"
 VERBOSITY=3
-MAXCONNECTIONS=100
+MAXCONNECTIONS=103
 # LDBCACHESIZE=10240
 REWARDBASE="0x0"
 
@@ -78,7 +78,7 @@ The configuration file has the following configurable properties. CN and EN conf
 | SERVER_TYPE | JSON RPC server type.  ("http", "fasthttp") |
 | SYNCMODE | Blockchain sync mode.  ("fast", "full") |
 | VERBOSITY | Logging verbosity.  (0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=detail) |
-| MAXCONNECTIONS | Maximum number of physical connections.  All single-channel peers can have up to MAXCONNECTIONS peers.  All multi-channel peers can have up to MAXCONNECTIONS/2 peers.  Network connection is disabled if it is set to 0. (Default: 10) |
+| MAXCONNECTIONS | Maximum number of peers, counting both inbound and outbound connections. A multichannel peer counts as one peer, regardless of how many sockets it uses. A CN reserves 3 of these slots for ENs and an EN reserves 2 for CNs, so the value must be larger than the reservation. If it is set to 0, the node connects only to static and trusted peers. From Kaia v3.0, the packaged `kcnd.conf` sets 103 (previously 100), so that a full mesh of 100 CNs and the reserved EN slots fit. If you upgrade with an edited `kcnd.conf`, set it to 103. (CN default: 103) |
 | LDBCACHESIZE | Size of in-memory cache in LevelDB (MiB). (Default : 768) |
 | REWARDBASE | Account address that will receive block consensus rewards. This property only applies to CN. |
 | TXPOOL_EXEC_SLOTS_ALL | Maximum number of executable transaction slots for all accounts. (Default: 4096) |
