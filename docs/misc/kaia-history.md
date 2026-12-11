@@ -9,6 +9,17 @@ This page shows all the hard forks to the Kaia blockchain.
 
 :::
 
+## Permissionless
+
+| ` ` | Kairos                        | Mainnet                       |
+| --------------- |-------------------------------|-------------------------------|
+| Date | Nov 18, 2026 23:06 / UTC+9 | Jan 07, 2027 10:52 / UTC+9 (estimated) |
+| Block number  | `#233,366,400`                | `#237,081,600`                |
+
+### Summary
+
+Permissionless hardfork was introduced with the [v3.0.0 release](https://github.com/kaiachain/kaia/releases/tag/v3.0.0) for Kairos testnet and [v3.0.1 release](https://github.com/kaiachain/kaia/releases/tag/v3.0.1) for Mainnet. Validators join, pause, resume and leave the network through the AddressBookV2 contract under the validator lifecycle of [KIP-286](https://kips.kaia.io/KIPs/kip-286) and the system contracts of [KIP-290](https://kips.kaia.io/KIPs/kip-290). Validator performance is scored by VRank as per [KIP-227](https://kips.kaia.io/KIPs/kip-227). Peer admission and the CN-EN network topology follow [KIP-311](https://kips.kaia.io/KIPs/kip-311), and the Proxy Node (PN) role is retired. See [Validator Lifecycle](../nodes/core-cell/become-a-validator/validator-lifecycle.md).
+
 ## Prague
 
 | ` ` | Kairos                        | Mainnet                       |

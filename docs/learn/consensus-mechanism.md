@@ -47,4 +47,10 @@ And also the issue of increasing communication volume in the BFT algorithm is so
 
 Because consensus messages are exchanged only between the committee members, the communication volume can be limited under the designed level even though the total number of CNs increases.
 
+:::note
+
+From the Permissionless hardfork (Kaia v3.0), the committee is no longer a random subset. The committee for a block is every active validator that is not suspended, and at most 50 validators are active at a time. See [Validator Lifecycle](../nodes/core-cell/become-a-validator/validator-lifecycle.md).
+
+:::
+
 Currently, Kaia Mainnet can provide a high throughput of 4,000 transactions per second with one-second block generation interval. More than 50 consensus nodes can participate in the CNN (Consensus Node Network) at the moment and the number will continuously increase as Kaia continues to aggressively optimize the algorithm.

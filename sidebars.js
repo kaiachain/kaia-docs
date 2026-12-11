@@ -468,6 +468,8 @@ const sidebars = {
             'nodes/core-cell/become-a-validator/onboarding',
             'nodes/core-cell/become-a-validator/manage-staking',
             'nodes/core-cell/become-a-validator/manage-validator',
+            'nodes/core-cell/become-a-validator/validator-lifecycle',
+            'nodes/core-cell/become-a-validator/validator-operations',
           ],
         },
         'nodes/core-cell/network-configuration',
