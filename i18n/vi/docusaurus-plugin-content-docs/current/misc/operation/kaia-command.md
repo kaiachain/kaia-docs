@@ -4,12 +4,12 @@
 
 ---
 
-You can check Kaia directory at `kcn` or `kpn` config. Config file is located under `/etc/kcnd/conf` or `/etc/kpnd/conf`.
+Bạn có thể kiểm tra thư mục Kaia trong tệp cấu hình `kcn` hoặc `ken`. Tệp cấu hình nằm trong thư mục `/etc/kcnd/conf` hoặc `/etc/kend/conf`.
 
 ```bash
-cat /etc/kcnd/conf/kcnd.conf (or /etc/kpnd/conf/kpnd.conf)
+cat /etc/kcnd/conf/kcnd.conf (hoặc /etc/kend/conf/kend.conf)
 
-# Find DATA_DIR and LOG_DIR path as below example
+# Tìm đường dẫn DATA_DIR và LOG_DIR như ví dụ dưới đây
 DATA_DIR=/var/kcnd/data/
 LOG_DIR=/var/kcnd/logs/
 ```
