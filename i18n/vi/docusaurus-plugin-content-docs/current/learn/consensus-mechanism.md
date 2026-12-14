@@ -49,4 +49,10 @@ And also the issue of increasing communication volume in the BFT algorithm is so
 
 Because consensus messages are exchanged only between the committee members, the communication volume can be limited under the designed level even though the total number of CNs increases.
 
+:::note
+
+Kể từ đợt hardfork Permissionless (Kaia v3.0), ủy ban không còn là một tập con ngẫu nhiên nữa. Ủy ban của một khối bao gồm tất cả các trình xác thực đang hoạt động và chưa bị đình chỉ; đồng thời, tối đa chỉ có 50 trình xác thực hoạt động cùng một lúc. Xem [Vòng đời của trình xác thực](../nodes/core-cell/become-a-validator/validator-lifecycle.md).
+
+:::
+
 Currently, Kaia Mainnet can provide a high throughput of 4,000 transactions per second with one-second block generation interval. More than 50 consensus nodes can participate in the CNN (Consensus Node Network) at the moment and the number will continuously increase as Kaia continues to aggressively optimize the algorithm.
