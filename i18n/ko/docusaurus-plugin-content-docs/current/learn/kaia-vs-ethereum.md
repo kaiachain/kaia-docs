@@ -37,7 +37,7 @@ sidebar_label: Kaia 대 이더리움
 | **RPC API**   | 표준 이더리움 JSON-RPC API(`eth_` 네임스페이스)                                                                              | [대부분 호환](https://docs.kaia.io/references/public-en/). 이더리움 호환성을 위해 `eth_` 네임스페이스를 제공합니다. Kaia 전용 기능을 위한 `kaia_` 네임스페이스.                                                                                                                                                                       |
 | **웹소켓**       | 지원                                                                                                                                  | [지원됨](https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints)                                                                                                                                                                                                                                                           |
 | **합의**        | 지분 증명(가스퍼: 캐스퍼-FFG \+ LMD-GHOST)                                                                | PBFT 변형인 이스탄불 BFT(IBFT)에 최적화된 버전입니다. 제안자 선택에 [검증 가능한 무작위 함수(VRF) 사용](https://docs.kaia.io/learn/consensus-mechanism/#consensus-mechanism-in-kaia-).                                                                                                                     |
-| **노드 아키텍처**   | 실행 클라이언트, 컨센서스 클라이언트                                                                                                                | [다층](https://docs.kaia.io/learn/#network-architecture): 컨센서스 노드(CN) 및 프록시 노드(PN)가 있는 코어 셀(CC), 엔드포인트 노드(EN), 서비스 체인 노드.                                                                                                           |
+| **노드 아키텍처**   | 실행 클라이언트, 컨센서스 클라이언트                                                                                                                | [다층 구조](https://docs.kaia.io/learn/#network-architecture): 합의 노드(CN)를 갖춘 코어 셀(CC); 엔드포인트 노드(EN); 서비스 체인 노드.                                                                                                                                          |
 | **거버넌스**      | 주로 오프체인, 커뮤니티 중심입니다.                                                                                                | [온체인 거버넌스](https://docs.kaia.io/learn/governance/)에는 공신력 있는 기관으로 구성된 거버넌스 위원회(GC)가 참여합니다. 지분율에 비례하여 의결권이 부여됩니다.                                                                                                                                                                            |
 
 ## 변하지 않는 것
@@ -74,14 +74,14 @@ sidebar_label: Kaia 대 이더리움
 ## 빌더를 위한 다음 단계
 
 1. **환경 구성하기**  
-   기존 이더리움 도구가 Kaia와 함께 작동하도록 구성합니다:
+기존 이더리움 도구가 Kaia와 함께 작동하도록 구성합니다:
 
 - [메인넷 RPC](https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints): https://public-en.node.kaia.io ([체인 ID](https://docs.kaia.io/nodes/service-chain/configure/configuration-files/#properties-): 8217\)
 - 테스트넷: 테스트용 Kairos 테스트넷([Faucet](https://www.kaia.io/faucet)에서 무료 토큰 받기([무료 토큰 받기](https://docs.kaia.io/build/get-started/getting-kaia/)))
 - 도구: 하드햇, 파운드리 및 메타마스크는 수정 없이 작동합니다.
 
 2. **배포 및 테스트**  
-   솔리디티 컨트랙트는 완전한 EVM 호환성으로 인해 변경 없이 배포됩니다. Kairos 테스트넷에서 테스트하여 Kaia의 동적 요금 모델에 따른 가스 사용 패턴을 확인합니다.
+솔리디티 컨트랙트는 완전한 EVM 호환성으로 인해 변경 없이 배포됩니다. Kairos 테스트넷에서 테스트하여 Kaia의 동적 요금 모델에 따른 가스 사용 패턴을 확인합니다.
 
 3. Kaia의 장점 활용하기\*\*\*\*
 
