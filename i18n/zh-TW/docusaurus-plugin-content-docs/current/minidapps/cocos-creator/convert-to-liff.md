@@ -26,7 +26,7 @@
 
 2. 設定 LIFF 設定：
 
-```code
+```text
 Size: Choose one of:
 ├── Full (entire screen)
 ├── Tall (75% of screen)
