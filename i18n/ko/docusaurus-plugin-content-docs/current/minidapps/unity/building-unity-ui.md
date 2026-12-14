@@ -46,7 +46,7 @@ TextMeshPro 엘리먼트를 처음 생성할 때(UI - 텍스트 - TextMeshPro), 
 - StatusPanel을 마우스 오른쪽 버튼으로 클릭하고 UI → 텍스트 - TextMeshPro를 클릭한 다음 이름을 AddressText로 변경합니다. 텍스트 객체(예: "주소 텍스트...")를 채워야 합니다.
 - StatusPanel을 마우스 오른쪽 버튼으로 클릭하고 UI → 텍스트 - TextMeshPro를 클릭한 다음 이름을 토큰밸런스텍스트로 변경합니다. 텍스트 개체를 채워야 합니다(예: "0.0000 ET").
 
-```code
+```text
 ├── StatusText (TextMeshPro)
 │   └── Default: "Status..."
 ├── AddressText (TextMeshPro)
@@ -63,7 +63,7 @@ TextMeshPro 엘리먼트를 처음 생성할 때(UI - 텍스트 - TextMeshPro), 
 
 - 버튼패널을 마우스 오른쪽 버튼으로 클릭하고 UI → 버튼 - TextMeshPro를 클릭한 다음 이름을 DisconnectWalletButton으로 변경합니다. 인스펙터 창의 '텍스트 입력' 필드에 '지갑 연결 해제'를 입력해야 합니다.
 
-```code
+```text
 ButtonPanel
 ├── ConnectWalletButton (Button - TextMeshPro)
 │   └── Text: "Connect Wallet"
@@ -78,7 +78,7 @@ ButtonPanel
 - MintPanel을 마우스 오른쪽 버튼으로 클릭하고 UI → 입력 필드 → TextMeshPro를 클릭한 다음 이름을 MintAmountInput으로 변경합니다. 플레이스홀더 객체에 "금액 입력…"을 입력해야 합니다.
 - MintPanel을 마우스 오른쪽 버튼으로 클릭하고 UI → 버튼 → TextMeshPro를 클릭한 다음 이름을 MintButton으로 변경합니다. 텍스트 개체를 "민트"로 채워야 합니다.
 
-```code
+```text
 MintPanel
 ├── MintAmountInput (Input Field - TextMeshPro)
 │   └── Placeholder: "Enter Amount..."
@@ -88,7 +88,7 @@ MintPanel
 
 모든 컴포넌트를 생성한 후 계층 구조는 다음과 같아야 합니다:
 
-```code
+```text
 Canvas
 └── Web3UI
     ├── StatusPanel
