@@ -9,6 +9,7 @@ import {
 } from '@chakra-ui/react'
 import {isAddArm} from "@site/src/components/NodePackageDownloads/index";
 import { compareVersions } from './utils/version';
+import { availableBinaryNames } from './utils/binaries';
 
 const ArchiveRelease = (props) => {
   const releaseData = props.releaseData
@@ -93,7 +94,7 @@ const ArchiveRelease = (props) => {
                               <>
                                 {_config.binaryNames &&
                                 _config.binaryNames.length > 0 ? (
-                                  _config.binaryNames.map((_binaryName) => {
+                                  availableBinaryNames(_config.binaryNames, _release.tag_name).map((_binaryName) => {
                                     let binaryPrefix = _release.type
                                     const tagName = _release.tag_name
 

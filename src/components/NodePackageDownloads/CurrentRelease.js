@@ -1,6 +1,7 @@
 import React from 'react'
 import {isAddArm} from "@site/src/components/NodePackageDownloads/index";
 import { compareVersions } from './utils/version';
+import { availableBinaryNames } from './utils/binaries';
 
 const CurrentRelease = (props) => {
   const releaseData = props.releaseData
@@ -22,7 +23,7 @@ const CurrentRelease = (props) => {
                 </div>
                 <div className="current-release-binary-names-section">
                   {_config.binaryNames &&
-                    _config.binaryNames.map((_binaryName) => {
+                    availableBinaryNames(_config.binaryNames, tagName).map((_binaryName) => {
                       let binaryPrefixValue = _config.binaryPrefixes
                         ? _config.binaryPrefixes[binaryPrefix]
                         : ''
