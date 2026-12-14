@@ -46,7 +46,7 @@
 - 右键单击 StatusPanel，单击 UI → Text - TextMeshPro，然后重命名为 AddressText。确保填写文本对象，例如 "地址文本......"
 - 右键点击 StatusPanel，点击 UI → Text - TextMeshPro，然后重命名为 TokenBalanceText。确保填写文本对象，例如 "0.0000 ET"
 
-```code
+```text
 ├── StatusText (TextMeshPro)
 │   └── Default: "Status..."
 ├── AddressText (TextMeshPro)
@@ -63,7 +63,7 @@
 
 - 右键单击 ButtonPanel，单击 UI → Button - TextMeshPro，然后将其重命名为 DisconnectWalletButton。确保在 "检查器 "窗格的 "文本输入 "字段中填入 "断开钱包连接"。
 
-```code
+```text
 ButtonPanel
 ├── ConnectWalletButton (Button - TextMeshPro)
 │   └── Text: "Connect Wallet"
@@ -78,7 +78,7 @@ ButtonPanel
 - 右键单击 MintPanel，单击用户界面 → 输入字段 → TextMeshPro，然后重命名为 MintAmountInput。确保在占位符对象上填写 "输入金额…"
 - 右键单击 MintPanel，单击用户界面 → 按钮 → TextMeshPro，然后重命名为 MintButton。确保用 "薄荷 "填充文本对象
 
-```code
+```text
 MintPanel
 ├── MintAmountInput (Input Field - TextMeshPro)
 │   └── Placeholder: "Enter Amount..."
@@ -88,7 +88,7 @@ MintPanel
 
 创建所有组件后，层次结构应如下所示：
 
-```code
+```text
 Canvas
 └── Web3UI
     ├── StatusPanel
