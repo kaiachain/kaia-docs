@@ -2,9 +2,14 @@
 
 ## 概要<a id="overview"></a>
 
-:::info パーミッションレス・フェーズ1
+:::info パーミッションレス・ハードフォーク（Kaia v3.0）
 
-このガイドでは、**無許可フェーズ 1**の間、既存のGCがバリデータ管理ポータルを通じてバリデ ータを管理する方法について説明する。パーミッションレス・ネットワークを通じて誰でも参加できるようになるのは、\*\*第2段階（9月下旬予定）\*\*\*で、その時点でこのガイドは更新される。詳細は、[パーミッションレス実装の概要](https://govforum.kaia.io/t/permissionless-implementation-overview/1218)および[PGTロードマップ](https://govforum.kaia.io/t/pgt-permissionless-governance-tokenomics-roadmap-introduction/1447)を参照のこと。
+Permissionlessハードフォークでは、バリデーターはKaiaチームからの承認を必要とせず、オンチェーンの状態遷移を通じてネットワークへの参加、一時停止、再開、および離脱を行うことができます。このハードフォークは、カイロスではブロック `#233,366,400` から有効となっており、メインネットではブロック `#237,081,600`（2027年1月7日予定）に実施される予定です。
+
+- [バリデーターのライフサイクル](./validator-lifecycle.md) では、各状態とルールについて解説しています。
+- [kcn valops を使用したバリデーターの操作](./validator-operations.md) では、ノードからトランジションを送信する方法について説明しています。
+
+このセクションのポータルページでは、ハードフォーク前の流れ（パーミッションレス・フェーズ1）について説明しています。背景については、[パーミッションレス実装の概要](https://govforum.kaia.io/t/permissionless-implementation-overview/1218)をご覧ください。
 
 :::
 
@@ -37,9 +42,13 @@
 2. [Validator Onboarding](./onboarding.md) - ステーキング契約をデプロイして初期化し、オンボーディングリクエストを送信します。
 3. [ステーキング契約の管理](./manage-staking.md) - 管理者の更新、KAIAのステーキング/アンステーキング、報酬アドレスの変更、マルチシグの管理など。
 4. [検証者情報の管理](./manage-validator.md) - マネージャーアカウントの譲渡、オフボーディングのリクエスト、補助ステーキング契約の管理。
+5. [バリデーターのライフサイクル](./validator-lifecycle.md) — Kaia v3.0 におけるバリデーターの状態と、それらの状態間を移行するためのルールについて。
+6. [kcn valops を使用したバリデーター操作](./validator-operations.md) — ノードからキーを準備し、ライフサイクル・トランザクションを送信します。
 
 ## 関連リソース<a id="related-resources"></a>
 
 - [Safe Wallet ユーザーガイド](../../../build/wallets/safe-wallet/safe-wallet.md)
 - [KIP-277: セルフバリデーター登録](https://kips.kaia.io/KIPs/kip-277)
+- [KIP-286: パーミッションレス・バリデーターのライフサイクル](https://kips.kaia.io/KIPs/kip-286)
+- [KIP-290](https://kips.kaia.io/KIPs/kip-290) および [KIP-227](https://kips.kaia.io/KIPs/kip-227)
 - [KIP-163: 再委任](https://kips.kaia.io/KIPs/kip-163)
