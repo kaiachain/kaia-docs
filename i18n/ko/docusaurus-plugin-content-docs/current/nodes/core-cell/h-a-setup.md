@@ -11,7 +11,8 @@
 1. 활성 CN의 `nodekey`의 백업을 생성합니다.
 2. 대기 CN을 설치합니다. 구성은 활성 CN과 동일합니다:
    - 스탠바이에서는 다른 `nodekey`를 사용해야 합니다.
-   - PN의 주소를 `$DATA_DIR/static-nodes.json`에 추가합니다.
+   - `static-nodes.json` 항목은 필요하지 않습니다. Kaia v3.0부터는 CN이 정적 피어 목록이 아닌, 주소록에 기록된 온체인 등록 정보를 바탕으로 CN 네트워크에 가입됩니다. 대기 노드의 `nodekey`가 등록되어 있지 않으므로, 다른 CN들은 이를 CN 피어로 인정하지 않으며, 이 노드는 EN을 통해 블록을 동기화합니다.
+   - 선택 사항으로, 운영 중인 EN의 주소를 `$DATA_DIR/static-nodes.json`에 추가하여 대기 노드가 동기화할 고정 피어를 지정할 수 있습니다.
 
 ### 장애 조치 <a id="failover"></a>
 
@@ -33,23 +34,18 @@
 
 ### 장애 조치 <a id="failover"></a>
 
-CC의 PN 노드 중 하나를 사용하여 체인 데이터 스냅샷을 얻습니다:
+체인데이터 스냅샷을 얻으려면 본인이 운영하는 EN을 사용하십시오:
 
-1. PN 노드에 연결하고 kpnd를 중지합니다: `sudo systemctl stop kpnd`. 데이터 일관성을 보장하기 위해 먼저 kpnd를 중지하는 것이 중요합니다.
-2. AWS 콘솔을 사용하여 PN의 `DATA_DIR`이 포함된 볼륨의 스냅샷을 생성합니다.
-3. kpnd를 시작합니다: sudo systemctl start kpnd\\` 3.
+1. EN에 연결하고 kend를 중지합니다: `sudo systemctl stop kend`. 데이터 일관성을 보장하기 위해서는 먼저 kend를 중지하는 것이 중요합니다.
+2. AWS 콘솔을 사용하여 EN의 `DATA_DIR`이 포함된 볼륨의 스냅샷을 생성합니다.
+3. kend 시작: `sudo systemctl start kend`
 
 기본 CN 이미지와 체인데이터 이미지를 사용하여 새 CN을 만듭니다:
 
 1. CN 이미지 (위의 "설정"에서 생성한)를 사용하여 인스턴스를 생성합니다.
-2. PN의 `$DATA_DIR` 스냅샷에서 생성한 볼륨을 첨부합니다.
+2. EN의 `$DATA_DIR ` 스냅샷으로 생성된 볼륨을 연결합니다.
 3. 볼륨에서 `$DATA_DIR/klay/chaindata`를 제외한 모든 파일을 제거합니다. `kcnd.conf`에 설정된 `DATA_DIR`이 체인데이터가 포함된 디렉터리와 일치하는지 확인합니다. 이름이 다를 경우 디렉터리 이름을 변경해야 할 수도 있습니다.
 4. 실패한 CN의 `nodekey`를 `$DATA_DIR/klay/nodekey`에 복사합니다.
 5. 실패한 CN의 IP 주소를 대체 CN에 재할당합니다.
 6. kcnd를 시작합니다: `sudo systemctl start kcnd` 입력
 7. CN이 네트워크와 동기화되었는지 확인합니다.
-
-## 추가 고려 사항 <a id="additional-considerations"></a>
-
-장애가 발생한 CN의 공용 IP를 대체 CN에 재할당하면 대체 CN이 다른 CN에 즉시 연결할 수 있습니다. IP가 변경되면 다른 모든 CCO가 방화벽 구성을 업데이트할 때까지 새 CN은 네트워크에 연결할 수 없습니다.
-
