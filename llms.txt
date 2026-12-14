@@ -155,8 +155,8 @@ Information about supported wallets on Kaia and how to configure them.
 
 ### [Core Cell](https://docs.kaia.io/nodes/core-cell)
 
-- [System Requirements](https://docs.kaia.io/nodes/core-cell/system-requirements): System Requirements to run CN and PN
-- [Network Configuration](https://docs.kaia.io/nodes/core-cell/network-configuration): Set up Core Cell subnets securely: CN, PN, Mgmt layers with defined, opened ports for node access and effective management.
+- [System Requirements](https://docs.kaia.io/nodes/core-cell/system-requirements): System Requirements to run a CN
+- [Network Configuration](https://docs.kaia.io/nodes/core-cell/network-configuration): Set up Core Cell subnets securely: CN and Mgmt layers with defined, opened ports for node access and effective management.
 - Install Core Cell: 
   - [Before You Install](https://docs.kaia.io/nodes/core-cell/install/before-you-install): Prerequisites and initial setup steps before installing Core Cell nodes.
   - [Install Consensus Nodes](https://docs.kaia.io/nodes/core-cell/install/install-consensus-nodes): To install Consensus Nodes (CNs), download the latest Kaia release, extract it, configure the kscnd.conf file with network settings, and start the node using the kscnd binary.
@@ -263,7 +263,7 @@ Information about supported wallets on Kaia and how to configure them.
 - [Node Quick Reference](https://docs.kaia.io/misc/operation/): Guide serves as a handy quick reference for Node operators to efficiently configure, monitor, and troubleshoot their Kaia nodes.
   - [Configuration](https://docs.kaia.io/misc/operation/configuration/): Configure Kaia node settings, locate config files, set recommended txpool, restart to apply changes—customize for private/mainnet needs.
   - [Log operation](https://docs.kaia.io/misc/operation/log-management/): Enable log rotation for efficient management, set file size/backup/day limits, compress logs, and change log levels via flags or config.
-  - [Frequently Used Commands](https://docs.kaia.io/misc/operation/kaia-command/): Find Kaia directory via config; use kcn or kpn commands, check blockchain data, API info, or manage nodes via console. 
+  - [Frequently Used Commands](https://docs.kaia.io/misc/operation/kaia-command/): Find Kaia directory via config; use kcn commands, check blockchain data, API info, or manage nodes via console. 
   - [Troubleshooting](https://docs.kaia.io/misc/operation/troubleshooting/): Provides solutions for common Kaia node errors, log locations, and deployment issues with clear troubleshooting steps
   - [Use Chaindata Snapshots](https://docs.kaia.io/misc/operation/chaindata-snapshot/): Start a new node or restore quickly by downloading, decompressing, and swapping a Kaia chaindata snapshot into your prepared data directory.
   - [Configure Upstream Archive Node: Upstream EN](https://docs.kaia.io/misc/operation/upstream-en/): Run full nodes with archive RPC fallback via --upstream-en flag for cost-effective, reliable, archive-grade service access. 
