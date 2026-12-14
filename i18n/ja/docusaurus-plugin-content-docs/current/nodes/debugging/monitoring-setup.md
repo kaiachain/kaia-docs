@@ -12,7 +12,7 @@ Kaiaはメトリック・エクスポート用に以下のフラグを提供し�
 
 メトリクスと Prometheus のエクスポートを有効にするには、`.conf` ファイルで `METRICS` と `PROMETHEUS` の両方を `1` に設定します：
 
-```conf
+```ini
 METRICS=1
 PROMETHEUS=1
 ```
