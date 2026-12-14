@@ -39,4 +39,4 @@ kni://a979...163c@10.0.0.1:32323?subport=32324&discport=30301   # multi-channel 
 ```
 
 노드의 KNI 생성 방법을 알고 싶으시면 [노드 키 및 노드 URI 생성](../nodes/core-cell/install/before-you-install.md#node-key--node-uri-creation)을 참조하세요.
-KNI 체계는 노드 검색 프로토콜, [`static-nodes.json` 파일 설정](../nodes/core-cell/install/install-proxy-nodes.md#install-static-nodesjson), [addPeer API](../references/json-rpc/admin/add-peer), [bootnodes 옵션](../misc/operation/configuration.md#properties) 등에 사용됩니다.
+KNI 방식은 노드 탐색 프로토콜, `static-nodes.json` 파일 설정, [addPeer API](../references/json-rpc/admin/add-peer), [bootnodes 옵션](../misc/operation/configuration.md#properties) 등에서 사용됩니다.
