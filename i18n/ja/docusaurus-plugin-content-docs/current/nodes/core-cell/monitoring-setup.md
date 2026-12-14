@@ -2,11 +2,11 @@
 
 ## 概要<a id="overview"></a>
 
-カイアチームは、カイアCCNの監視サイトを[http://node.kaia.io:3000](http://node.kaia.io:3000)に提供している。 `telegraf`監視エージェントはCCの各CN/PNにインストールされ、メトリクスを収集し、監視サーバーに送信する。インストールが完了したら、モニタリング・サイトにアクセスして、カイアCCのメトリクスを見ることができます。
+カイアチームは、カイアCCNの監視サイトを[http://node.kaia.io:3000](http://node.kaia.io:3000)に提供している。 CCの各CNには、メトリクスを収集して監視サーバーに送信するための「telegraf」監視エージェントがインストールされています。インストールが完了したら、モニタリング・サイトにアクセスして、カイアCCのメトリクスを見ることができます。
 
 インストール手順は以下の通り：
 
-1. CN/PNに`telegraf`をインストールする。
+1. CNに`telegraf`をインストールしてください
 2. `telegraf`を設定する
 3. `telegraf`を開始する。
 
@@ -31,7 +31,7 @@ EOF
 
 ## テレグラフ・セットアップ<a id="telegraf-setup"></a>
 
-### kcnd/kpndでモニタリングを有効にする<a id="enable-monitoring-in-kcnd-kpnd"></a>
+### kcnd で監視機能を有効にする<a id="enable-monitoring-in-kcnd"></a>
 
 /etc/kcnd/conf/kcnd.conf
 
@@ -57,14 +57,13 @@ tcp        0      0 :::61001        :::*       LISTEN      8989/kcn
 
 ```text
 [global_tags]
-  # Change "cn" to "pn" for PN installation
   nodetype = "cn"
 
-  # The CN/PN name (e.g. `example-cn`, `example-pn`)
+  # CN名（例：`example-cn`）
   instance = "<hostname>"
 
 [agent]
-  # The CN/PN name (e.g. `example-cn`, `example-pn`)
+  # CN名（例：`example-cn`）
   hostname = "<hostname>"
 
 [[outputs.influxdb]]
@@ -87,7 +86,7 @@ $ systemctl restart telegraf
 
 ## Grafana <a id="grafana"></a>
 
-各 CN/PN に上記の設定とエージェントがあれば、以下の URL でメトリクスを確認できます：
+各CNに上記の設定とエージェントが導入されていれば、以下のURLでメトリクスを確認できます：
 
 [http://node.kaia.io:3000](http://node.kaia.io:3000)
 
