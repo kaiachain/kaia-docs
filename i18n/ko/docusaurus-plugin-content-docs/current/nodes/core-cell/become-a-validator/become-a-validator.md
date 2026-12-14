@@ -2,9 +2,14 @@
 
 ## 개요 <a id="overview"></a>
 
-:::info 무허가 1단계
+:::info 허가 없이 진행되는 하드포크 (Kaia v3.0)
 
-이 가이드는 **무허가 1단계** 기간 동안 기존 GC가 검증인 관리 포털을 통해 검증인을 관리하는 방법을 설명합니다. 무허가 네트워크를 통해 누구나 참여할 수 있도록 개방하는 것은 \*\*2단계(9월 말 예정)\*\*에서 이루어질 예정이며, 이 가이드는 이 시점에 업데이트될 예정입니다. 자세한 내용은 [무허가 구현 개요](https://govforum.kaia.io/t/permissionless-implementation-overview/1218) 및 [PGT 로드맵](https://govforum.kaia.io/t/pgt-permissionless-governance-tokenomics-roadmap-introduction/1447)을 참조하세요.
+Permissionless 하드포크 이후, 검증자들은 카이아 팀의 승인 없이 온체인 상태 전환을 통해 네트워크에 참여하거나, 일시 중지하거나, 활동을 재개하거나, 네트워크를 떠날 수 있습니다. 이 하드포크는 카이로스(Kairos)에서 블록 `#233,366,400`부터 적용되었으며, 메인넷에서는 블록 `#237,081,600`에 적용될 예정입니다(2027년 1월 7일 예정).
+
+- [검증기 수명 주기](./validator-lifecycle.md)에서는 상태와 규칙에 대해 설명합니다.
+- [kcn valops를 이용한 검증자 운영](./validator-operations.md)에서는 노드에서 전환 정보를 전송하는 방법을 설명합니다.
+
+이 섹션의 포털 페이지에서는 하드포크 이전의 진행 과정(허가 없는 1단계)을 설명합니다. 배경 정보는 [허가 없는 구현 개요](https://govforum.kaia.io/t/permissionless-implementation-overview/1218)를 참조하십시오.
 
 :::
 
@@ -37,9 +42,13 @@
 2. [검증인 온보딩](./onboarding.md) - 스테이킹 컨트랙트를 배포하고 초기화한 다음 온보딩 요청을 제출합니다.
 3. [스테이킹 컨트랙트 관리](./manage-staking.md) - 관리자 업데이트, KAIA 스테이킹/스테이킹 해제, 보상 주소 변경, 멀티서명 관리 등을 할 수 있습니다.
 4. [검증인 정보 관리](./manage-validator.md) - 관리자 계정 이전, 오프보딩 요청, 보조 스테이킹 계약 관리.
+5. [검증자 수명 주기](./validator-lifecycle.md) — Kaia v3.0의 검증자 상태 및 상태 간 전환 규칙.
+6. [kcn valops를 사용한 검증자 운영](./validator-operations.md) — 노드에서 키를 준비하고 라이프사이클 트랜잭션을 전송합니다.
 
 ## 관련 리소스 <a id="related-resources"></a>
 
 - [Safe Wallet 사용자 가이드](../../../build/wallets/safe-wallet/safe-wallet.md)
 - [KIP-277: 셀프 검증자 등록](https://kips.kaia.io/KIPs/kip-277)
+- [KIP-286: 허가 없이 운영되는 검증자의 수명 주기](https://kips.kaia.io/KIPs/kip-286)
+- [KIP-290](https://kips.kaia.io/KIPs/kip-290) 및 [KIP-227](https://kips.kaia.io/KIPs/kip-227)
 - [KIP-163: 재위임](https://kips.kaia.io/KIPs/kip-163)
