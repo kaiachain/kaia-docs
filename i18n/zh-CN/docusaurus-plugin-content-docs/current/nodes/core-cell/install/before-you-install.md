@@ -2,7 +2,7 @@
 
 ## 下载<a id="download"></a>
 
-您可以在[下载页面](../../downloads/downloads.md)中获取 CN 和 PN 的软件包。
+您可以在[下载页面](../../downloads/downloads.md)获取该软件包。
 
 ## 安装前<a id="before-you-install"></a>
 
@@ -20,7 +20,7 @@
 
 ### 创建节点密钥和节点 URI<a id="node-key-node-uri-creation"></a>
 
-节点密钥和节点 URI 在开始时只创建一次。节点 URI 必须与核心单元网络的其他核心单元共享。一个 CN 通过创建的节点 URI 连接到其他 CN，一个 PN 通过创建的节点 URI 连接到一个 CN 和一些 PN。节点 URI 是通过下载的 `kgen` 根据节点密钥创建的。以下命令行创建了 `nodekey` 和 `node_info.json`。
+节点密钥和节点 URI 在开始时只创建一次。节点 URI 必须与核心单元网络的其他核心单元共享。一个 CN 通过已创建的节点 URI 与其他 CN 建立连接。节点 URI 是通过下载的 `kgen` 根据节点密钥创建的。以下命令行创建了 `nodekey` 和 `node_info.json`。
 
 `kgen` 获取相关的 IP 和端口号，如下所示。
 
@@ -73,12 +73,3 @@ Company: Kakao
 CN URI : kni://
 4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
 ```
-
-如果是 PN、
-
-```text
-Company: Kakao
-PN URI : kni://
-4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
-```
-
