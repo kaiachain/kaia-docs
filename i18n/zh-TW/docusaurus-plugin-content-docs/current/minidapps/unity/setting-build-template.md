@@ -17,7 +17,7 @@
 
 我們需要自訂範本來整合 Web3 功能。這是我們的資料夾結構：
 
-```code
+```text
 Assets/
 └── WebGLTemplates/
     └── KaiaTemplate/
