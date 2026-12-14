@@ -17,7 +17,7 @@
 
 我们需要一个自定义模板来集成 Web3 功能。这是我们的文件夹结构：
 
-```code
+```text
 Assets/
 └── WebGLTemplates/
     └── KaiaTemplate/
