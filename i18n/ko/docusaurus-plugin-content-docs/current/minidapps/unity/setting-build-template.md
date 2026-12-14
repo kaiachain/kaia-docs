@@ -17,7 +17,7 @@
 
 Web3 기능을 통합하려면 사용자 지정 템플릿이 필요합니다. 폴더 구조는 다음과 같습니다:
 
-```code
+```text
 Assets/
 └── WebGLTemplates/
     └── KaiaTemplate/
