@@ -24,7 +24,7 @@ ServiceChain 是企業級區塊鏈，可滿足企業對價值轉移、安全性�
 
 ## 下載<a id="download"></a>
 
-您可以在[下載頁面](../downloads/downloads.md)中獲取 SCN、SPN 和 SEN 的軟件包。
+您可以在 [下載頁面](../downloads/downloads.md) 取得 SCN 和 SEN 的套件。
 
 ## 安裝<a id="installation-guide"></a>
 
