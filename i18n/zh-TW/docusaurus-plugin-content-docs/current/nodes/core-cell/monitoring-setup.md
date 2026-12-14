@@ -2,11 +2,11 @@
 
 ## 概述<a id="overview"></a>
 
-Kaia 團隊在 [http://node.kaia.io:3000](http://node.kaia.io:3000)提供了一個監測 Kaia CCN 的網站。 CC 的每個 CN/PN 都安裝了 "telegraf "監控代理，以收集指標並將其發送到監控服務器。安裝完成後，您可以訪問監控站點，查看 Kaia CC 的指標。
+Kaia 團隊在 [http://node.kaia.io:3000](http://node.kaia.io:3000)提供了一個監測 Kaia CCN 的網站。在 CC 的每個 CN 中皆安裝了 `telegraf` 監控代理程式，用以收集指標並將其傳送至監控伺服器。安裝完成後，您可以訪問監控站點，查看 Kaia CC 的指標。
 
 安裝過程如下：
 
-1. 在 CN/PN 中安裝\`telegraf
+1. 在 CN 中安裝 `telegraf`
 2. 配置 \`telegraf
 3. 啟動 `telegraf`
 
@@ -31,7 +31,7 @@ EOF
 
 ## Telegraf 設置<a id="telegraf-setup"></a>
 
-### 啟用 kcnd/kpnd 中的監控功能<a id="enable-monitoring-in-kcnd-kpnd"></a>
+### 在 kcnd 中啟用監控功能<a id="enable-monitoring-in-kcnd"></a>
 
 /etc/kcnd/conf/kcnd.conf
 
@@ -57,18 +57,17 @@ tcp        0      0 :::61001        :::*       LISTEN      8989/kcn
 
 ```text
 [global_tags]
-  # Change "cn" to "pn" for PN installation
   nodetype = "cn"
 
-  # The CN/PN name (e.g. `example-cn`, `example-pn`)
+  # 控制名稱 (CN)（例如 `example-cn`）
   instance = "<hostname>"
 
 [agent]
-  # The CN/PN name (e.g. `example-cn`, `example-pn`)
-  hostname = "<hostname>"
+  # 控制名稱 (CN)（例如 `example-cn`）
+  主機名稱 = "<hostname>"
 
 [[outputs.influxdb]]
-  urls = [ "http://localhost:" ]
+  網址 = [ "http://localhost:" ]
   database = "klaytn_mainnet"
 
 [[inputs.prometheus]]
@@ -87,7 +86,7 @@ $ systemctl restart telegraf
 
 ## Grafana <a id="grafana"></a>
 
-如果每個 CN/PN 都有上述配置和代理，則可通過以下 URL 查看指標：
+如果每個 CN 都具備上述設定和代理程式，您可以透過以下 URL 查看指標：
 
 [http://node.kaia.io:3000](http://node.kaia.io:3000)
 
