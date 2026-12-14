@@ -303,7 +303,7 @@ contract KIP37MultiToken is KIP37, Ownable {
 
 .env 文件應遵循以下格式：
 
-```code
+```text
 KAIROS_RPC_URL=
 // 如果要部署到主網
 MAINNET_RPC_URL=
@@ -312,7 +312,7 @@ PRIVATE_KEY=
 
 現在我們需要編輯 `foundry.toml` 文件。項目根目錄中應該已經有一個。將以下幾行粘貼到文件末尾
 
-```code
+```toml
 [rpc_endpoints]
 kairos = "${KAIROS_RPC_URL}"
 // 如果要部署到主網
