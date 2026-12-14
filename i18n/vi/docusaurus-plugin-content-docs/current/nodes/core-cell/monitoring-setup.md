@@ -2,11 +2,11 @@
 
 ## Overview <a id="overview"></a>
 
-The Kaia team provides a site for monitoring the Kaia CCN at [http://node.kaia.io:3000](http://node.kaia.io:3000). The `telegraf` monitoring agent is installed in each CN/PN of the CC to collect metrics and send them to the monitoring server. Once installed, you may visit the monitoring site to view the metrics of the Kaia CCs.
+The Kaia team provides a site for monitoring the Kaia CCN at [http://node.kaia.io:3000](http://node.kaia.io:3000). Trình giám sát `telegraf` được cài đặt trong mỗi CN của CC để thu thập các chỉ số và gửi chúng đến máy chủ giám sát. Once installed, you may visit the monitoring site to view the metrics of the Kaia CCs.
 
 The installation process is as follows:
 
-1. Install `telegraf` in the CN/PNs
+1. Cài đặt `telegraf` trong CN
 2. Configure `telegraf`
 3. Start `telegraf`
 
@@ -31,7 +31,7 @@ EOF
 
 ## Telegraf Setup <a id="telegraf-setup"></a>
 
-### Enable monitoring in kcnd/kpnd <a id="enable-monitoring-in-kcnd-kpnd"></a>
+### Bật tính năng giám sát trong kcnd <a id="enable-monitoring-in-kcnd"></a>
 
 /etc/kcnd/conf/kcnd.conf
 
@@ -57,14 +57,13 @@ Copy the following file to the `telegraf` configuration directory \(`/etc/telegr
 
 ```text
 [global_tags]
-  # Change "cn" to "pn" for PN installation
   nodetype = "cn"
 
-  # The CN/PN name (e.g. `example-cn`, `example-pn`)
+  # Tên CN (ví dụ: `example-cn`)
   instance = "<hostname>"
 
 [agent]
-  # The CN/PN name (e.g. `example-cn`, `example-pn`)
+  # Tên CN (ví dụ: `example-cn`)
   hostname = "<hostname>"
 
 [[outputs.influxdb]]
@@ -87,7 +86,7 @@ $ systemctl restart telegraf
 
 ## Grafana <a id="grafana"></a>
 
-If each CN/PN has the above configuration and agent, you can check the metrics at the following URL:
+Nếu mỗi CN đều có cấu hình và trình đại lý như trên, bạn có thể kiểm tra các chỉ số tại URL sau:
 
 [http://node.kaia.io:3000](http://node.kaia.io:3000)
 
