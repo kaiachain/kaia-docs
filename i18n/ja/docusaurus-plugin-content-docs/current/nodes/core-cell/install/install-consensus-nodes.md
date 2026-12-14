@@ -246,7 +246,7 @@ Jan 09 11:42:39 ip-10-11-2-101.ap-northeast-2.compute.internal systemd[1]: Start
 
 上記の例では、`Active: active (running)` のように現在のステータスを確認することができる。
 
-#### kcnd <a id="kcnd-kpnd"></a>
+#### kcnd<a id="kcnd"></a>
 
 `kcnd`はパッケージと一緒にインストールされ、CNの状態は以下のように確認できる。
 
@@ -275,7 +275,7 @@ INFO[02/13,07:02:27 Z] [5] Imported new chain segment                blocks=1 tx
 INFO[02/13,07:02:27 Z] [35] Commit new mining work                    number=11572927 txs=0 elapsed=483.436µs
 ```
 
-### kcnコンソール<a id="kcn-console-kpn-console"></a>
+### kcn コンソール<a id="kcn-console"></a>
 
 KaiaはCLIクライアント`kcn console`を提供している。しかし、CNは、セキュリティ上の理由から、クライアントのRPCイン ターフェースを無効にすることができる。クライアントを使うもう一つの方法は、IPC（プロセス間通信）を介してプロセスに接続することである。
 
@@ -302,7 +302,7 @@ CNのステータスをチェックするのに便利なAPI：
 
 #### klay.blockNumber  <a id="klay-blocknumber"></a>
 
-最新のブロック番号を取得し、ノードタイプに基づいてブロックが正しく作成（CNの場合）または伝播（CNおよびPNの場合）されているかどうかを確認できます。
+最新のブロック番号を確認することで、ブロックが正常に生成・伝播されているかどうかを確認できます。
 
 ```javascript
 > klay.blockNumber
@@ -316,7 +316,4 @@ CNのステータスをチェックするのに便利なAPI：
 14
 ```
 
-上記のコマンドラインは、ノードのタイプに応じて異なる値を返す。
-
-- CN：接続されたCNの数＋接続されたPNの数。
-- PN：接続CN数＋接続PN数＋接続EN数。
+CNの場合、上記のコマンドラインを実行すると、接続されているCNの数と接続されているENの数の合計が返されます。
