@@ -2,7 +2,7 @@
 
 ## 다운로드 <a id="download"></a>하기
 
-다운로드 페이지](../../downloads/downloads.md)에서 CN 및 PN용 패키지를 받으실 수 있습니다.
+[다운로드 페이지](../../downloads/downloads.md)에서 CN용 패키지를 다운로드할 수 있습니다.
 
 ## 설치에 앞서 <a id="before-you-install"></a>
 
@@ -20,7 +20,7 @@ Kaia 패키지를 설치에 앞서에 노드 URI를 등록하기 위해 관련 �
 
 ### 노드 키 및 노드 URI 생성 <a id="node-key-node-uri-creation"></a>
 
-노드 키와 노드 URI는 처음에 한 번만 생성됩니다. 노드 URI는 코어 셀 네트워크의 다른 코어 셀과 공유해야 합니다. CN은 생성된 노드 URI를 사용하여 다른 CN에 연결하고, PN은 CN 및 일부 PN에 연결합니다. 노드 URI는 다운로드한 `kgen`을 사용하여 노드 키를 기반으로 생성합니다. 아래 명령줄은 `nodekey`와 `node_info.json`을 생성합니다.
+노드 키와 노드 URI는 처음에 한 번만 생성됩니다. 노드 URI는 코어 셀 네트워크의 다른 코어 셀과 공유해야 합니다. CN은 생성된 노드 URI를 사용하여 다른 CN과 연결됩니다. 노드 URI는 다운로드한 `kgen`을 사용하여 노드 키를 기반으로 생성합니다. 아래 명령줄은 `nodekey`와 `node_info.json`을 생성합니다.
 
 `kgen`은 다음과 같이 연결된 IP 및 포트 번호를 사용합니다.
 
@@ -73,12 +73,3 @@ Company: Kakao
 CN URI : kni://
 4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
 ```
-
-PN의 경우,
-
-```text
-Company: Kakao
-PN URI : kni://
-4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
-```
-
