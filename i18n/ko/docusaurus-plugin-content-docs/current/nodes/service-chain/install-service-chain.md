@@ -24,7 +24,7 @@
 
 ## 다운로드 <a id="download"></a>
 
-[다운로드 페이지](../downloads/downloads.md)에서 SCN, SPN 및 SEN용 패키지를 받을 수 있습니다.
+[다운로드 페이지](../downloads/downloads.md)에서 SCN 및 SEN용 패키지를 다운로드할 수 있습니다.
 
 ## 설치 <a id="installation-guide"></a>
 
