@@ -246,7 +246,7 @@ Jan 09 11:42:39 ip-10-11-2-101.ap-northeast-2.compute.internal systemd[1]: Start
 
 您可以查看当前状态，例如上例中的 "Active: active (running)"。
 
-#### kcnd <a id="kcnd-kpnd"></a>
+#### kcnd<a id="kcnd"></a>
 
 kcnd "与软件包一起安装，CN 的状态可通过以下方式检查。
 
@@ -275,7 +275,7 @@ INFO[02/13,07:02:27 Z] [5] Imported new chain segment                blocks=1 tx
 INFO[02/13,07:02:27 Z] [35] Commit new mining work                    number=11572927 txs=0 elapsed=483.436µs
 ```
 
-### 控制台<a id="kcn-console-kpn-console"></a>
+### kcn 控制台<a id="kcn-console"></a>
 
 Kaia 提供一个 CLI 客户端："kcn console"。不过，出于安全考虑，CN 可能会禁用客户端的 RPC 接口。使用客户端的另一种方法是通过 IPC（进程间通信）连接进程。
 
@@ -302,7 +302,7 @@ instance：Kaia/vX.X.X/XXXX-XXXX/goX.X.X
 
 #### kaia.blockNumber <a id="kaia-blocknumber"></a>
 
-您可以根据节点类型获取最新的区块编号，查看区块是否已正确创建（对于 CN）或传播（对于 CN 和 PN）。
+您可以获取最新的区块编号，以检查区块是否已正确生成并传播。
 
 ```javascript
 > kaia.blockNumber
@@ -316,7 +316,4 @@ instance：Kaia/vX.X.X/XXXX-XXXX/goX.X.X
 14
 ```
 
-上述命令行会根据节点类型返回不同的值。
-
-- CN：连接的 CN 个数 + 连接的 PN 个数。
-- PN：连接的 CN 数 + 连接的 PN 数 + 连接的 EN 数。
+对于一个 CN，上述命令行将返回已连接的 CN 数量加上已连接的 EN 数量。
