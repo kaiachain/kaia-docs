@@ -44,7 +44,7 @@ yarn add @particle-network/connectkit viem@^2エーテル
 
 これらのAPIキーを`.env`ファイルに以下のように格納する：
 
-```plaintext
+```text
 next_public_project_id='project_id'
 next_public_client_key='client_key'
 next_public_app_id='app_id'
