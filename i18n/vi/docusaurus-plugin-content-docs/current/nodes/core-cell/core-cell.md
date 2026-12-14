@@ -8,19 +8,18 @@
 ## Core Cell Overview <a id="core-cell-overview"></a>
 
 Core Cell (CC) is an entity that is participating in the consensus process, and is in charge of executing transactions and generating blocks.
-A Kaia Core Cell (CC) consists of the following components.
+Một tế bào Kaia Core (CC) vận hành một nút đồng thuận (CN), tham gia vào quá trình tạo khối.
 
-- Consensus Node (CN): Consensus Nodes are participating in the block generation process.
-- Proxy Node (PN): Proxy Nodes provide the interface to the network. PNs transmit the transaction requests to the Consensus Nodes, and propagate the blocks down to the Endpoint Nodes.
+Một nút CN kết nối với các nút CN khác trong mạng để thực hiện quá trình đạt đồng thuận. Kể từ phiên bản Kaia v3.0, một CN cũng chấp nhận kết nối trực tiếp từ các Nút đầu cuối (EN): nó nhận các yêu cầu giao dịch từ các nút này và truyền các khối đến chúng. Theo mặc định, một CN sẽ dành riêng 3 khe kết nối cho các EN.
 
-It is recommended that a Core Cell consists of one CN with two or more PNs.
-A CN connects to other CNs within the Core Cell Network to perform consensus.
-CNs only accept connections from their PNs in the same Core Cell to receive transaction requests and propagate blocks to the network.
-PNs accepts connections from any ENs within the Endpoint Node Network.
+![Tổng quan về Core Cell](/img/nodes/cc_overview.png)
 
-![Core Cell Overview](/img/nodes/cn_set.png)
+| Name | Description                                                                                                                                                             | Network Security                                                                                                                                                                                                     | Quantity                                                                                             |
+| :--- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| CN   | - Một nút tạo ra một khối mới cùng với các nút CN khác. <br/>- Nó nhận các giao dịch từ các EN và truyền các khối đã tạo đến các EN đó. | - Nó kết nối với mọi CN khác có vai trò là ứng viên hoặc người xác thực, như đã được ghi lại trên chuỗi trong AddressBookV2. <br/>- Cổng P2P của nó chấp nhận các kết nối từ các EN. | 1 đơn vị. Để đảm bảo tính sẵn sàng cao, nên sử dụng một CN dự phòng. |
 
-| Name | Description                                                                                                                                                                                                                                                                                                         | Network Security                                                                                                                                                                                                                                                                                                               | Quantity                                                                               |
-| :--- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
-| CN   | A node that creates a new block with other CNs in the Core Cell Network                                                                                                                                                                                                                                             | A network is composed of permissioned CNs. (Requires IP access control).                                                                                                                                                                                                    | 1 unit                                                                                 |
-| PN   | - A node that submits transactions received from the Kaia Endpoint Node Network to the CN. <br/>- It propagates the created blocks to Kaia Endpoint Node Network. <br/>- It can scale out horizontally depending on the number of ENs in the Endpoint Node Network. | - It is connected to the CN in the Core Cell, and its IP and Ports are required to be public to accept connections from other Kaia nodes on the Internet. <br/>- It can connect to other PNs in other Core Cell via PN bootnode. <br/>- It can connect to ENs via EN bootnode. | At least 1 PN required. 2 or more PNs are recommended. |
+:::note
+
+Trước phiên bản Kaia v3.0, một Core Cell cũng có hai hoặc nhiều Proxy Node (PN) nằm giữa CN và các EN. Vai trò PN đã bị loại bỏ. Xem [Nút proxy (PN)](../retired/proxy-node.md).
+
+:::
