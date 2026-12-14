@@ -4,12 +4,12 @@
 
 ---
 
-`kcn`または`kpn`のコンフィグでKaiaディレクトリを確認できる。設定ファイルは `/etc/kcnd/conf` または `/etc/kpnd/conf` にある。
+Kaiaディレクトリは、`kcn`または`ken`の設定で確認できます。設定ファイルは、`/etc/kcnd/conf` または `/etc/kend/conf` ディレクトリにあります。
 
 ```bash
-cat /etc/kcnd/conf/kcnd.conf (or /etc/kpnd/conf/kpnd.conf)
+cat /etc/kcnd/conf/kcnd.conf（または /etc/kend/conf/kend.conf）
 
-# Find DATA_DIR and LOG_DIR path as below example
+# 以下の例のように、DATA_DIR および LOG_DIR のパスをご確認ください。
 DATA_DIR=/var/kcnd/data/
 LOG_DIR=/var/kcnd/logs/
 ```
