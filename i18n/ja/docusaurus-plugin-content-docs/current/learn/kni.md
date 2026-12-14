@@ -37,4 +37,4 @@ kni://a979...163c@10.0.0.1:32323?subport=32324&discport=30301   # multi-channel 
 ```
 
 ノードのKNIを生成する方法については、[ノードキーとノードURIの作成](../nodes/core-cell/install/before-you-install.md#node-key--node-uri-creation)を参照してください。
-KNIスキームは、ノード発見プロトコル、[`static-nodes.json`ファイルの設定](../nodes/core-cell/install/install-proxy-nodes.md#install-static-nodesjson)、[addPeer API](../references/json-rpc/admin/add-peer)、[bootnodesオプション](../misc/operation/configuration.md#properties)などで使用されています。
+KNI スキームは、ノード検出プロトコル、`static-nodes.json` ファイルの設定、[addPeer API](../references/json-rpc/admin/add-peer)、[bootnodes オプション](../misc/operation/configuration.md#properties) などで使用されています。
