@@ -37,7 +37,7 @@ sidebar_label: Kaia vs. Ethereum
 | **RPC API**    | 標準 Ethereum JSON-RPC API (`eth_`命名空間)                                 | [Largely compatible](https://docs.kaia.io/references/public-en/). 提供 `eth_` 命名空間以與 Ethereum 相容。 `kaia_` 命名空間用於 Kaia 特有的功能。                                                                                                                                       |
 | \*\* 網路套接字\*\* | 支援                                                                                       | [Supported](https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints)                                                                                                                                                                                        |
 | **共識**         | Proof-of-Stake (Gasper: Casper-FFG \+ LMD-GHOST)     | 伊斯坦堡 BFT (IBFT) 的最佳化版本，是 PBFT 的變體。使用 [可驗證隨機函數 (Verifiable Random Function, VRF) 用於挑選提案者](https://docs.kaia.io/learn/consensus-mechanism/#consensus-mechanism-in-kaia-)。                                                                    |
-| **節點架構**       | 執行客戶、共識客戶                                                                                | [Multi-layered](https://docs.kaia.io/learn/#network-architecture)：核心單元 (CC) 含有共識節點 (CN) 和代理節點 (PN)；端點節點 (EN)；服務鏈節點。                                                                                  |
+| **節點架構**       | 執行客戶、共識客戶                                                                                | [多層次](https://docs.kaia.io/learn/#network-architecture)：具備共識節點（CN）的核心節點（CC）；終端節點（EN）；服務鏈節點。                                                                                                                                                                                      |
 | **治理**         | 主要是離鏈、社群驅動。                                                                              | [On-chain governance](https://docs.kaia.io/learn/governance/) 涉及由知名組織組成的治理委員會 (GC)。表決權與所投注的 KAIA 成比例。                                                                                                                                                         |
 
 ## 保持不變
@@ -74,14 +74,14 @@ sidebar_label: Kaia vs. Ethereum
 ## 建商的下一步
 
 1. \*\* 配置您的環境\*\*  
-   配置您現有的 Ethereum 工具以與 Kaia 搭配使用：
+配置您現有的 Ethereum 工具以與 Kaia 搭配使用：
 
 - [Mainnet RPC](https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints): https://public-en.node.kaia.io ( [Chain ID](https://docs.kaia.io/nodes/service-chain/configure/configuration-files/#properties-)：8217\)
 - 測試網路：用於測試的 Kairos 測試網路 ( [取得免費代用幣](https://docs.kaia.io/build/get-started/getting-kaia/) 來自 [龍頭](https://www.kaia.io/faucet))
 - 工具：Hardhat、Foundry 和 MetaMask 無需修改即可運作
 
 2. \*\* 部署與測試\*\*  
-   由於與 EVM 完全相容，您的 Solidity 合約部署時不會有任何改變。在 Kairos 測試網進行測試，以驗證 Kaia 動態收費模式下的瓦斯使用模式。
+由於與 EVM 完全相容，您的 Solidity 合約部署時不會有任何改變。在 Kairos 測試網進行測試，以驗證 Kaia 動態收費模式下的瓦斯使用模式。
 
 3. **發揮 Kaia 的優勢**
 
