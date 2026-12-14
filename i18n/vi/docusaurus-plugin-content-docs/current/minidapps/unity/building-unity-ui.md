@@ -46,7 +46,7 @@ Tại sao chúng ta cần điều này: TextMeshPro yêu cầu các tài nguyên
 - Nhấp chuột phải vào StatusPanel, nhấp vào UI → Text - TextMeshPro rồi đổi tên thành AddressText. Hãy chắc chắn điền vào đối tượng văn bản, ví dụ "Văn bản địa chỉ..."
 - Nhấp chuột phải vào StatusPanel, nhấp vào UI → Text - TextMeshPro rồi đổi tên thành TokenBalanceText. Hãy đảm bảo điền vào đối tượng văn bản ví dụ "0.0000 ET"
 
-```code
+```text
 ├── StatusText (TextMeshPro)
 │   └── Default: "Status..."
 ├── AddressText (TextMeshPro)
@@ -63,7 +63,7 @@ Các nút tương tác chính của bạn:
 
 - Nhấp chuột phải vào ButtonPanel, nhấp vào UI → Button - TextMeshPro rồi đổi tên thành DisconnectWalletButton. Đảm bảo điền "Ngắt kết nối ví" vào trường "Nhập văn bản" trong ngăn Thanh tra.
 
-```code
+```text
 ButtonPanel
 ├── ConnectWalletButton (Button - TextMeshPro)
 │   └── Text: "Connect Wallet"
@@ -78,7 +78,7 @@ Giao diện đúc mã thông báo:
 - Nhấp chuột phải vào MintPanel, nhấp vào UI → Input Field → TextMeshPro rồi đổi tên thành MintAmountInput. Đảm bảo điền vào đối tượng giữ chỗ bằng "Nhập số tiền…"
 - Nhấp chuột phải vào MintPanel, nhấp vào UI → Button → TextMeshPro rồi đổi tên thành MintButton. Hãy chắc chắn điền vào đối tượng văn bản bằng "Mint"
 
-```code
+```text
 MintPanel
 ├── MintAmountInput (Input Field - TextMeshPro)
 │   └── Placeholder: "Enter Amount..."
@@ -88,7 +88,7 @@ MintPanel
 
 Sau khi tạo tất cả các thành phần, hệ thống phân cấp của bạn sẽ trông như thế này:
 
-```code
+```text
 Canvas
 └── Web3UI
     ├── StatusPanel
