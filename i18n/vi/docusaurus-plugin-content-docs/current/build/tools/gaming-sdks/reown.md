@@ -209,7 +209,7 @@ Trong bước này, chúng ta sẽ tạo một skript quản lý các tương t�
 - Tạo một tệp kịch bản **SBTManager** trong thư mục Scripts mới tạo của bạn.
 - Sao chép và dán mã bên dưới vào tệp kịch bản mới tạo của bạn:
 
-```C#
+```csharp
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
