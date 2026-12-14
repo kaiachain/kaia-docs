@@ -36,7 +36,7 @@ SCN은 RHEL, CentOS, Fedora와 같은 다양한 RPM 배포판도 제공합니다
 
 ```console
 $ curl -o /etc/yum.repos.d/kaia.repo https://packages.kaia.io/config/rhel/7/prod.repo
-  % Total % Received % Xferd Average Speed Time Time Time Current Dload Upload Total Spent Left Speed
+  % 총량 % 수신 % 전송 평균 속도 시간 시간 시간 현재 다운로드 업로드 총 소요 시간 남은 시간 속도
      100 118 100 118 0 0 1113 0 --:--:-- --:--:-- --:--:-- 1102 
 
 $ yum list | grep kaia 
@@ -48,11 +48,8 @@ kcnd-baobab.x86_64    v1.8.0-0.el7      packages-klaytn-prod
 kend.x86_64           v1.8.0-0.el7      packages-klaytn-prod 
 kend-baobab.x86_64    v1.8.0-0.el7      packages-klaytn-prod 
 kgen.x86_64           v1.8.0-0.el7      packages-klaytn-prod 
-kpnd.x86_64           v1.8.0-0.el7      packages-klaytn-prod 
-kpnd-baobab.x86_64    v1.8.0-0.el7      packages-klaytn-prod 
 kscnd.x86_64          v1.8.0-0.el7      packages-klaytn-prod 
 ksend.x86_64          v1.8.0-0.el7      packages-klaytn-prod 
-kspnd.x86_64          v1.8.0-0.el7      packages-klaytn-prod 
 
 $ yum install kscnd
 ```
