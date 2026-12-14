@@ -4,11 +4,11 @@ Our Distributed Ledger Technology (DLT) framework is designed to provide an effi
 
 ## Layer Structure
 
-- Our DLT framework operates in three layers of nodes: consensus nodes (CN), proxy nodes (PN), and endpoint nodes (EN). CN is managed by a Validator and is responsible for block creation. These blocks are verified by all the nodes within the network.
-- A Core Cell (CC) is composed of a single Consensus Node (CN) and two Proxy Nodes (PNs). Consensus Nodes are participating in the block generation process, while Proxy Nodes provide the interface to the network. PNs transmit the transaction requests to the Consensus Nodes, and propagate the blocks down to the Endpoint Nodes.
+- Khung công nghệ DLT của chúng tôi hoạt động trên hai lớp nút: nút đồng thuận (CN) và nút đầu cuối (EN). CN is managed by a Validator and is responsible for block creation. These blocks are verified by all the nodes within the network.
+- Một Core Cell (CC) vận hành một Consensus Node (CN). Các nút đồng thuận tham gia vào quá trình tạo khối, nhận các yêu cầu giao dịch từ các nút đầu cuối và truyền các khối đến các nút này. Nút Proxy (PN) từng nằm giữa hai bên đã bị ngừng sử dụng trong phiên bản Kaia v3.0.
 - Endpoint Nodes (ENs) serve as endpoints for Kaia network handling RP API requests and processing data sent to and from service chains.
 
-![](/img/misc/kaia-nodes.jpg)
+![](/img/learn/kaia_network_node.png)
 
 ## Consensus algorithm
 
