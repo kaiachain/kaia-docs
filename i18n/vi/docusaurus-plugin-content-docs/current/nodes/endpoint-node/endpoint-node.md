@@ -12,7 +12,7 @@ An Endpoint Node has the following roles and functions.
 - Synchronize the blockchain data.
 - Validate the blocks newly received.
 - Handles query requests.
-- Transmits transaction requests to the Proxy Nodes.
+- Gửi các yêu cầu giao dịch đến các nút đồng thuận.
 
 The Endpoint Node install binary comes with the following interfaces and utilities.
 
