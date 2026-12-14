@@ -8,7 +8,7 @@ To onboard as a Kaia validator, you need to deploy one staking contract and subm
 
 During **Permissionless Phase 1**, onboarding requires **administrative approval** from the Kaia Team for smooth operations. A new validator operator can submit an onboarding request, and the Kaia Team completes the on-chain registration after an internal approval process.
 
-Starting from the upcoming **Permissionless Phase 2**, information can be registered on-chain directly without administrative approval from the Kaia Team.
+Starting from **Permissionless Phase 2** (the Permissionless hardfork, Kaia v3.0), information can be registered on-chain directly without administrative approval from the Kaia Team. After registration, a node becomes a validator through the [validator lifecycle](./validator-lifecycle.md): it signals readiness, passes VRank testing and competes for a top 50 position by stake.
 
 :::
 
