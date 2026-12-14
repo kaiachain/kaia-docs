@@ -1,4 +1,5 @@
 const redirects = [
+  { from: '/nodes/core-cell/install/install-proxy-nodes', to: '/nodes/retired/proxy-node' },
   { from: '/misc/operation/node-log', to: '/nodes/debugging/node-log' },
   { from: '/misc/operation/monitoring-setup', to: '/nodes/debugging/monitoring-setup' },
   { from: '/misc/operation/node-profiling', to: '/nodes/debugging/node-profiling' },

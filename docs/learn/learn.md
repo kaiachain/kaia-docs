@@ -36,16 +36,17 @@ Kaia's network is structured into three logical subnetworks:
 
 ### Node Types
 
-![Kaia Main Chain Physical Topology and Tiered Architecture (CNN, PNN, and ENN)](/img/learn/klaytn_network_node.png)
+![Kaia Main Chain Physical Topology (CNN and ENN)](/img/learn/kaia_network_node.png)
 
-1. **Core Cell (CC)**: Composed of one Consensus Node (CN) and two Proxy Nodes (PNs).
+1. **Core Cell (CC)**: Runs a Consensus Node (CN).
 
-   - **Consensus Node (CN)**: Participates in block generation.
-   - **Proxy Node (PN)**: Provides network interface, transmits transaction requests, and propagates blocks.
+   - **Consensus Node (CN)**: Participates in block generation, receives transaction requests from ENs, and propagates blocks to them.
 
 2. **Endpoint Node (EN)**: Serves as network endpoints, handling API requests and data processing.
 
 3. **Bootnode**: Special nodes operated by Kaia to help new nodes join the network.
+
+Before Kaia v3.0, a Core Cell also had Proxy Nodes (PNs) between its CN and the ENs. The PN role is [retired](../nodes/retired/proxy-node.md).
 
 ## Consensus Algorithm
 

@@ -11,7 +11,8 @@ In this configuration, two CN nodes are installed in active-standby configuratio
 1. Create a backup of the active CN's `nodekey`.
 2. Install a standby CN. The configuration is the same as the active CN except:
    * The standby should use a different `nodekey`
-   * Add the addresses of the PNs to `$DATA_DIR/static-nodes.json`
+   * No `static-nodes.json` entry is needed. From Kaia v3.0, a CN is admitted to the CN network based on its on-chain registration in the address book, not on a static peer list. The standby's `nodekey` is not registered, so other CNs do not accept it as a CN peer and it synchronizes blocks through ENs.
+   * Optionally, add the addresses of ENs that you operate to `$DATA_DIR/static-nodes.json` to give the standby fixed peers to synchronize from.
 
 ### Failover <a id="failover"></a>
 
@@ -33,23 +34,18 @@ The exact terminology and procedure may vary across different cloud environments
 
 ### Failover <a id="failover"></a>
 
-Use any of the CC's PN nodes to obtain a chaindata snapshot:
+Use an EN that you operate to obtain a chaindata snapshot:
 
-1. Connect to any PN node and stop kpnd: `sudo systemctl stop kpnd`. It is important to stop kpnd first, to ensure data consistency.
-2. Using the AWS console, create a snapshot of the volume containing the PN's `DATA_DIR`.
-3. Start kpnd: `sudo systemctl start kpnd`
+1. Connect to the EN and stop kend: `sudo systemctl stop kend`. It is important to stop kend first, to ensure data consistency.
+2. Using the AWS console, create a snapshot of the volume containing the EN's `DATA_DIR`.
+3. Start kend: `sudo systemctl start kend`
 
 Create a new CN using the base CN image and the chaindata image:
 
 1. Create an instance using the CN image \(created in "Setup" above\).
-2. Attach a volume created from the snapshot of the PN's `$DATA_DIR`.
+2. Attach a volume created from the snapshot of the EN's `$DATA_DIR`.
 3. Remove all files from the volume except `$DATA_DIR/klay/chaindata`. Confirm that the `DATA_DIR` set in `kcnd.conf` matches the directory containing the chaindata. It may be necessary to rename the directory if the name is different.
 4. Copy the `nodekey` of the failed CN to `$DATA_DIR/klay/nodekey`.
 5. Reassign the IP address of the failed CN to the replacement.
 6. Start kcnd: `sudo systemctl start kcnd`
 7. Verify the CN is in sync with the network.
-
-## Additional Considerations <a id="additional-considerations"></a>
-
-Reassigning the public IP of the failed CN to the replacement CN will allow the replacement to connect immediately to other CNs. If the IP changes, the new CN will not be able to connect to the network until all other CCOs have updated their firewall configurations.
-

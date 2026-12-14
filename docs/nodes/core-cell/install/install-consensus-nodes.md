@@ -245,7 +245,7 @@ Jan 09 11:42:39 ip-10-11-2-101.ap-northeast-2.compute.internal systemd[1]: Start
 
 You can check the current status such as `Active: active (running)` in the above example.
 
-#### kcnd <a id="kcnd-kpnd"></a>
+#### kcnd <a id="kcnd"></a>
 
 `kcnd` is installed along with the package and the status of CN can be checked as follows.
 
@@ -274,7 +274,7 @@ INFO[02/13,07:02:27 Z] [5] Imported new chain segment                blocks=1 tx
 INFO[02/13,07:02:27 Z] [35] Commit new mining work                    number=11572927 txs=0 elapsed=483.436µs
 ```
 
-### kcn console <a id="kcn-console-kpn-console"></a>
+### kcn console <a id="kcn-console"></a>
 
 Kaia provides a CLI client: `kcn console`. However, a CN may disable the RPC interface for the client due to the security reason. Another way of using the client is to connect to the process via IPC (inter-process communication).
 
@@ -301,7 +301,7 @@ The useful APIs to check the status of a CN:
 
 #### kaia.blockNumber  <a id="kaia-blocknumber"></a>
 
-You can get the latest block number to see if blocks are created (for CNs) or propagated (for CNs and PNs) properly based on your node type.
+You can get the latest block number to see if blocks are created and propagated properly.
 
 ```javascript
 > kaia.blockNumber
@@ -315,7 +315,4 @@ You can get the latest block number to see if blocks are created (for CNs) or pr
 14
 ```
 
-The above command line returns a different value based on the node type.
-
-* CN: the number of connected CNs + the number of connected PNs.
-* PN: the number of connected CNs + the number of connected PNs + the number of connected ENs.
+For a CN, the above command line returns the number of connected CNs + the number of connected ENs.

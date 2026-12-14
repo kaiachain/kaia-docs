@@ -11,15 +11,6 @@ The configuration file is located in the `conf` directory, whose default locatio
 * For the archive distribution, the config directory location defaults to `$INSTALL_PATH/kcn-linux-amd64/conf/`.
 * For the package distribution, the config directory defaults to `/etc/kcnd/conf/`.
 
-## PN Configuration File location <a id="pn-configuration-file-location"></a>
-
-* `kpnd.conf` for configuring the Proxy Node
-
-The configuration file is located in the `conf` directory, whose default location depends on whether or not the installation is from an archive distribution \(`tar.gz`\) or a package distribution \(RPM\).
-
-* For the archive distribution, the config directory location defaults to `$INSTALL_PATH/kpn-linux-amd64/conf/`.
-* For the package distribution, the config directory defaults to `/etc/kpnd/conf/`.
-
 ## EN Configuration File location <a id="configuration-file-location"></a>
 
 * `kend.conf` for configuring the Endpoint Node
@@ -32,7 +23,7 @@ The configuration file is located in the `conf` directory, whose default locatio
 
 ## Configuration File Format  <a id="configuration-file-format"></a>
 
-CN and PN have the same configuration file format and the properties. 
+CN and EN have the same configuration file format and the properties.
 
 Below is a sample configuration file for the CN that participates in the mainnet and stores the blockchain data in the default location, which is `~/kcnd_home` with the archive distribution, `/var/kcnd/data` with the package distribution.
 
@@ -47,7 +38,7 @@ PORT=32323
 SERVER_TYPE="fasthttp"
 SYNCMODE="full"
 VERBOSITY=3
-MAXCONNECTIONS=100
+MAXCONNECTIONS=103
 # LDBCACHESIZE=10240
 REWARDBASE="0x0"
 
@@ -66,15 +57,6 @@ TXPOOL_EXEC_SLOTS_ACCOUNT=16384
 TXPOOL_NONEXEC_SLOTS_ACCOUNT=16384
 ```
 
-The recommended txpool sizes for PN are as follows.
-
-```text
-TXPOOL_EXEC_SLOTS_ALL=8192
-TXPOOL_NONEXEC_SLOTS_ALL=8192
-TXPOOL_EXEC_SLOTS_ACCOUNT=8192
-TXPOOL_NONEXEC_SLOTS_ACCOUNT=8192
-```
-
 The recommended txpool sizes for EN are as follows.
 
 ```text
@@ -86,7 +68,7 @@ TXPOOL_NONEXEC_SLOTS_ACCOUNT=4096
 
 ## Properties <a id="properties"></a>
 
-The configuration file has the following configurable properties. CN and PN configuration files have the same properties except `REWARDBASE.`
+The configuration file has the following configurable properties. CN and EN configuration files have the same properties except `REWARDBASE.`
 
 | Name | Description |
 | --- | --- |
@@ -96,7 +78,7 @@ The configuration file has the following configurable properties. CN and PN conf
 | SERVER_TYPE | JSON RPC server type.  ("http", "fasthttp") |
 | SYNCMODE | Blockchain sync mode.  ("fast", "full") |
 | VERBOSITY | Logging verbosity.  (0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=detail) |
-| MAXCONNECTIONS | Maximum number of physical connections.  All single-channel peers can have up to MAXCONNECTIONS peers.  All multi-channel peers can have up to MAXCONNECTIONS/2 peers.  Network connection is disabled if it is set to 0. (Default: 10) |
+| MAXCONNECTIONS | Maximum number of peers, counting both inbound and outbound connections. A multichannel peer counts as one peer, regardless of how many sockets it uses. A CN reserves 3 of these slots for ENs and an EN reserves 2 for CNs, so the value must be larger than the reservation. If it is set to 0, the node connects only to static and trusted peers. From Kaia v3.0, the packaged `kcnd.conf` sets 103 (previously 100), so that a full mesh of 100 CNs and the reserved EN slots fit. If you upgrade with an edited `kcnd.conf`, set it to 103. (Default in the packaged configuration files: 103 for a CN, 10 for an EN) |
 | LDBCACHESIZE | Size of in-memory cache in LevelDB (MiB). (Default : 768) |
 | REWARDBASE | Account address that will receive block consensus rewards. This property only applies to CN. |
 | TXPOOL_EXEC_SLOTS_ALL | Maximum number of executable transaction slots for all accounts. (Default: 4096) |
