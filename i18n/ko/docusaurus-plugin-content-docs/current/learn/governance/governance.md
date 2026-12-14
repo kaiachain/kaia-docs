@@ -113,7 +113,7 @@ Kaia 블록체인은 이와 같은 속성을 갖춘 온체인 거버넌스 시�
 현재의 보상 구조는 [KIP-82](https://kips.kaia.io/KIPs/kip-82)에 따라 제안 및 승인되었으며, [GP-21](https://govforum.kaia.io/t/gp-21-kaia-tokenomics-reform-ending-proposal-reward-pr-and-introducing-contribution-reward-cr-english/1451)에 따라 업데이트되었습니다. 이는 **기여 보상**과 **스테이킹 보상**으로 구성됩니다.
 
 - **기여 보상:**
-  모든 GC 구성원은 최소 500만 KAIA를 스테이킹하고, CN/PN 노드를 운영하며, 블록 생성에 동등하게 참여합니다. 카이아 퍼포먼스 펀드(KPF)는 **블록당 0.96 KAIA**를 적립하며, 이는 측정 가능한 온체인 기여도에 따라 분배되거나, 획득 자격이 없는 경우 소각됩니다.
+  모든 GC 구성원은 최소 500만 KAIA를 스테이킹하고, CN 노드를 운영하며, 블록 생성에 동등하게 참여합니다. 카이아 퍼포먼스 펀드(KPF)는 **블록당 0.96 KAIA**를 적립하며, 이는 측정 가능한 온체인 기여도에 따라 분배되거나, 획득 자격이 없는 경우 소각됩니다.
 - **스테이킹 보상**  
   500만 KAIA를 초과하여 스테이킹한 GC들의 경우, 초과 스테이킹에 대해서는 **스테이킹 규모에 비례한 이익**이 발생하는데, 매 블록마다 3.84 KAIA에서 전체 GC들의 스테이킹 초과량 중 자신의 초과량의 비율 만큼 보상을 받습니다.
 
@@ -122,13 +122,13 @@ Kaia 블록체인은 이와 같은 속성을 갖춘 온체인 거버넌스 시�
 온보딩 절차는 다음과 같은 기준과 단계를 따릅니다.
 
 1. **참여 의사 표현**
-   [Kaia 거버넌스 포럼](https://govforum.kaia.io/)에서 GC 멤버 참여 의사를 밝히면, GC 참여에 대한 검토 의견을 반영하여, Kaia 커뮤니케이션 플랫폼에 초대를 [요청](https://docs.google.com/forms/d/e/1FAIpQLSdj-N63AAAWhzPh8GIJQGOUrKk_ppWtzDwUyflq532IdlQ3Jw/viewform)합니다.
+  [Kaia 거버넌스 포럼](https://govforum.kaia.io/)에서 GC 멤버 참여 의사를 밝히면, GC 참여에 대한 검토 의견을 반영하여, Kaia 커뮤니케이션 플랫폼에 초대를 [요청](https://docs.google.com/forms/d/e/1FAIpQLSdj-N63AAAWhzPh8GIJQGOUrKk_ppWtzDwUyflq532IdlQ3Jw/viewform)합니다.
 2. **온보딩 사전 조사 및 Klaytool 및 관련 자료 전달**
-   필수 세부 정보, 거버넌스 경험 및 운영 역량을 파악하기 위한 사전 온보딩 설문조사를 작성하여 [제출](https://docs.google.com/forms/d/1o1HUe3SNLRI_txqymSICGoP48Lq71HEz0PxIZZBynNo/preview)하고, 재단은 노드 관리 및 공개 위임을 위한 Klaytool 및 사용자 가이드를 전달해 드립니다.
+  필수 세부 정보, 거버넌스 경험 및 운영 역량을 파악하기 위한 사전 온보딩 설문조사를 작성하여 [제출](https://docs.google.com/forms/d/1o1HUe3SNLRI_txqymSICGoP48Lq71HEz0PxIZZBynNo/preview)하고, 재단은 노드 관리 및 공개 위임을 위한 Klaytool 및 사용자 가이드를 전달해 드립니다.
 3. **프라이빗 네트워크, 테스트넷 및 메인넷 온보딩**
-   원활한 온보딩을 위해서 먼저 프라이빗 네트워크과 테스트넷에서 온보딩 테스트를 진행한 이후에, 메인넷에 온보딩을 진행합니다. 온보딩은 보통 3주 정도의 시간이 소요되며, 상세 일정은 온보딩 과정을 진행하며 조율됩니다.
+  원활한 온보딩을 위해서 먼저 프라이빗 네트워크과 테스트넷에서 온보딩 테스트를 진행한 이후에, 메인넷에 온보딩을 진행합니다. 온보딩은 보통 3주 정도의 시간이 소요되며, 상세 일정은 온보딩 과정을 진행하며 조율됩니다.
 4. **최종 확인 및 공지**
-   위의 프로세스를 모두 완료하면, 공식적으로 GC 멤버가 되며, 온보딩 현황은 [Kaia Square](https://square.kaia.io/GC?tab=HISTORY)에서 확인할 수 있습니다. 멤버십은 거버넌스 채널을 통해 발표되고 투표권이 활성화 됩니다.
+  위의 프로세스를 모두 완료하면, 공식적으로 GC 멤버가 되며, 온보딩 현황은 [Kaia Square](https://square.kaia.io/GC?tab=HISTORY)에서 확인할 수 있습니다. 멤버십은 거버넌스 채널을 통해 발표되고 투표권이 활성화 됩니다.
 
 ## 오프보딩 프로세스
 
@@ -137,9 +137,9 @@ Kaia 블록체인은 이와 같은 속성을 갖춘 온체인 거버넌스 시�
 **오프보딩 절차**는 다음과 같습니다.
 
 1. **사임 또는 제명 통지**
-   GC 멤버가 탈퇴 의사를 재단에 전달하면, 재단이 이를 [거버넌스 포럼](https://govforum.kaia.io/)에 게시하고 공식 오프보딩 절차를 시작합니다.
+  GC 멤버가 탈퇴 의사를 재단에 전달하면, 재단이 이를 [거버넌스 포럼](https://govforum.kaia.io/)에 게시하고 공식 오프보딩 절차를 시작합니다.
 2. **Square를 통한 사임 처리**
-   Kaia 재단에서 [카아아 스퀘어](http://square.kaia.io)의 admin 권한을 가진 운영자는 탈퇴 예정일을 지정하여 사임 처리를 시키면 Square 상에서 GC 슬롯은 비활성화됩니다.
+  Kaia 재단에서 [카아아 스퀘어](http://square.kaia.io)의 admin 권한을 가진 운영자는 탈퇴 예정일을 지정하여 사임 처리를 시키면 Square 상에서 GC 슬롯은 비활성화됩니다.
 3. **Validator, Address Book 및 BLS 제거**
 
 - Kaia 재단의 Node 운영자는 Validator 목록에서 해당 GC를 제거합니다.
@@ -147,4 +147,4 @@ Kaia 블록체인은 이와 같은 속성을 갖춘 온체인 거버넌스 시�
 - Kaia 재단 Core팀 담당자가 해당 GC의 BLS 키를 삭제합니다.
 
 4. **Node 종료 및 오프보딩 공지**  
-   위의 절차가 모두 마무리되면 해당 GC의 Node는 셧다운해도 되고, 멤버의 오프보딩은 거버넌스 포럼 및 공식 커뮤니케이션 채널을 통해 커뮤니티에 공식적으로 발표됩니다.
+  위의 절차가 모두 마무리되면 해당 GC의 Node는 셧다운해도 되고, 멤버의 오프보딩은 거버넌스 포럼 및 공식 커뮤니케이션 채널을 통해 커뮤니티에 공식적으로 발표됩니다.
