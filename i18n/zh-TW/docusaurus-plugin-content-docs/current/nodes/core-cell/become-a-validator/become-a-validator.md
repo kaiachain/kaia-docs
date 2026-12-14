@@ -2,9 +2,14 @@
 
 ## 概述<a id="overview"></a>
 
-:::info 無授權階段 1
+:::info 無許可硬分叉（Kaia v3.0）
 
-本指南說明在 \*\* 無授權階段 1\*\* 期間，現有 GC 如何透過驗證器管理入口網站管理其驗證器。開放任何人透過無權限網路參與，將於\*\*第二階段（預定於九月底）\*\*進行，屆時將更新本指南。詳情請參閱 [Permissionless Implementation Overview](https://govforum.kaia.io/t/permissionless-implementation-overview/1218) 和 [PGT Roadmap](https://govforum.kaia.io/t/pgt-permissionless-governance-tokenomics-roadmap-introduction/1447) 。
+在「無需許可」硬分叉中，驗證者可透過鏈上狀態轉換加入、暫停、恢復及退出網路，無需獲得 Kaia 團隊的批准。此硬分叉已在 Kairos 主網自區塊 `#233,366,400` 起生效，並預定於主網區塊 `#237,081,600` 實施（預計 2027 年 1 月 7 日）。
+
+- [驗證器生命週期](./validator-lifecycle.md) 說明了各狀態及其相關規則。
+- [使用 kcn valops 進行驗證器操作](./validator-operations.md) 說明了如何從您的節點發送狀態轉換。
+
+本節中的入口頁面說明了硬分叉前的流程（無許可階段 1）。有關背景資訊，請參閱 [無許可實作概述](https://govforum.kaia.io/t/permissionless-implementation-overview/1218)。
 
 :::
 
@@ -37,9 +42,13 @@ testnet 也支援上述所有功能。我們建議先在 testnet 上執行任何
 2. [Validator Onboarding](./onboarding.md) - 部署並初始化您的入股合約，然後遞交入股申請。
 3. [Managing Staking Contracts](./manage-staking.md) - 更新管理員、認購/取消認購 KAIA、變更獎金地址、管理多重認證等。
 4. [Managing Validator Information](./manage-validator.md) - 轉移管理員帳號、請求離職及管理輔助定價合約。
+5. [驗證者生命週期](./validator-lifecycle.md) —— 來自 Kaia v3.0 的驗證者狀態及其狀態轉換規則。
+6. [使用 kcn valops 進行驗證者操作](./validator-operations.md) — 在您的節點上準備金鑰並發送生命週期交易。
 
 ## 相關資源<a id="related-resources"></a>
 
 - [Safe Wallet 使用指南](../../../build/wallets/safe-wallet/safe-wallet.md)
 - [KIP-277：自我驗證器註冊](https://kips.kaia.io/KIPs/kip-277)
+- [KIP-286：無需許可驗證者的生命週期](https://kips.kaia.io/KIPs/kip-286)
+- [KIP-290](https://kips.kaia.io/KIPs/kip-290) 及 [KIP-227](https://kips.kaia.io/KIPs/kip-227)
 - [KIP-163: Redelegation](https://kips.kaia.io/KIPs/kip-163)
