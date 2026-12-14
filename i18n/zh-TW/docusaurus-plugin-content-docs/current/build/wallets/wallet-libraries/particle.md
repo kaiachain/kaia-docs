@@ -44,7 +44,7 @@ yarn add @particle-network/connectkit viem@^2 ethers
 
 將這些 API 密鑰存儲在`.env`文件中，如下所示：
 
-```plaintext
+```text
 next_public_project_id='project_id'
 next_public_client_key='client_key'
 next_public_app_id='app_id'
