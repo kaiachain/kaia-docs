@@ -11,7 +11,8 @@
 1. アクティブなCNの `nodekey` のバックアップを作成する。
 2. スタンバイCNを設置する。以外はアクティブCNと同じ構成である：
    - スタンバイでは別の `nodekey` を使用する。
-   - `$DATA_DIR/static-nodes.json`にPNのアドレスを追加する。
+   - `static-nodes.json` のエントリは不要です。 Kaia v3.0 以降、CN は静的なピアリストではなく、アドレス帳へのオンチェーン登録に基づいて CN ネットワークに受け入れられます。スタンバイの `nodekey` は登録されていないため、他の CN はこれを CN ピアとして受け入れず、EN を通じてブロックを同期しています。
+   - 必要に応じて、ご自身が運用しているENのアドレスを `$DATA_DIR/static-nodes.json` に追加し、スタンバイ側のノードが同期を行う固定ピアを指定してください。
 
 ### フェイルオーバー<a id="failover"></a>
 
@@ -33,23 +34,18 @@
 
 ### フェイルオーバー<a id="failover"></a>
 
-CCのPNノードのいずれかを使用して、チェーンデータのスナップショットを取得します：
+チェーンデータのスナップショットを取得するには、ご自身が運用しているENをご利用ください：
 
-1. 任意のPNノードに接続し、kpndを停止する：sudo systemctl stop kpnd\`。データの一貫性を確保するために、まずkpndを停止することが重要である。
-2. AWSコンソールを使用して、PNの`DATA_DIR`を含むボリュームのスナップショットを作成する。
-3. kpndを起動する：`sudo systemctl start kpnd` です。
+1. EN に接続し、kend を停止してください：`sudo systemctl stop kend`。データの整合性を確保するためには、まずkendを停止することが重要です。
+2. AWSコンソールを使用して、ENの`DATA_DIR`が含まれているボリュームのスナップショットを作成してください。
+3. kend を起動します：`sudo systemctl start kend`
 
 ベースCNイメージとchaindataイメージを使って新しいCNを作成する：
 
 1. Create an instance using the CN image (created in "Setup" above).
-2. PN の `$DATA_DIR` のスナップショットから作成されたボリュームをアタッチする。
+2. ENの`$DATA_DIR `のスナップショットから作成されたボリュームをマウントしてください。
 3. `$DATA_DIR/klay/chaindata` を除くすべてのファイルをボリュームから削除する。 `kcnd.conf`に設定されている`DATA_DIR`がchaindataのあるディレクトリと一致していることを確認する。ディレクトリ名が異なる場合は、リネームする必要があるかもしれない。
 4. 失敗した CN の `nodekey` を `$DATA_DIR/klay/nodekey` にコピーする。
 5. 障害が発生したCNのIPアドレスを代替CNに再割り当てする。
 6. kcndを起動する：`sudo systemctl start kcnd` です。
 7. CNがネットワークと同期していることを確認する。
-
-## その他の考慮事項<a id="additional-considerations"></a>
-
-故障したCNのパブリックIPを代替CNに再割り当てすることで、代替CNは他のCNにすぐに接続できるようになる。 IP が変更された場合、他のすべての CCO がファイアウォール設定を更新するまで、新しい CN はネットワークに接続できません。
-
