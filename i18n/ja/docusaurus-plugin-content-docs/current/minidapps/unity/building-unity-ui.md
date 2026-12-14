@@ -46,7 +46,7 @@ TextMeshProエレメントを初めて作成するとき（UI - Text - TextMeshP
 - StatusPanelを右クリックし、UI → Text - TextMeshProをクリックし、AddressTextにリネームする。テキスト・オブジェクトを必ず入力してください（例："Address Text..."）。
 - StatusPanel を右クリックし、UI → Text - TextMeshPro をクリックし、TokenBalanceText にリネームする。テキストオブジェクトを必ず入力してください。例："0.0000 ET"
 
-```code
+```text
 ├── StatusText (TextMeshPro)
 │   └── Default: "Status..."
 ├── AddressText (TextMeshPro)
@@ -63,7 +63,7 @@ TextMeshProエレメントを初めて作成するとき（UI - Text - TextMeshP
 
 - ButtonPanelを右クリックし、UI → Button - TextMeshProをクリックし、名前をDisconnectWalletButtonに変更します。インスペクタペインの "テキスト入力 "フィールドに "Disconnect Wallet "と入力してください。
 
-```code
+```text
 ButtonPanel
 ├── ConnectWalletButton (Button - TextMeshPro)
 │   └── Text: "Connect Wallet"
@@ -78,7 +78,7 @@ ButtonPanel
 - MintPanelを右クリックし、UI → Input Field → TextMeshProをクリックし、MintAmountInputにリネームする。プレースホルダー・オブジェクトを必ず "Enter Amount…" で埋めてください。
 - MintPanelを右クリックし、UI → Button → TextMeshProをクリックし、MintButtonにリネームする。テキスト・オブジェクトは必ず "Mint "で埋めてください。
 
-```code
+```text
 MintPanel
 ├── MintAmountInput (Input Field - TextMeshPro)
 │   └── Placeholder: "Enter Amount..."
@@ -88,7 +88,7 @@ MintPanel
 
 すべてのコンポーネントを作成した後、階層は次のようになります：
 
-```code
+```text
 Canvas
 └── Web3UI
     ├── StatusPanel
