@@ -26,7 +26,7 @@ Chúng ta hãy bắt đầu nhé!
 
 2. Cấu hình cài đặt LIFF:
 
-```code
+```text
 Size: Choose one of:
 ├── Full (entire screen)
 ├── Tall (75% of screen)
