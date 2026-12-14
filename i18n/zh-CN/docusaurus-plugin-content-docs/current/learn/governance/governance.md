@@ -112,7 +112,7 @@ Kaia 区块链实现了具有这些特性的链上治理系统。投票权与所
 当前的奖励机制是根据 [KIP-82](https://kips.kaia.io/KIPs/kip-82) 提出并获批的，随后根据 [GP-21](https://govforum.kaia.io/t/gp-21-kaia-tokenomics-reform-ending-proposal-reward-pr-and-introducing-contribution-reward-cr-english/1451) 进行了更新。它由**贡献奖励**和**质押奖励**组成。
 
 - **贡献奖励：**
-  所有 GC 成员均需质押至少 500 万 KAIA，运营 CN/PN 节点，并平等参与区块生成。 Kaia Performance Fund（KPF）每块积累**0.96 KAIA**，该奖励将根据可量化的链上贡献进行分配；若未赚取，则予以销毁。
+  所有 GC 成员均需质押至少 500 万 KAIA，运营 CN 节点，并平等参与区块生成。 Kaia Performance Fund（KPF）每块积累**0.96 KAIA**，该奖励将根据可量化的链上贡献进行分配；若未赚取，则予以销毁。
 - **注码奖励：**  
   GC 会员注码超过 500 万 KAIA 可按比例获得超额注码奖励。从每块**分配的 3.84 KAIA 中**，奖励根据每个成员在总超额赌注 KAIA 中的份额进行分配。
 
@@ -121,13 +121,13 @@ Kaia 区块链实现了具有这些特性的链上治理系统。投票权与所
 入职流程分为以下几个阶段：
 
 1. \*\* 表达意向：\*\*  
-   候选人通过[治理论坛](https://govforum.kaia.io/)和[请求邀请](https://docs.google.com/forms/d/e/1FAIpQLSdj-N63AAAWhzPh8GIJQGOUrKk_ppWtzDwUyflq532IdlQ3Jw/viewform)到 Kaia 交流平台向 GC 表达加入意向。
+  候选人通过[治理论坛](https://govforum.kaia.io/)和[请求邀请](https://docs.google.com/forms/d/e/1FAIpQLSdj-N63AAAWhzPh8GIJQGOUrKk_ppWtzDwUyflq532IdlQ3Jw/viewform)到 Kaia 交流平台向 GC 表达加入意向。
 2. \*\* 入职前调查和工具分发：\*\*  
-   候选人完成入职前[调查](https://docs.google.com/forms/d/1o1HUe3SNLRI_txqymSICGoP48Lq71HEz0PxIZZBynNo/preview)，以评估治理活动经验和业务能力。基金会提供**Klaytool**以及节点管理和公共授权的相关指南。
+  候选人完成入职前[调查](https://docs.google.com/forms/d/1o1HUe3SNLRI_txqymSICGoP48Lq71HEz0PxIZZBynNo/preview)，以评估治理活动经验和业务能力。基金会提供**Klaytool**以及节点管理和公共授权的相关指南。
 3. \*\* 专用网络/测试网/主网入职培训：\*\*  
-   入职培训从专用网络和测试网环境开始，然后进入主网。这一过程通常需要\*\*三周左右的时间，具体时间安排可根据需要进行调整。
+  入职培训从专用网络和测试网环境开始，然后进入主网。这一过程通常需要\*\*三周左右的时间，具体时间安排可根据需要进行调整。
 4. \*\* 最终确认和公布：\*\*  
-   完成后，候选人正式成为 GC 成员。入会状态可在 [Kaia Square](https://square.kaia.io/GC?tab=HISTORY) 上验证，会员资格通过治理渠道公布，并激活投票权。
+  完成后，候选人正式成为 GC 成员。入会状态可在 [Kaia Square](https://square.kaia.io/GC?tab=HISTORY) 上验证，会员资格通过治理渠道公布，并激活投票权。
 
 ## 离职流程
 
@@ -136,9 +136,9 @@ Kaia 区块链实现了具有这些特性的链上治理系统。投票权与所
 \*\* 离职程序：\*\*
 
 1. \*\* 辞职或解职通知：\*\*  
-   当全球理事会成员通知基金会辞职时，基金会会在[治理论坛](https://govforum.kaia.io/)上发布辞呈，并启动正式离职程序。
+  当全球理事会成员通知基金会辞职时，基金会会在[治理论坛](https://govforum.kaia.io/)上发布辞呈，并启动正式离职程序。
 2. \*\* 通过 Kaia Square 处理：\*\*  
-   [Kaia Square](http://square.kaia.io) 的管理员指定辞职日期，停用会员的 GC 插槽。
+  [Kaia Square](http://square.kaia.io) 的管理员指定辞职日期，停用会员的 GC 插槽。
 3. **验证器、地址簿和 BLS 移除：**
 
 - 基础节点操作符会从验证器列表中删除该成员。
@@ -146,4 +146,4 @@ Kaia 区块链实现了具有这些特性的链上治理系统。投票权与所
 - 核心小组移除 GC 的 BLS 密钥。
 
 4. **节点关闭和公告：**  
-   经过上述步骤后，成员的节点就可以安全关闭了。通过治理论坛和官方交流渠道公开宣布离职。
+  经过上述步骤后，成员的节点就可以安全关闭了。通过治理论坛和官方交流渠道公开宣布离职。
