@@ -12,7 +12,7 @@ Kaia는 메트릭 내보내기를 위해 다음과 같은 플래그를 제공합
 
 메트릭 및 Prometheus 내보내기를 활성화하려면 `.conf` 파일에서 `METRICS`와 `PROMETHEUS`를 모두 `1`로 설정하세요:
 
-```conf
+```ini
 METRICS=1
 PROMETHEUS=1
 ```
