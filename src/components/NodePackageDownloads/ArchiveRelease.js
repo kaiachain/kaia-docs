@@ -31,9 +31,9 @@ const ArchiveRelease = (props) => {
             <div className="stable-release-table-header-item-release_note">
               Release note
             </div>
-            <dev className="stable-release-table-header-item-hardfork">
+            <div className="stable-release-table-header-item-hardfork">
               Hardfork
-            </dev>
+            </div>
             <div className="stable-release-table-header-item-published">
               Published
             </div>
