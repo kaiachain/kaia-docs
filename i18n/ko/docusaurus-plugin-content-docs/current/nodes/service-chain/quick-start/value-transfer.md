@@ -62,7 +62,7 @@ True
 ### 2단계: 컨트랙트 배포 <a id="step-2-deploy-contracts"></a>
 
 - SCN에 연결하고 컨트랙트 배포를 위한 노드 환경을 준비합니다.
-  [kaia-examples](https://github.com/kaiachain/kaia-examples) 저장소를 클론하고 [service-chain/value-transfer](https://github.com/kaiachain/kaia-examples/tree/main/service-chain/value-transfer) 예제를 사용하세요.
+[kaia-examples](https://github.com/kaiachain/kaia-examples) 저장소를 클론하고 [service-chain/value-transfer](https://github.com/kaiachain/kaia-examples/tree/main/service-chain/value-transfer) 예제를 사용하세요.
 
 ![](/img/nodes/sc-vt-deploy.png)
 
