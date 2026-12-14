@@ -209,7 +209,7 @@ contract SoulBoundToken is KIP17, Ownable {
 - 在新创建的脚本文件夹中创建一个 **SBTManager** 脚本。
 - 将下面的代码复制并粘贴到新创建的脚本文件中：
 
-```C#
+```csharp
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
