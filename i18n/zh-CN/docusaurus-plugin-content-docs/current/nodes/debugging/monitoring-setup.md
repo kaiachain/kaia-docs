@@ -12,7 +12,7 @@ Kaia 为度量衡输出提供了以下标记：
 
 要启用度量和 Prometheus 输出，请在 `.conf` 文件中将 `METRICS` 和 `PROMETHEUS` 都设为 `1`：
 
-```conf
+```ini
 METRICS=1
 PROMETHEUS=1
 ```
