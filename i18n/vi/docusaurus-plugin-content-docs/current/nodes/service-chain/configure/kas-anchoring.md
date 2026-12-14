@@ -52,7 +52,7 @@ Please note that the address of an operator is required for setting your service
 ## Configure Service Chain Node <a id="configure-service-chain-node"></a>
 
 After obtaining API credentials, Anchor API information (API endpoint and parameters), and an operator account in KAS, then It is time to set up your service chain node.
-You need to edit the configuration file (`kscnd.conf`, `kspnd.conf`, `ksend.conf`) of your service chain node like below.
+Bạn cần chỉnh sửa tệp cấu hình (`kscnd.conf`, `ksend.conf`) của nút chuỗi dịch vụ như sau.
 
 You should set `SC_SUB_BRIDGE=1` and all `SC_KAS_` prefix items.
 
