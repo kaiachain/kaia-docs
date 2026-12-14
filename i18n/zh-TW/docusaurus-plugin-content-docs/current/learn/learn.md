@@ -36,16 +36,17 @@ Kaia 的網絡結構分為三個邏輯子網絡：
 
 ### 節點類型
 
-![Kaia Main Chain Physical Topology and Tiered Architecture (CNN, PNN, and ENN)](/img/learn/klaytn_network_node.png)
+![Kaia 主鏈物理拓撲（CNN 與 ENN）](/img/learn/kaia_network_node.png)
 
-1. **核心單元（CC）**：由一個共識節點 (CN) 和兩個代理節點 (PN) 組成。
+1. **核心節點 (CC)**：運行共識節點 (CN)。
 
-   - **共識節點（CN）**：參與區塊生成。
-   - **代理節點（PN）**：提供網絡接口、傳輸交易請求和傳播區塊。
+   - **共識節點 (CN)**：參與區塊生成，接收來自執行節點 (EN) 的交易請求，並將區塊傳播給它們。
 
 2. **端點節點 (EN)**：充當網絡端點，處理 API 請求和數據處理。
 
 3. **啟動節點**：由 Kaia 運營的特殊節點，用於幫助新節點加入網絡。
+
+在 Kaia v3.0 之前，核心節點 (Core Cell) 的控制網路 (CN) 與端點網路 (ENs) 之間也設有代理節點 (PNs)。 PN 角色已 [停用](../nodes/retired/proxy-node.md)。
 
 ## 共識算法
 
