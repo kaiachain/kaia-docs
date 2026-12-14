@@ -37,7 +37,7 @@ sidebar_label: カイア 対 イーサリアム
 | **RPC API**     | 標準イーサリアムJSON-RPC API (`eth_` 名前空間)                                             | [ほぼ互換性がある](https://docs.kaia.io/references/public-en/)。 Ethereum との互換性のために `eth_` 名前空間を提供する。 kaia_\`名前空間はKaia固有の機能を提供する。                                                                                                                                        |
 | \*\*ウェブソケット     | サポート                                                                                              | [サポート済み](https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints)                                                                                                                                                                                               |
 | \*\*コンセンサス      | プルーフ・オブ・ステーク（ガスパール：Casper-FFG  \+ LMD-GHOST）                                                     | PBFTの変形であるイスタンブールBFT（IBFT）の最適化版。提案者選定のための検証可能ランダム関数(VRF)】(https://docs.kaia.io/learn/consensus-mechanism/#consensus-mechanism-in-kaia-)を使用。                                                    |
-| \*\*ノード・アーキテクチャ | 執行クライアント、コンセンサス・クライアント                                                                            | [マルチレイヤー](https://docs.kaia.io/learn/#network-architecture)：コアセル(CC)とコンセンサスノード(CN)およびプロキシノード(PN)、エンドポイントノード(EN)、サービスチェーンノード。                                                                             |
+| \*\*ノード・アーキテクチャ | 執行クライアント、コンセンサス・クライアント                                                                            | [多層構造](https://docs.kaia.io/learn/#network-architecture)：コンセンサスノード（CN）を備えたコアセル（CC）；エンドポイントノード（EN）；サービスチェーンノード。                                                                                                                                                                       |
 | \*\*ガバナンス       | 主にオフチェーン、コミュニティ主導。                                                                                | [オンチェーン・ガバナンス](https://docs.kaia.io/learn/governance/)には、信頼できる組織で構成されるガバナンス協議会(GC)が含まれる。賭けられたKAIAに比例した議決権。                                                                                                                                                        |
 
 ## 変わらないもの
@@ -74,14 +74,14 @@ sidebar_label: カイア 対 イーサリアム
 ## 建設業者のための次のステップ
 
 1. **Configure Your Environment**  
-   既存のEthereumツールをKaiaで動作するように設定する：
+既存のEthereumツールをKaiaで動作するように設定する：
 
 - [Mainnet RPC](https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints): https://public-en.node.kaia.io ([Chain ID](https://docs.kaia.io/nodes/service-chain/configure/configuration-files/#properties-)：8217\)
 - テストネットカイロス・テストネット（[蛇口](https://www.kaia.io/faucet)から[無料トークン](https://docs.kaia.io/build/get-started/getting-kaia/)を入手できます。）
 - ツール：Hardhat、Foundry、MetaMaskはそのまま使える。
 
 2. **デプロイとテスト**  
-   EVM との完全な互換性により、Solidity 契約は変更されずにデプロイされます。 Kairosテストネットでテストし、カイアのダイナミック料金モデルの下でのガス使用パターンを検証。
+EVM との完全な互換性により、Solidity 契約は変更されずにデプロイされます。 Kairosテストネットでテストし、カイアのダイナミック料金モデルの下でのガス使用パターンを検証。
 
 3. \*\*カイアの長所を活かそう
 
