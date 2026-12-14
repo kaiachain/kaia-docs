@@ -392,4 +392,4 @@ Kaia 的支援服務將提供至 **2026 年 10 月 16 日**。
 - ChainID : Kairos: 1001 (0x3E9), Mainnet：8217 (0x2019)
 
 - Gas價格：在 [25, 750] 範圍內動態調整。該範圍可通過鏈上管理進行更改。更多信息，請參閱 [治理](https://docs.kaia.io/references/json-rpc/governance/chain-config/) 和
-  [交易費用](../learn/transaction-fees/transaction-fees.md)
+[交易費用](../learn/transaction-fees/transaction-fees.md)
