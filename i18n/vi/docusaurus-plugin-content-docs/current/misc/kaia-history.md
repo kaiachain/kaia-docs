@@ -9,6 +9,17 @@ Trang này hiển thị tất cả các hard fork của blockchain Kaia.
 
 :::
 
+## Không cần xin phép
+
+| ` `     | Kairos                                              | Mạng chính                                                                      |
+| ------- | --------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Ngày    | 18 tháng 11 năm 2026, 23:06 / UTC+9 | 07 tháng 1 năm 2027, 10:52 / UTC+9 (dự kiến) |
+| Số khối | `#233.366.400`                                      | `#237.081.600`                                                                  |
+
+### Tóm tắt
+
+Hardfork không cần xin phép đã được giới thiệu cùng với [bản phát hành v3.0.0](https://github.com/kaiachain/kaia/releases/tag/v3.0.0) dành cho mạng thử nghiệm Kairos và [bản phát hành v3.0.1](https://github.com/kaiachain/kaia/releases/tag/v3.0.1) dành cho mạng chính. Các trình xác thực tham gia, tạm dừng, tiếp tục và rời khỏi mạng thông qua hợp đồng AddressBookV2 theo chu kỳ hoạt động của trình xác thực được quy định trong [KIP-286](https://kips.kaia.io/KIPs/kip-286) và các hợp đồng hệ thống của [KIP-290](https://kips.kaia.io/KIPs/kip-290). Hiệu suất của trình xác thực được VRank chấm điểm theo [KIP-227](https://kips.kaia.io/KIPs/kip-227). Việc kết nối ngang hàng và cấu trúc mạng CN-EN tuân theo [KIP-311](https://kips.kaia.io/KIPs/kip-311), đồng thời vai trò Nút Proxy (PN) đã bị loại bỏ. Xem [Vòng đời của trình xác thực](../nodes/core-cell/become-a-validator/validator-lifecycle.md).
+
 ## Praha
 
 | ` `     | Kairos                                  | Mạng chính                              |
