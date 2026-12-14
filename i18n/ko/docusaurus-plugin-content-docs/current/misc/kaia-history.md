@@ -9,6 +9,17 @@
 
 :::
 
+## 허가 없이
+
+| ` `   | 카이로스                                        | 메인넷                                                               |
+| ----- | ------------------------------------------- | ----------------------------------------------------------------- |
+| 날짜    | 2026년 11월 18일 23:06 / UTC+9 | 2027년 1월 7일 10:52 / UTC+9 (예상) |
+| 블록 번호 | `#233,366,400`                              | `#237,081,600`                                                    |
+
+### 요약
+
+허가 없이 진행되는 하드포크는 카이로스 테스트넷의 [v3.0.0 릴리스](https://github.com/kaiachain/kaia/releases/tag/v3.0.0)와 메인넷의 [v3.0.1 릴리스](https://github.com/kaiachain/kaia/releases/tag/v3.0.1)를 통해 도입되었습니다. 검증자는 [KIP-286](https://kips.kaia.io/KIPs/kip-286)의 검증자 라이프사이클 및 [KIP-290](https://kips.kaia.io/KIPs/kip-290)의 시스템 계약에 따라 AddressBookV2 계약을 통해 네트워크에 참여, 일시 중지, 재개 및 탈퇴합니다. 검증기의 성능은 [KIP-227](https://kips.kaia.io/KIPs/kip-227)에 따라 VRank로 평가됩니다. 피어 접속 및 CN-EN 네트워크 토폴로지는 [KIP-311](https://kips.kaia.io/KIPs/kip-311)을 따르며, 프록시 노드(PN) 역할은 폐지됩니다. [검증기 수명 주기](../nodes/core-cell/become-a-validator/validator-lifecycle.md)를 참조하십시오.
+
 ## 프라하
 
 | ` `   | 카이로스                                       | 메인넷                                        |
