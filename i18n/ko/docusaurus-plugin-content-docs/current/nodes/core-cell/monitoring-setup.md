@@ -2,11 +2,11 @@
 
 ## 개요 <a id="overview"></a>
 
-The Kaia team provides a site for monitoring the Kaia CCN at [http://node.kaia.io:3000](http://node.kaia.io:3000). `telegraf` 모니터링 에이전트는 CC의 각 CN/PN에 설치되어 메트릭을 수집하고 모니터링 서버로 전송합니다. 설치가 완료되면 모니터링 사이트를 방문하여 Kaia CC의 메트릭을 확인할 수 있습니다.
+The Kaia team provides a site for monitoring the Kaia CCN at [http://node.kaia.io:3000](http://node.kaia.io:3000). CC의 각 CN에는 `telegraf` 모니터링 에이전트가 설치되어 메트릭을 수집하고 이를 모니터링 서버로 전송합니다. 설치가 완료되면 모니터링 사이트를 방문하여 Kaia CC의 메트릭을 확인할 수 있습니다.
 
 설치 과정은 다음과 같습니다:
 
-1. CN/PN에 `telegraf`를 설치합니다.
+1. CN에 `telegraf`를 설치하세요
 2. `telegraf` 구성하기
 3. `telegraf` 시작
 
@@ -31,7 +31,7 @@ EOF
 
 ## Telegraf 설정 <a id="telegraf-setup"></a>
 
-### kcnd/kpnd에서 모니터링 활성화 <a id="enable-monitoring-in-kcnd-kpnd"></a>
+### kcnd에서 모니터링 활성화 <a id="enable-monitoring-in-kcnd"></a>
 
 /etc/kcnd/conf/kcnd.conf
 
@@ -57,14 +57,13 @@ tcp        0      0 :::61001        :::*       LISTEN      8989/kcn
 
 ```text
 [global_tags]
-  # Change "cn" to "pn" for PN installation
   nodetype = "cn"
 
-  # The CN/PN name (e.g. `example-cn`, `example-pn`)
+  # CN 이름 (예: `example-cn`)
   instance = "<hostname>"
 
 [agent]
-  # The CN/PN name (e.g. `example-cn`, `example-pn`)
+  # CN 이름 (예: `example-cn`)
   hostname = "<hostname>"
 
 [[outputs.influxdb]]
@@ -87,7 +86,7 @@ $ systemctl restart telegraf
 
 ## Grafana <a id="grafana"></a>
 
-각 CN/PN에 위와 같은 구성과 에이전트가 있는 경우 다음 URL에서 메트릭을 확인할 수 있습니다:
+각 CN에 위의 구성과 에이전트가 설정되어 있다면, 다음 URL에서 메트릭을 확인할 수 있습니다:
 
 [http://node.kaia.io:3000](http://node.kaia.io:3000)
 
