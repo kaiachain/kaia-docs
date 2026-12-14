@@ -46,7 +46,7 @@ KAS 提供了專為數據錨定而設計的錨定應用程序接口（Anchor API
 
 ## 配置服務鏈節點<a id="configure-service-chain-node"></a>
 
-獲得 API 證書、Anchor API 信息（API 端點和參數）以及 KAS 中的操作員賬戶後，就可以設置服務鏈節點了。您需要編輯服務鏈節點的配置文件（`kscnd.conf`, `kspnd.conf`, `ksend.conf`），如下所示。
+獲得 API 證書、Anchor API 信息（API 端點和參數）以及 KAS 中的操作員賬戶後，就可以設置服務鏈節點了。您需要按照以下方式編輯服務鏈節點的配置檔案（`kscnd.conf`、`ksend.conf`）。
 
 應設置 `SC_SUB_BRIDGE=1` 和所有 `SC_KAS_` 前綴項。
 
