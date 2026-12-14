@@ -112,7 +112,7 @@ Chính sách xử phạt vắng mặt đã được ban hành và phê duyệt t
 Cơ cấu phần thưởng hiện tại đã được đề xuất và phê duyệt theo [KIP-82](https://kips.kaia.io/KIPs/kip-82) và được cập nhật theo [GP-21](https://govforum.kaia.io/t/gp-21-kaia-tokenomics-reform-ending-proposal-reward-pr-and-introducing-contribution-reward-cr-english/1451). Nó bao gồm **Phần thưởng đóng góp** và **Phần thưởng staking**.
 
 - **Phần thưởng đóng góp:**
-  Tất cả thành viên GC đều phải đặt cọc ít nhất 5 triệu KAIA, vận hành các nút CN/PN và tham gia sản xuất khối một cách bình đẳng. Quỹ Kaia Performance (KPF) tích lũy **0,96 KAIA mỗi khối**, số KAIA này sẽ được phân phối dựa trên mức độ đóng góp có thể đo lường được trên chuỗi hoặc bị đốt nếu chưa được kiếm được.
+  Tất cả thành viên GC đều phải đặt cọc ít nhất 5 triệu KAIA, vận hành các nút CN và tham gia bình đẳng vào quá trình sản xuất khối. Quỹ Kaia Performance (KPF) tích lũy **0,96 KAIA mỗi khối**, số KAIA này sẽ được phân phối dựa trên mức độ đóng góp có thể đo lường được trên chuỗi hoặc bị đốt nếu chưa được kiếm được.
 - **Phần thưởng staking:**  
   Các thành viên GC staking hơn 5 triệu KAIA sẽ nhận được phần thưởng tương ứng với số KAIA staking vượt quá 5 triệu. Từ **3.84 KAIA được phân phối cho mỗi khối**, phần thưởng được phân bổ dựa trên tỷ lệ phần trăm KAIA đã stake của từng thành viên so với tổng số KAIA đã stake.
 
@@ -121,13 +121,13 @@ Cơ cấu phần thưởng hiện tại đã được đề xuất và phê duy�
 Quy trình onboarding bao gồm các giai đoạn sau:
 
 1. **Thể hiện sự quan tâm:**  
-   Các ứng viên thể hiện sự quan tâm tham gia vào GC thông qua [Diễn đàn Quản trị](https://govforum.kaia.io/) và [yêu cầu lời mời](https://docs.google.com/forms/d/e/1FAIpQLSdj-N63AAAWhzPh8GIJQGOUrKk_ppWtzDwUyflq532IdlQ3Jw/viewform) đến nền tảng giao tiếp Kaia.
+  Các ứng viên thể hiện sự quan tâm tham gia vào GC thông qua [Diễn đàn Quản trị](https://govforum.kaia.io/) và [yêu cầu lời mời](https://docs.google.com/forms/d/e/1FAIpQLSdj-N63AAAWhzPh8GIJQGOUrKk_ppWtzDwUyflq532IdlQ3Jw/viewform) đến nền tảng giao tiếp Kaia.
 2. **Khảo sát trước khi nhập môn và phân phối công cụ:**  
-   Ứng viên hoàn thành một khảo sát trước khi nhập môn [khảo sát](https://docs.google.com/forms/d/1o1HUe3SNLRI_txqymSICGoP48Lq71HEz0PxIZZBynNo/preview) để đánh giá kinh nghiệm về hoạt động quản trị và khả năng vận hành. Quỹ cung cấp **Klaytool** và các hướng dẫn liên quan cho việc quản lý nút và ủy quyền công khai.
+  Ứng viên hoàn thành một khảo sát trước khi nhập môn [khảo sát](https://docs.google.com/forms/d/1o1HUe3SNLRI_txqymSICGoP48Lq71HEz0PxIZZBynNo/preview) để đánh giá kinh nghiệm về hoạt động quản trị và khả năng vận hành. Quỹ cung cấp **Klaytool** và các hướng dẫn liên quan cho việc quản lý nút và ủy quyền công khai.
 3. **Quá trình triển khai mạng riêng/Testnet/Mainnet:**  
-   Quá trình triển khai bắt đầu từ môi trường mạng riêng và Testnet trước khi chuyển sang Mainnet. Quy trình này thường mất khoảng **ba tuần**, với lịch trình chi tiết được điều chỉnh theo nhu cầu.
+  Quá trình triển khai bắt đầu từ môi trường mạng riêng và Testnet trước khi chuyển sang Mainnet. Quy trình này thường mất khoảng **ba tuần**, với lịch trình chi tiết được điều chỉnh theo nhu cầu.
 4. **Xác nhận cuối cùng và thông báo:**  
-   Sau khi hoàn thành, ứng viên chính thức trở thành thành viên của GC. Tình trạng onboarding có thể được xác minh trên [Kaia Square](https://square.kaia.io/GC?tab=HISTORY), và việc gia nhập sẽ được thông báo qua các kênh quản trị, với quyền biểu quyết được kích hoạt.
+  Sau khi hoàn thành, ứng viên chính thức trở thành thành viên của GC. Tình trạng onboarding có thể được xác minh trên [Kaia Square](https://square.kaia.io/GC?tab=HISTORY), và việc gia nhập sẽ được thông báo qua các kênh quản trị, với quyền biểu quyết được kích hoạt.
 
 ## Quy trình chấm dứt hợp đồng lao động
 
@@ -136,9 +136,9 @@ Quy trình ngừng hợp tác đảm bảo tính ổn định, tính toàn vẹn
 **Quy trình chấm dứt hợp đồng:**
 
 1. **Thông báo về việc từ chức hoặc sa thải:**  
-   Khi một thành viên Hội đồng Quản trị (GC) thông báo cho Quỹ về việc từ chức, Quỹ sẽ đăng thông báo trên [Diễn đàn Quản trị](https://govforum.kaia.io/) và khởi động quy trình chấm dứt hợp đồng chính thức.
+  Khi một thành viên Hội đồng Quản trị (GC) thông báo cho Quỹ về việc từ chức, Quỹ sẽ đăng thông báo trên [Diễn đàn Quản trị](https://govforum.kaia.io/) và khởi động quy trình chấm dứt hợp đồng chính thức.
 2. **Xử lý qua Kaia Square:**  
-   Một quản trị viên của [Kaia Square](http://square.kaia.io) sẽ chỉ định ngày từ chức, vô hiệu hóa vị trí GC của thành viên.
+  Một quản trị viên của [Kaia Square](http://square.kaia.io) sẽ chỉ định ngày từ chức, vô hiệu hóa vị trí GC của thành viên.
 3. **Kiểm tra tính hợp lệ, Danh bạ địa chỉ và Xóa BLS:**
 
 - Các nhà điều hành nút nền tảng loại bỏ thành viên khỏi danh sách Validator.
@@ -146,4 +146,4 @@ Quy trình ngừng hợp tác đảm bảo tính ổn định, tính toàn vẹn
 - Đội ngũ Core đã xóa khóa BLS của GC.
 
 4. **Tắt nút và thông báo công khai:**  
-   Sau khi thực hiện các bước trên, nút của thành viên có thể được tắt an toàn. Việc chấm dứt hợp đồng được công bố công khai thông qua Diễn đàn Quản trị và các kênh thông tin chính thức.
+  Sau khi thực hiện các bước trên, nút của thành viên có thể được tắt an toàn. Việc chấm dứt hợp đồng được công bố công khai thông qua Diễn đàn Quản trị và các kênh thông tin chính thức.
