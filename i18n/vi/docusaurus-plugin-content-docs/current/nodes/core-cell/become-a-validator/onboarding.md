@@ -8,7 +8,7 @@ Sau khi hoàn tất việc thiết lập tài khoản quản trị viên, bạn 
 
 Trong **Giai đoạn 1 không cần xin phép**, quá trình đăng ký cần có **sự phê duyệt của ban quản trị** từ Nhóm Kaia để đảm bảo hoạt động diễn ra suôn sẻ. Một nhà điều hành trình xác thực mới có thể gửi yêu cầu tham gia, và Nhóm Kaia sẽ hoàn tất thủ tục đăng ký trên chuỗi sau khi hoàn tất quy trình phê duyệt nội bộ.
 
-Bắt đầu từ **Giai đoạn 2 không cần xin phép** sắp tới, thông tin có thể được đăng ký trực tiếp trên chuỗi khối mà không cần sự phê duyệt hành chính từ Nhóm Kaia.
+Bắt đầu từ **Giai đoạn 2 không cần xin phép** (bản hardfork không cần xin phép, Kaia v3.0), thông tin có thể được đăng ký trực tiếp trên chuỗi khối mà không cần sự phê duyệt hành chính từ Nhóm Kaia. Sau khi đăng ký, một nút sẽ trở thành trình xác thực thông qua [chu kỳ hoạt động của trình xác thực](./validator-lifecycle.md): nút này thông báo đã sẵn sàng, vượt qua bài kiểm tra VRank và cạnh tranh để giành vị trí trong top 50 theo số tiền đặt cược.
 
 :::
 
