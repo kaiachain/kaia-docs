@@ -24,7 +24,7 @@ ServiceChainの詳細については、[Kaia Scaling Solution](../../learn/scali
 
 ## ダウンロード<a id="download"></a>
 
-SCN、SPN、SENのパッケージは[ダウンロードページ](../downloads/downloads.md)で入手できます。
+SCNおよびSEN用のパッケージは、[ダウンロードページ](../downloads/downloads.md)から入手できます。
 
 ## インストール<a id="installation-guide"></a>
 
