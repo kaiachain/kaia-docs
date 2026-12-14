@@ -52,7 +52,7 @@ KAS를 통해 서비스체인 데이터를 앵커링하려면, 실제로 Kaia에
 ## 서비스 체인 노드 구성하기 <a id="configure-service-chain-node"></a>
 
 KAS에서 API 자격 증명, 앵커 API 정보(API 엔드포인트 및 파라미터), 운영자 계정을 획득했다면 이제 서비스 체인 노드를 설정할 차례입니다.
-아래와 같이 서비스 체인 노드의 설정 파일(`kscnd.conf`, `kspnd.conf`, `ksend.conf`)을 수정해야 합니다.
+서비스 체인 노드의 구성 파일(`kscnd.conf`, `ksend.conf`)을 아래와 같이 수정해야 합니다.
 
 `SC_SUB_BRIDGE=1` 및 모든 `SC_KAS_` 접두사 항목을 설정해야 합니다.
 
