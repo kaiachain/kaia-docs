@@ -62,7 +62,7 @@ True
 ### ステップ2：契約の展開<a id="step-2-deploy-contracts"></a>
 
 - SCN に接続し、契約展開のためのノード環境を準備します。
-  [kaia-examples](https://github.com/kaiachain/kaia-examples) リポジトリをクローンし、[service-chain/value-transfer](https://github.com/kaiachain/kaia-examples/tree/main/service-chain/value-transfer) のサンプルを使用してください。
+[kaia-examples](https://github.com/kaiachain/kaia-examples) リポジトリをクローンし、[service-chain/value-transfer](https://github.com/kaiachain/kaia-examples/tree/main/service-chain/value-transfer) のサンプルを使用してください。
 
 ![](/img/nodes/sc-vt-deploy.png)
 
