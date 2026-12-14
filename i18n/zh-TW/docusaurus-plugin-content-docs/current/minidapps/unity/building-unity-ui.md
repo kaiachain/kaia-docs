@@ -46,7 +46,7 @@
 - 在 StatusPanel 上按一下滑鼠右鍵，按一下 UI → Text - TextMeshPro，然後將其重新命名為 AddressText。請務必填入文字物件，例如：「地址文字......」
 - 在 StatusPanel 點選滑鼠右鍵，點選 UI → Text - TextMeshPro，然後重新命名為 TokenBalanceText。確保填入文字物件，例如 "0.0000 ET"
 
-```code
+```text
 ├── StatusText (TextMeshPro)
 │   └── Default: "Status..."
 ├── AddressText (TextMeshPro)
@@ -63,7 +63,7 @@
 
 - 在 ButtonPanel 上按一下滑鼠右鍵，按一下 UI → Button - TextMeshPro，然後將其重新命名為 DisconnectWalletButton。確保在 Inspector 窗格中的「Text Input」欄位填入「Disconnect Wallet」。
 
-```code
+```text
 ButtonPanel
 ├── ConnectWalletButton (Button - TextMeshPro)
 │   └── Text: "Connect Wallet"
@@ -78,7 +78,7 @@ ButtonPanel
 - 在 MintPanel 上按一下滑鼠右鍵，按一下 UI → 輸入欄位 → TextMeshPro，然後將其重新命名為 MintAmountInput。請務必在占位符物件中填入 「輸入金額…」
 - 在 MintPanel 上按一下滑鼠右鍵，然後按一下 UI → Button → TextMeshPro，再重新命名為 MintButton。確保文字物件填上 "Mint" 字樣
 
-```code
+```text
 MintPanel
 ├── MintAmountInput (Input Field - TextMeshPro)
 │   └── Placeholder: "Enter Amount..."
@@ -88,7 +88,7 @@ MintPanel
 
 建立所有元件後，您的層級結構應該是這樣的：
 
-```code
+```text
 Canvas
 └── Web3UI
     ├── StatusPanel
