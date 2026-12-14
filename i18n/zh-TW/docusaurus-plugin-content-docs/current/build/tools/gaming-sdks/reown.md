@@ -209,7 +209,7 @@ contract SoulBoundToken is KIP17, Ownable {
 - 在新建立的 Scripts 資料夾中建立 **SBTManager** 指令碼。
 - 複製並貼上以下程式碼到您新建立的 scripts 檔案：
 
-```C#
+```csharp
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
