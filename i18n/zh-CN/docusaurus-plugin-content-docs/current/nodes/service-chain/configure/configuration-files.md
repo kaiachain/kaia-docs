@@ -46,7 +46,7 @@ TXPOOL_NONEXEC_SLOTS_ACCOUNT=16384
 
 ## 属性<a id="properties"></a>
 
-配置文件具有以下可配置属性。 SCN、SPN 和 SEN 配置文件具有相同的属性。
+配置文件具有以下可配置属性。 SCN 和 SEN 的配置文件具有相同的属性。
 
 | 名称                                                                                          | 说明                                                                                                                                                                     |
 | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ TXPOOL_NONEXEC_SLOTS_ACCOUNT=16384
 | TXPOOL_NONEXEC_SLOTS_ALL     | 所有账户不可执行交易时段的最大数量。(默认值：1024）                                                                                                                        |
 | TXPOOL_EXEC_SLOTS_ACCOUNT    | 每个账户可保证执行的交易时段数。(默认值：16）                                                                                                                            |
 | TXPOOL_NONEXEC_SLOTS_ACCOUNT | 每个账户保证的最多不可执行交易时段数。(默认值：64）                                                                                                                         |
-| TXPOOL_LIFE_TIME                                  | 不可执行事务排队等候的最长时间。(默认值：SEN 为 30 米，SCN/SPN 为 5 米）                                                                                                      |
+| TXPOOL_LIFE_TIME                                  | 不可执行事务排队等候的最长时间。（默认值：SEN 为 30 米，SCN 为 5 米）                                                                                                                             |
 | RPC_ENABLE                                                             | 如果设置为 1，则启用 HTTP-RPC 服务器。                                                                                                                                              |
 | RPC_API                                                                | 以逗号分隔的通过 HTTP-RPC 接口提供的 API 列表。  (admin, debug, klay, miner, net, personal, rpc, txpool, web3)                                                      |
 | RPC_PORT                                                               | HTTP-RPC 服务器监听端口。(默认值："8551"）。                                                                                                                      |
