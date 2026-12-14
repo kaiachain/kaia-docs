@@ -303,7 +303,7 @@ KIP37コントラクト・コードの準備ができたので、次のステッ
 
 .envファイルはこのフォーマットに従っている必要がある：
 
-```code
+```text
 KAIROS_RPC_URL=
 // メインネットにデプロイする場合
 MAINNET_RPC_URL=
@@ -312,7 +312,7 @@ PRIVATE_KEY=
 
 次に`foundry.toml`ファイルを編集する必要がある。プロジェクトのルートにすでに1つあるはずだ。以下の行をファイルの最後に貼り付ける。
 
-```code
+```toml
 [rpc_endpoints]
 kairos = "${KAIROS_RPC_URL}"
 // メインネットにデプロイする場合
