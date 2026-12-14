@@ -303,7 +303,7 @@ While getting started with foundry, you must have been exposed to the preliminar
 
 .env 파일은 이 형식을 따라야 합니다:
 
-```code
+```text
 KAIROS_RPC_URL=
 // if you want to deploy to mainnet
 MAINNET_RPC_URL=
@@ -312,7 +312,7 @@ PRIVATE_KEY=
 
 이제 `foundry.toml` 파일을 편집해야 합니다. 프로젝트의 루트에는 이미 파일이 있을 것입니다. 파일 끝에 다음 줄을 붙여넣습니다.
 
-```code
+```toml
 [rpc_endpoints]
 kairos = "${KAIROS_RPC_URL}"
 // if you want to deploy to mainnet
