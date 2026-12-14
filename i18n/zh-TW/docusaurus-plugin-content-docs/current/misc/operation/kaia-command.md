@@ -4,12 +4,12 @@
 
 ---
 
-您可以在 `kcn` 或 `kpn` 配置中查看 Kaia 目錄。配置文件位於 `/etc/kcnd/conf` 或 `/etc/kpnd/conf` 下。
+您可以在 `kcn` 或 `ken` 設定檔中查看 Kaia 目錄。設定檔位於 `/etc/kcnd/conf` 或 `/etc/kend/conf` 目錄下。
 
 ```bash
-cat /etc/kcnd/conf/kcnd.conf (or /etc/kpnd/conf/kpnd.conf)
+cat /etc/kcnd/conf/kcnd.conf（或 /etc/kend/conf/kend.conf）
 
-# Find DATA_DIR and LOG_DIR path as below example
+# 請參照以下範例查找 DATA_DIR 和 LOG_DIR 的路徑
 DATA_DIR=/var/kcnd/data/
 LOG_DIR=/var/kcnd/logs/
 ```
