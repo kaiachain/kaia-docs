@@ -24,7 +24,7 @@ ServiceChain 是企业级区块链，可满足企业对价值转移、安全性�
 
 ## 下载<a id="download"></a>
 
-您可以在[下载页面](../downloads/downloads.md)中获取 SCN、SPN 和 SEN 的软件包。
+您可以在[下载页面](../downloads/downloads.md)获取 SCN 和 SEN 的软件包。
 
 ## 安装<a id="installation-guide"></a>
 
