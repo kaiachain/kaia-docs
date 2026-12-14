@@ -2,7 +2,7 @@
 
 ## ダウンロード<a id="download"></a>
 
-CN、PN用のパッケージは[ダウンロードページ](../../downloads/downloads.md)で入手できる。
+CN用のパッケージは、[ダウンロードページ](../../downloads/downloads.md)から入手できます。
 
 ## インストールの前に<a id="before-you-install"></a>
 
@@ -20,7 +20,7 @@ Kaiaパッケージをインストールする前に、ノードURIを登録す�
 
 ### ノードキーとノードURIの作成<a id="node-key-node-uri-creation"></a>
 
-ノード・キーとノードURIは最初に一度だけ作成される。ノードURIは、コアセルネットワークの他のコアセルと共有されなければならない。 CNは他のCNに接続し、PNは作成されたノードURIを使ってCNといくつかのPNに接続する。ノードURIは、ダウンロードした `kgen` を使用して、ノードキーに基づいて作成される。以下のコマンドラインは `nodekey` と `node_info.json` を作成する。
+ノード・キーとノードURIは最初に一度だけ作成される。ノードURIは、コアセルネットワークの他のコアセルと共有されなければならない。 CNは、作成されたノードURIを使用して、他のCNと接続します。ノードURIは、ダウンロードした `kgen` を使用して、ノードキーに基づいて作成される。以下のコマンドラインは `nodekey` と `node_info.json` を作成する。
 
 `kgen`は以下のようにIPとポート番号を取る。
 
@@ -73,12 +73,3 @@ Company: Kakao
 CN URI : kni://
 4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
 ```
-
-PNの場合
-
-```text
-Company: Kakao
-PN URI : kni://
-4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
-```
-
