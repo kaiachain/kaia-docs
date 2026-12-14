@@ -37,7 +37,7 @@ sidebar_label: Kaia 与以太坊
 | **RPC应用程序接口** | 标准以太坊 JSON-RPC 应用程序接口（`eth_` 名称空间）                                                     | [基本兼容](https://docs.kaia.io/references/public-en/). 提供 `eth_` 命名空间，以便与以太坊兼容。 `kaia_` 命名空间用于 Kaia 特有的功能。                                                                                                                                                                              |
 | **网络接口**      | 支持                                                                                     | [支持]（https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints)                                                                                                               |
 | **协商一致**      | 取证 (Gasper: Casper-FFG \+ LMD-GHOST)               | 伊斯坦布尔 BFT (IBFT) 的优化版，是 PBFT 的变体。使用[可验证随机函数（VRF）选择建议者](https://docs.kaia.io/learn/consensus-mechanism/#consensus-mechanism-in-kaia-)。                                                                                                                                             |
-| **节点架构**      | 执行客户、共识客户                                                                              | [多层](https://docs.kaia.io/learn/#network-architecture)：具有共识节点（CN）和代理节点（PN）的核心单元（CC）；端点节点（EN）；服务链节点。                                                                                                                                                                                                  |
+| **节点架构**      | 执行客户、共识客户                                                                              | [多层结构](https://docs.kaia.io/learn/#network-architecture)：具有共识节点的核心节点（CCs）；端点节点（ENs）；服务链节点。                                                                                                                                                                                                           |
 | **治理**        | 主要在链外，由社区驱动。                                                                           | [链上治理](https://docs.kaia.io/learn/governance/) 涉及由知名组织组成的治理委员会（GC）。投票权与所持 KAIA 成比例。                                                                                                                                                                                                                  |
 
 ## 保持不变
@@ -74,14 +74,14 @@ sidebar_label: Kaia 与以太坊
 ## 建设者的下一步行动
 
 1. \*\* 配置你的环境\*\*  
-   配置你现有的以太坊工具，以便与 Kaia 协同工作：
+配置你现有的以太坊工具，以便与 Kaia 协同工作：
 
 - [Mainnet RPC](https://docs.kaia.io/references/public-en/#mainnet-public-json-rpc-endpoints): https://public-en.node.kaia.io ( [Chain ID](https://docs.kaia.io/nodes/service-chain/configure/configuration-files/#properties-)：8217\)
 - 测试网：用于测试的 Kairos 测试网（[获取免费代币](https://docs.kaia.io/build/get-started/getting-kaia/) 来自[龙头](https://www.kaia.io/faucet))
 - 工具Hardhat、Foundry 和 MetaMask 无需修改即可使用
 
 2. \*\* 部署和测试\*\*  
-   由于与 EVM 完全兼容，您的 Solidity 合同在部署时保持不变。在 Kairos 测试网上进行测试，以验证 Kaia 动态收费模式下的天然气使用模式。
+由于与 EVM 完全兼容，您的 Solidity 合同在部署时保持不变。在 Kairos 测试网上进行测试，以验证 Kaia 动态收费模式下的天然气使用模式。
 
 3. **利用卡娅的优势**
 
