@@ -17,7 +17,7 @@ Quá trình này có thể mất vài phút nếu đây là lần đầu tiên b
 
 Chúng tôi cần một mẫu tùy chỉnh để tích hợp các khả năng của Web3. Đây là cấu trúc thư mục của chúng tôi:
 
-```code
+```text
 Assets/
 └── WebGLTemplates/
     └── KaiaTemplate/
