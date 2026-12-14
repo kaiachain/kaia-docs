@@ -12,7 +12,7 @@ Kaia cung cấp các cờ sau để xuất số liệu:
 
 Để bật số liệu và xuất Prometheus, hãy đặt cả `METRICS` và `PROMETHEUS` thành `1` trong tệp `.conf` của bạn:
 
-```conf
+```ini
 METRICS=1
 PROMETHEUS=1
 ```
