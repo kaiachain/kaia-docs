@@ -12,7 +12,7 @@ Kaia 為公制匯出提供下列旗標：
 
 若要啟用 metrics 和 Prometheus 匯出，請在您的 `.conf` 檔案中將 `METRICS` 和 `PROMETHEUS` 設為 `1`：
 
-```conf
+```ini
 METRICS=1
 PROMETHEUS=1
 ```
