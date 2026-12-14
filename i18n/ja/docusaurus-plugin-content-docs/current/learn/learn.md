@@ -36,16 +36,17 @@ Kaiaは高度に最適化された<LinkWithTooltip to="../misc/glossary#bft-base
 
 ### ノードの種類
 
-![Kaia Main Chain Physical Topology and Tiered Architecture (CNN, PNN, and ENN)](/img/learn/klaytn_network_node.png)
+![Kaiaメインチェーンの物理トポロジー（CNNおよびENN）](/img/learn/kaia_network_node.png)
 
-1. **コアセル（CC）**：1つのコンセンサスノード（CN）と2つのプロキシノード（PN）で構成される。
+1. **コアセル（CC）**：コンセンサスノード（CN）を運用しています。
 
-   - **コンセンサス・ノード（CN）**：ブロック生成に参加する。
-   - **プロキシノード(PN)**：ネットワークインタフェースを提供し、トランザクション要求を送信し、ブロックを伝搬する。
+   - **コンセンサスノード（CN）**：ブロックの生成に参加し、ENからトランザクション要求を受け取り、ブロックをENに伝播します。
 
 2. **エンドポイントノード（EN）**：ネットワークのエンドポイントとして機能し、APIリクエストやデータ処理を処理する。
 
 3. \*\*ブートノード新しいノードがネットワークに参加するのを助けるためにカイアが運営する特別なノード。
+
+Kaia v3.0以前は、コアセルも、そのCNとENの間にプロキシノード（PN）を持っていました。 PNの役割は[廃止されました](../nodes/retired/proxy-node.md)。
 
 ## コンセンサス・アルゴリズム
 
