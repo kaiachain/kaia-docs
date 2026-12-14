@@ -39,4 +39,4 @@ kni://a979...163c@10.0.0.1:32323?subport=32324&discport=30301   # multi-channel 
 ```
 
 If you want to know how to generate a KNI of a node, please refer to [Node Key & Node URI Creation](../nodes/core-cell/install/before-you-install.md#node-key--node-uri-creation).
-The KNI scheme is used in node discovery protocol, [setting `static-nodes.json` file](../nodes/core-cell/install/install-proxy-nodes.md#install-static-nodesjson), [addPeer API](../references/json-rpc/admin/add-peer), [bootnodes option](../misc/operation/configuration.md#properties) and etc.
+Cơ chế KNI được sử dụng trong giao thức phát hiện nút, thiết lập tệp `static-nodes.json`, [API addPeer](../references/json-rpc/admin/add-peer), [tùy chọn bootnodes](../misc/operation/configuration.md#properties) và các thành phần khác.
