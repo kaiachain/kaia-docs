@@ -3,7 +3,6 @@
 Node security is a critical aspect of a secure blockchain network. Depending on the type of node, the operator needs to pay attention to security.
 
 - Consensus Node (CN): CNs are responsible for proposing and validating new blocks. A compromised CN can create malicious blocks or disrupt the blockchain. Certainly, the misbehaviour of a few nodes is blocked by the BFT consensus. However, they can still cause bad blocks or round changes that degrade the stability of the network. Therefore, core cell operators should maintain their nodes responsibly.
-- Proxy Node (PN): PNs communicate with nodes on the Internet on behalf of CNs. While a PN does not sign blocks by itself, a security breach of a PN can damage the network. Its p2p key can be used to connect to the CN's restrictive network. A compromised PN can also neutralise the transaction filtering such as the spam filter.
 - Endpoint Node (EN): ENs provide public access to the network for the applications. While an EN has no authority to manipulate the blocks, a security breach of an EN can pose trust issues. A compromised EN can serve false information including block data and account states. It can drop or censor incoming transactions if the app is directly connected to the EN.
 
 ## Operation security
@@ -13,7 +12,7 @@ Follow the security best practices whenever possible. To list a few:
 - Keep the operating systems and installed software up-to-date.
 - Enhance SSH security by disabling remote root login, switching off password-based login, and opting for public-key authentication.
 - Always operate nodes on dedicated machines. To reduce the risk of malware via supply chain attacks, refrain from installing other software, especially the ones that connect to the Internet. The machine or virtual machine must be used for node operation purposes only.
-- Install firewalls. Keep the open ports minimal and whitelist the maintenance and operator IP addresses. Be careful when opening the SSH, RPC, or debug ports. For CNs and PNs, the p2p port should be restricted to an explicit list of peer CN and PN IPs. Even if the p2p stack has a vulnerability the attack opportunity is effectively blocked or restricted to the known nodes.
+- Install firewalls. Keep the open ports minimal and whitelist the maintenance and operator IP addresses. Be careful when opening the SSH, RPC, or debug ports. Kể từ phiên bản Kaia v3.0, một CN chấp nhận các kết nối P2P từ các CN khác và trực tiếp từ các EN, do đó cổng P2P của nó không thể bị giới hạn trong một danh sách cố định các địa chỉ IP của các nút ngang hàng. Hãy giữ cho tất cả các cổng còn lại không kết nối với Internet và luôn cập nhật phần mềm nút để các bản vá lỗi P2P được áp dụng kịp thời.
 - Prioritize cloud security. When the node is operating on cloud virtual machines, properly manage the cloud accounts (e.g. AWS IAM roles) according to the cloud provider's best practices. The cloud accounts may not have access to SSH, but they can copy the disk contents or open a serial console.
 
 ## Key security
