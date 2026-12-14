@@ -22,9 +22,9 @@ Các trình khám phá khối có sẵn trong Kaia là [Kaiascan](https://www.ka
 
 ### core cell (CC)
 
-An entity in the Kaia blockchain architecture that is responsible for executing transactions and generating blocks. A core cell typically consists of a consensus node and multiple proxy nodes.
+An entity in the Kaia blockchain architecture that is responsible for executing transactions and generating blocks. Một tế bào lõi vận hành một nút đồng thuận.
 
-See also [consensus node (CN)](#consensus-node-cn), [proxy node (PN)](#proxy-node-pn).
+Xem thêm [nút đồng thuận (CN)](#consensus-node-cn).
 
 ### core cell node network (CCN)
 
@@ -36,7 +36,7 @@ A node that is responsible for generating and propagating blocks, and for reachi
 
 ### endpoint node (EN)
 
-A node that serves as an entry point for service chains and DApps to interact with the Kaia blockchain through its exposed RPC APIs. Endpoint nodes synchronize the entire blockchain ledger and allow reading blockchain data or submitting transactions directly to the network without going through a proxy node.
+A node that serves as an entry point for service chains and DApps to interact with the Kaia blockchain through its exposed RPC APIs. Các nút đầu cuối đồng bộ hóa toàn bộ sổ cái blockchain và cho phép đọc dữ liệu blockchain hoặc gửi giao dịch trực tiếp lên mạng.
 
 ### endpoint node network (ENN)
 
@@ -108,7 +108,9 @@ A role assigned to a consensus node (CN) in each round of block creation. The pr
 
 ### proxy node (PN)
 
-A node that is responsible for relaying transactions from endpoint nodes (ENs) to consensus nodes (CNs). It aids in enhancing the performance of the network by reducing the direct communication load between ENs and CNs.
+Đã ngừng hỗ trợ trong Kaia phiên bản 3.0. Một nút có chức năng chuyển tiếp các giao dịch từ các nút đầu cuối (EN) đến các nút đồng thuận (CN), qua đó giúp giảm tải lượng giao tiếp trực tiếp giữa chúng. Các EN hiện nay kết nối trực tiếp với các CN.
+
+Xem thêm [Nút proxy (PN)](../nodes/retired/proxy-node.md).
 
 ### recursive-length prefix (RLP)
 
