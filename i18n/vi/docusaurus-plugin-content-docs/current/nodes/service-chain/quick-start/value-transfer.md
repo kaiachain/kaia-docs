@@ -62,7 +62,7 @@ Check if the operator accounts have enough balance. You can query from the conso
 ### Step 2: Deploy Contracts <a id="step-2-deploy-contracts"></a>
 
 - Connect to the SCN and prepare the node environment for contract deployment.
-  Sao chép kho lưu trữ [kaia-examples](https://github.com/kaiachain/kaia-examples) và sử dụng ví dụ [service-chain/value-transfer](https://github.com/kaiachain/kaia-examples/tree/main/service-chain/value-transfer).
+Sao chép kho lưu trữ [kaia-examples](https://github.com/kaiachain/kaia-examples) và sử dụng ví dụ [service-chain/value-transfer](https://github.com/kaiachain/kaia-examples/tree/main/service-chain/value-transfer).
 
 ![](/img/nodes/sc-vt-deploy.png)
 
