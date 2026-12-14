@@ -2,7 +2,7 @@
 
 ## Download <a id="download"></a>
 
-You can get packages for CN, and PN in the [download page](../../downloads/downloads.md).
+Bạn có thể tải gói phần mềm dành cho CN tại [trang tải xuống](../../downloads/downloads.md).
 
 ## Before You Install <a id="before-you-install"></a>
 
@@ -20,7 +20,7 @@ You can find the `kgen` binary file under the `bin` directory.
 
 ### Node Key & Node URI Creation <a id="node-key-node-uri-creation"></a>
 
-The node key and the node URI are created only once at the beginning. The node URI must be shared with other Core Cells of the Core Cell Network. A CN connects to other CNs and a PN connects to a CN and some PNs using the created node URI. A node URI is created based on the node key by using the downloaded `kgen`. The below command line creates `nodekey` as well as `node_info.json`.
+The node key and the node URI are created only once at the beginning. The node URI must be shared with other Core Cells of the Core Cell Network. Một CN kết nối với các CN khác bằng cách sử dụng URI nút đã tạo. A node URI is created based on the node key by using the downloaded `kgen`. The below command line creates `nodekey` as well as `node_info.json`.
 
 `kgen` takes the associated IP and Port number as follows.
 
@@ -73,12 +73,3 @@ Company: Kakao
 CN URI : kni://
 4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
 ```
-
-In case of PN,
-
-```text
-Company: Kakao
-PN URI : kni://
-4f2f47f3bf35a2c576d3345e6e9c49b147d510c05832d2458709f63c3c90c76ead205975d944ed65e77dd4c6f63ebe1ef21d60da95952bc1e200e7487f4d9e1b@123.456.789.012:32323?discport=0
-```
-
