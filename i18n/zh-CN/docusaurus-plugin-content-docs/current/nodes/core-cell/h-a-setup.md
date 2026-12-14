@@ -11,7 +11,8 @@
 1. 创建活动 CN 的`nodekey`备份。
 2. 安装备用 CN。除此以外，配置与活动 CN 相同：
    - 备用机应使用不同的 \`nodekey
-   - 将 PN 地址添加到 `$DATA_DIR/static-nodes.json` 中
+   - 无需添加 `static-nodes.json` 条目。从 Kaia v3.0 开始，CN 基于其在地址簿中的链上注册信息被接纳进入 CN 网络，而非基于静态对等节点列表。该备用节点的 `nodekey` 未注册，因此其他 CN 节点不将其视为 CN 对等节点，它通过 EN 节点同步区块。
+   - 可选地，将您所运营的 EN 的地址添加到 `$DATA_DIR/static-nodes.json` 中，以便为备用节点指定用于同步的固定对等节点。
 
 ### 故障切换<a id="failover"></a>
 
@@ -33,23 +34,18 @@
 
 ### 故障切换<a id="failover"></a>
 
-使用 CC 的任何 PN 节点获取链数据快照：
+使用您正在运行的 EN 来获取链数据快照：
 
-1. 连接到任何 PN 节点并停止 kpnd：`sudo systemctl stop kpnd`。必须先停止 kpnd，以确保数据的一致性。
-2. 使用 AWS 控制台，创建包含 PN`DATA_DIR` 的卷的快照。
-3. 启动 kpnd启动 kpnd
+1. 连接到 EN 并停止 kend：`sudo systemctl stop kend`。为了确保数据的一致性，首先必须停止 kend。
+2. 使用 AWS 控制台，为包含 EN 的 `DATA_DIR` 的卷创建一个快照。
+3. 启动 kend：`sudo systemctl start kend`
 
 使用基本 CN 映像和 chaindata 映像创建新的 CN：
 
 1. 使用 CN 映像（在上面的 "设置 "中创建）创建一个实例。
-2. 附加根据 PN 的快照创建的卷`$DATA_DIR`。
+2. 挂载一个由 EN 的 `$DATA_DIR ` 快照创建的卷。
 3. 删除卷中除 `$DATA_DIR/klay/chaindata` 以外的所有文件。确认 `kcnd.conf` 中设置的 `DATA_DIR` 与包含链数据的目录一致。如果目录名称不同，可能需要重新命名。
 4. 将故障 CN 的 `nodekey` 复制到 `$DATA_DIR/klay/nodekey`。
 5. 将故障 CN 的 IP 地址重新分配给替换 CN。
 6. 启动 kcnd启动 kcnd
 7. 验证 CN 是否与网络同步。
-
-## 其他考虑因素<a id="additional-considerations"></a>
-
-将故障 CN 的公共 IP 重新分配给替换 CN，可使替换 CN 立即连接到其他 CN。如果 IP 变更，在所有其他 CCO 更新其防火墙配置之前，新的 CN 将无法连接到网络。
-
