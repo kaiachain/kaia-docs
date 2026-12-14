@@ -2,9 +2,14 @@
 
 ## Tổng quan <a id="overview"></a>
 
-:::info Giai đoạn 1 không cần xin phép
+:::info Hardfork không cần xin phép (Kaia v3.0)
 
-Hướng dẫn này mô tả cách các chuỗi khối (GC) hiện tại quản lý các trình xác thực của mình thông qua Cổng thông tin Quản lý Trình xác thực trong giai đoạn **Giai đoạn 1 không cần xin phép**. Việc mở rộng quyền tham gia cho tất cả mọi người thông qua mạng lưới không cần xin phép sẽ diễn ra trong **Giai đoạn 2 (dự kiến vào cuối tháng 9)**, và hướng dẫn này sẽ được cập nhật vào thời điểm đó. Để biết thêm chi tiết, vui lòng tham khảo [Tổng quan về triển khai không cần xin phép](https://govforum.kaia.io/t/permissionless-implementation-overview/1218) và [Lộ trình phát triển PGT](https://govforum.kaia.io/t/pgt-permissionless-governance-tokenomics-roadmap-introduction/1447).
+Từ đợt hardfork Permissionless, các trình xác thực có thể tham gia, tạm dừng, tiếp tục hoạt động và rời khỏi mạng thông qua các chuyển đổi trạng thái trên chuỗi, mà không cần sự chấp thuận từ Nhóm Kaia. Hardfork đã được kích hoạt trên Kairos kể từ khối `#233.366.400` và dự kiến sẽ diễn ra trên Mainnet tại khối `#237.081.600` (dự kiến vào ngày 7 tháng 1 năm 2027).
+
+- [Vòng đời của trình xác thực](./validator-lifecycle.md) giải thích các trạng thái và các quy tắc.
+- [Các thao tác xác thực với kcn valops](./validator-operations.md) hướng dẫn cách gửi các sự kiện chuyển đổi từ nút của bạn.
+
+Các trang cổng thông tin trong phần này mô tả quy trình trước khi diễn ra hardfork (Giai đoạn 1 không cần xin phép). Để tìm hiểu thêm về bối cảnh, hãy tham khảo [Tổng quan về triển khai không cần xin phép](https://govforum.kaia.io/t/permissionless-implementation-overview/1218).
 
 :::
 
@@ -37,9 +42,13 @@ Quy trình hướng dẫn sử dụng sẽ được trình bày trong các trang
 2. [Hướng dẫn tham gia cho người xác thực](./onboarding.md) — triển khai và khởi tạo hợp đồng staking của bạn, sau đó gửi yêu cầu tham gia.
 3. [Quản lý hợp đồng staking](./manage-staking.md) — cập nhật thông tin quản trị viên, đặt cược/rút cược KAIA, thay đổi địa chỉ nhận phần thưởng, quản lý đa chữ ký và nhiều tính năng khác.
 4. [Quản lý thông tin người xác thực](./manage-validator.md) — chuyển nhượng tài khoản quản lý, yêu cầu ngừng tham gia và quản lý các hợp đồng đặt cược phụ.
+5. [Vòng đời của trình xác thực](./validator-lifecycle.md) — các trạng thái của trình xác thực và các quy tắc chuyển đổi giữa các trạng thái này trong Kaia phiên bản 3.0.
+6. [Các thao tác xác thực với kcn valops](./validator-operations.md) — chuẩn bị khóa và gửi các giao dịch liên quan đến vòng đời từ nút của bạn.
 
 ## Tài nguyên liên quan <a id="related-resources"></a>
 
 - [Hướng dẫn sử dụng Safe Wallet](../../../build/wallets/safe-wallet/safe-wallet.md)
 - [KIP-277: Đăng ký trình xác thực tự động](https://kips.kaia.io/KIPs/kip-277)
+- [KIP-286: Vòng đời của trình xác thực không cần xin phép](https://kips.kaia.io/KIPs/kip-286)
+- [KIP-290](https://kips.kaia.io/KIPs/kip-290) và [KIP-227](https://kips.kaia.io/KIPs/kip-227)
 - [KIP-163: Chuyển giao lại](https://kips.kaia.io/KIPs/kip-163)
