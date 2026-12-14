@@ -17,7 +17,7 @@
 
 Web3の機能を統合するためのカスタムテンプレートが必要です。これが我々のフォルダ構造だ：
 
-```code
+```text
 Assets/
 └── WebGLTemplates/
     └── KaiaTemplate/
