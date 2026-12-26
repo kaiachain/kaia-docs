@@ -14,3 +14,6 @@ files:
   - source: /docs/**/*.*
     translation: /i18n/%two_letters_code%/docusaurus-plugin-content-docs/current/**/%original_file_name%
     languages_mapping: *languages_mapping
+    # Superseded white paper versions are kept in English only
+    ignore:
+      - /docs/kaiatech/kaia-white-paper-archive/**/*
