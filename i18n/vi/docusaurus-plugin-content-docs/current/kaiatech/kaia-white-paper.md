@@ -1,4 +1,12 @@
-# Bản báo cáo kỹ thuật Kaia Blockchain phiên bản 1.3
+# Bản báo cáo kỹ thuật Kaia Blockchain phiên bản 1.4
+
+```mdx-code-block
+import WhitePaperVersions từ '@site/src/components/WhitePaperVersions';
+
+<WhitePaperVersions current="v1.4" />
+```
+
+_Phiên bản 1.4, có hiệu lực từ ngày 21 tháng 12 năm 2026. Được thông qua theo Nghị quyết của Hội đồng Quản trị Quỹ KAIA DLT ngày 21 tháng 12 năm 2026._
 
 ## Important Notice
 
@@ -65,7 +73,7 @@ Kaia Blockchain đặt mục tiêu xây dựng nền tảng blockchain số 1 ch
 1. **Tính cuối cùng của giao dịch cấp cao nhất**: Mang lại TPS cao hơn và mức độ phi tập trung cao hơn, đồng thời vẫn duy trì tính cuối cùng của giao dịch trong vòng 1 giây.
 2. **Khả năng tương thích với Ethereum:** Các ứng dụng phi tập trung (dApps) dựa trên EVM có thể được tích hợp mà không cần bất kỳ sự điều chỉnh nào, nhờ khả năng tương thích 100% với Ethereum.
 3. **Mô hình tài khoản tiện lợi:** Mô hình tài khoản của Kaia Blockchain cho phép gán các khóa khác nhau cho các tài khoản, từ đó tăng cường bảo mật tài khoản và nâng cao trải nghiệm người dùng.
-4. **Cấu trúc phi tập trung và không cần xin phép**: Kaia Blockchain đang chuyển đổi sang mô hình xác thực không cần xin phép, đồng thời tăng cường tính phi tập trung của mạng lưới.
+4. **Cấu trúc phi tập trung và không cần xin phép**: Kaia Blockchain cho phép bất kỳ ai đáp ứng các yêu cầu về staking và vận hành đã được quy định đều có thể tham gia với tư cách là Người xác thực. Điều này phân biệt vai trò vận hành mạng lưới của các Validator với vai trò ra quyết định của Hội đồng Quản trị (GC), từ đó thúc đẩy sự tham gia mở và quản trị có trách nhiệm.
 
 ## Nền kinh tế dựa trên token
 
@@ -75,7 +83,7 @@ Các nền tảng blockchain công khai được duy trì thông qua mô hình t
 
 Trong các hệ thống blockchain, các cơ cấu quản trị là động lực thúc đẩy sự thay đổi. Các nền tảng blockchain phải thay đổi để bắt kịp với những diễn biến bên ngoài, khi các công nghệ sẵn có tiếp tục phát triển và nhu cầu thị trường thay đổi. Khác với các sản phẩm thông thường do một công ty duy nhất hoặc một cơ quan quản lý trung ương phát triển và duy trì, blockchain công khai không phù hợp để một thực thể duy nhất đưa ra và thực thi các quyết định đơn phương. Ví dụ, ngay cả khi các nhà phát triển chính quyết định thực hiện một bản cập nhật phần mềm, các thợ đào có thể sẽ không áp dụng bản cập nhật đó. Do đó, cần có một quy trình quản trị nhằm thu thập ý kiến của tất cả các bên tham gia trong hệ sinh thái và đưa ra quyết định dựa trên những ý kiến thu thập được, để mạng lưới blockchain có thể thực hiện các thay đổi kịp thời. Phải có một cơ cấu quản trị ổn định để blockchain có thể điều chỉnh một cách phù hợp trước những thay đổi từ bên ngoài.
 
-Chương này giải thích về mô hình token và hệ thống quản trị của Kaia Blockchain. Kaia Blockchain hướng đến mục tiêu hỗ trợ các nhà phát triển nhanh chóng triển khai, mở rộng quy mô và đạt được kết quả thành công nhờ vào cơ sở người dùng rộng lớn, khối lượng tài sản trên chuỗi khổng lồ cùng nền tảng công nghệ của mình. Tài liệu này sẽ trình bày các nguyên tắc thiết kế được áp dụng để phát triển các tính năng hiện tại của Kaia Blockchain cũng như cách thức các tính năng này có thể thay đổi. Thông tin được cung cấp trong tài liệu này sẽ được xác minh dựa trên các dữ liệu liên quan, và một phần nội dung này có thể sẽ được điều chỉnh sau khi đã qua quá trình xác minh và rà soát kỹ lưỡng.
+Chương này giải thích về mô hình token và hệ thống quản trị của Kaia Blockchain. Kaia Blockchain hướng đến mục tiêu hỗ trợ các nhà phát triển nhanh chóng triển khai, mở rộng quy mô và đạt được kết quả thành công nhờ vào cơ sở người dùng rộng lớn, khối lượng tài sản trên chuỗi khổng lồ cùng nền tảng công nghệ của mình. Tài liệu này sẽ trình bày các nguyên tắc thiết kế được áp dụng để phát triển các tính năng hiện tại của Kaia Blockchain, cách các tính năng này có thể thay đổi, đồng thời cũng đóng vai trò là Báo cáo về Tokenomics. Thông tin được cung cấp trong tài liệu này sẽ được xác minh dựa trên các dữ liệu liên quan, và một phần nội dung này có thể sẽ được điều chỉnh sau khi đã qua quá trình xác minh và rà soát kỹ lưỡng.
 
 ### Các nguyên tắc thiết kế
 
@@ -84,7 +92,7 @@ Việc thiết kế hệ thống kinh tế dựa trên token và cơ cấu quả
 Các nguyên tắc thiết kế cốt lõi của mô hình token trên blockchain Kaia là:
 
 - **Thưởng cho những người đóng góp cho hệ sinh thái:** Để một nền tảng blockchain có thể phát triển bền vững và mang lại giá trị lớn cho người dùng, việc chỉ duy trì mạng lưới là chưa đủ; sự phát triển của hệ sinh thái nền tảng cũng rất quan trọng. Do đó, Kaia Blockchain sẽ xác định các chủ thể đóng góp vào sự tăng trưởng này và trao thưởng cũng như hỗ trợ tương xứng với mức độ đóng góp của từng thành viên. Điều này sẽ giúp không chỉ những người đóng góp vào quá trình tạo và xác minh khối, mà cả các nhà cung cấp dịch vụ đã góp phần vào sự phát triển của hệ sinh thái nền tảng cũng nhận được mức thù lao hợp lý tương xứng với đóng góp của họ, từ đó trở thành động lực hấp dẫn đối với những người đóng góp tiềm năng từ bên ngoài.
-- **Phần thưởng cho đóng góp:** Một ví dụ cụ thể về việc áp dụng nguyên tắc này. Thông qua cơ chế phân phối dựa trên đóng góp, các thành viên trong mạng lưới — bao gồm các nhà xác thực và thành viên cộng đồng — những người tích cực đóng góp vào các chỉ số đóng góp đã được xác định sẽ nhận được phần thưởng tương xứng với mức độ đóng góp của họ, trong khi các phần thưởng chưa xứng đáng sẽ bị tiêu hủy, từ đó làm giảm lượng phát hành ròng thực tế.
+- **Phần thưởng cho đóng góp:** Một ví dụ cụ thể về việc áp dụng nguyên tắc này. Theo cơ chế “Phần thưởng dựa trên đóng góp”, những người tham gia đủ điều kiện sẽ nhận được phần thưởng tương ứng với mức độ hoàn thành các chỉ tiêu đóng góp đã được xác định. Các phần thưởng chưa được nhận sẽ bị hủy bỏ, từ đó làm giảm lượng phát hành ròng thực tế.
 - **Elastic Token Economy:** The token economy has numerous active participants with different interests and is greatly affected by various internal and external changes. Therefore, the token economy will be flexible to external variables based on consistent core principles rather than maintaining a single model. Based on these core principles, the token economy of Kaia Blockchain can respond quickly and flexibly to external changes. At the same time, it can support the ecosystem participants to operate stably and align the direction to promote overall growth.
 - **Sustainable Growth:** Blockchain platforms must maintain continuous growth. In other words, it must retain the existing and new participants within the ecosystem based on a reasonable incentive model and a system that can flexibly respond to the needs and impacts of rapidly changing markets within and outside the ecosystem. In return, Kaia Blockchain will be able to achieve balanced and stable growth based solely on the contributions of ecosystem participants without any artificial value expansion.
 - **Simplicity:** Kaia Blockchain will be explainable simply and clearly. This will allow for quick optimizations and fixes in the future. Its simplicity will allow everyone involved to easily understand the functionality.
@@ -119,7 +127,7 @@ Kaia Blockchain provides incentives through the issuance of new KAIA and transac
 
 On the Kaia Blockchain mainnet, a certain amount of KAIA is issued whenever a new block is created. Mỗi khi một khối mới được tạo ra, một lượng KAIA nhất định sẽ được phát hành mới, và tỷ lệ lạm phát hàng năm mục tiêu ban đầu (lượng KAIA được phát hành mới mỗi năm / tổng số token KAIA trên thị trường) của Kaia Blockchain sẽ được thiết lập ở mức 5,2%[^1]. The number of newly issued KAIA per block at this point is not permanently set; it can be changed through governance voting. By default, the inflation rate of KAIA reflects the economic growth rate of Kaia Blockchain. Although the goal is a lower value, the exact value will be determined through the governance. In the mid to long term, the inflation rate and new issuance quantity per block can be automatically calculated and applied based on the inflation algorithm inherent in the chain.
 
-Cần lưu ý rằng mặc dù tỷ lệ lạm phát tổng và khối lượng phát hành trên mỗi khối vẫn không thay đổi, nhưng tỷ lệ lạm phát ròng thực tế có thể thấp hơn tỷ lệ danh nghĩa. Điều này là do các phần thưởng đóng góp chưa được hưởng sẽ bị tiêu hủy theo cơ chế phần thưởng đóng góp đã được cơ quan quản trị phê duyệt, từ đó làm giảm khối lượng thực tế của KAIA mới được phát hành đưa vào lưu thông. Nói cách khác, bên cạnh cơ chế đốt token hiện có, còn xuất hiện thêm áp lực giảm phát do các phần thưởng đóng góp không dựa trên thành tích. Mức độ giảm này phụ thuộc vào tổng mức đóng góp của các trình xác thực đang hoạt động trong bất kỳ khoảng thời gian nào. Để biết thêm chi tiết, hãy tham khảo phần “Đốt dựa trên lượng đóng góp” trong Mô hình đốt 4 lớp.
+Cần lưu ý rằng mặc dù tỷ lệ lạm phát tổng và khối lượng phát hành trên mỗi khối vẫn không thay đổi, nhưng tỷ lệ lạm phát ròng thực tế có thể thấp hơn tỷ lệ danh nghĩa. Điều này là do các phần thưởng đóng góp chưa được hưởng sẽ bị tiêu hủy theo cơ chế phần thưởng đóng góp đã được cơ quan quản trị phê duyệt, từ đó làm giảm khối lượng thực tế của KAIA mới được phát hành đưa vào lưu thông. Nói cách khác, bên cạnh cơ chế đốt token hiện có, còn xuất hiện thêm áp lực giảm phát do các phần thưởng đóng góp không dựa trên thành tích. Mức độ giảm này phụ thuộc vào mức đóng góp mà những người đủ điều kiện nhận phần thưởng đóng góp đạt được trong từng kỳ. Để biết thêm chi tiết, hãy tham khảo phần “Đốt dựa trên lượng đóng góp” trong Mô hình đốt 4 lớp.
 
 ##### Transaction Fee
 
@@ -139,7 +147,7 @@ The transaction fees for Kaia Blockchain are currently determined by applying a 
 
 ##### Block Reward Distribution
 
-The block reward for each block is determined by the sum of the KAIA issued at the time of block creation and the transaction fee. This is distributed as follows. However, the specific ratio and category of the block reward distribution may be changed by governance.
+Phần thưởng cho mỗi khối bao gồm KAIA mới được phát hành tại thời điểm tạo khối và phí giao dịch. KAIA vừa được phát hành sẽ được phân phối như sau; phí giao dịch sẽ được phân phối riêng theo mô tả trong [Cơ chế phân phối phần thưởng](#reward-distribution-mechanism). However, the specific ratio and category of the block reward distribution may be changed by governance.
 
 - Validators and Community: 50%
   - Trong số 50% đó, 20% là phần thưởng đóng góp
@@ -151,7 +159,7 @@ _Khoản phân bổ dành cho phần thưởng đóng góp sẽ được tích l
 
 ##### Burning
 
-The method for maintaining or enhancing the KAIA value is an essential element of any incentive structure based on KAIA. In Kaia Blockchain’s ecosystem growth stage, the additional issuance of the KAIA motivates the ecosystem members to participate. However, a method to control the circulation volume is necessary for it to operate as a long-term sustainable incentive. Mô hình đốt token 4 lớp của Kaia Blockchain giúp ngăn chặn lạm phát quá mức. Mô hình đốt 4 lớp là một khái niệm toàn diện, không chỉ bao gồm chức năng đốt vốn có của Kaia Blockchain mà còn bao gồm khái niệm đốt có thể diễn ra thông qua các cơ chế đóng góp của các validator và mối quan hệ với các dự án trong hệ sinh thái. This extensive burn model will effectively regulate circulation volume and provide stable value incentives to the network participants when the Kaia Blockchain ecosystem reaches maturity. The description of each Layer is as follows.
+The method for maintaining or enhancing the KAIA value is an essential element of any incentive structure based on KAIA. In Kaia Blockchain’s ecosystem growth stage, the additional issuance of the KAIA motivates the ecosystem members to participate. However, a method to control the circulation volume is necessary for it to operate as a long-term sustainable incentive. Mô hình đốt token 4 lớp của Kaia Blockchain giúp ngăn chặn lạm phát quá mức. Mô hình đốt 4 tầng là một khái niệm toàn diện, không chỉ bao gồm chức năng đốt vốn có của Kaia Blockchain mà còn bao gồm khái niệm đốt có thể diễn ra thông qua các cơ chế thưởng đóng góp và mối quan hệ với các dự án trong hệ sinh thái. This extensive burn model will effectively regulate circulation volume and provide stable value incentives to the network participants when the Kaia Blockchain ecosystem reaches maturity. The description of each Layer is as follows.
 
 1. Transaction-Based Burning
 
@@ -167,40 +175,40 @@ Business-based burning is not an inherent function of Kaia Blockchain. Rather it
 
 4. Đốt dựa trên đóng góp
 
-Theo cơ chế phần thưởng đóng góp, một phần của khoản phân bổ phần thưởng dành cho người xác thực sẽ chỉ được phân phối cho những người xác thực đáp ứng các ngưỡng đóng góp trên chuỗi đã được quy định. Khi các nhà xác thực không đáp ứng đầy đủ các ngưỡng này, phần chưa được hưởng trong tổng phần thưởng đóng góp sẽ không được phân phối mà sẽ bị đốt. Điều này tạo ra mối liên hệ trực tiếp giữa mức độ tham gia vào mạng lưới và nguồn cung token. Số lượng token bị đốt được xác định một cách xác định dựa trên dữ liệu đóng góp trên chuỗi và được Quỹ thực hiện định kỳ theo khung phần thưởng đóng góp đã được cơ chế quản trị phê duyệt, mà không cần phải tiến hành một cuộc bỏ phiếu quản trị riêng biệt cho mỗi lần đốt.
+Theo cơ chế phần thưởng đóng góp, phần thưởng sẽ được phân phối cho những người nhận đủ điều kiện, những người đáp ứng các tiêu chí đóng góp trên chuỗi đã được xác định. Các phần phân bổ chưa được nhận do không đáp ứng các tiêu chí này sẽ bị tiêu hủy, qua đó gắn nguồn cung token với những đóng góp thực tế cho sự phát triển của hệ sinh thái. Số lượng token bị đốt được tính toán dựa trên dữ liệu đóng góp trên chuỗi, và việc đốt token được Quỹ thực hiện định kỳ theo khuôn khổ Phần thưởng Đóng góp, mà không cần phải tiến hành một cuộc bỏ phiếu quản trị riêng biệt cho mỗi lần đốt.
 
-### Validator Incentives
+### Vận hành mạng lưới và các biện pháp khuyến khích đóng góp cho hệ sinh thái
 
-Validators are operators in Kaia Blockchain who are responsible for block creation and verification based on the consensus algorithm. Validators are required to stake at least 5 million KAIA on the nodes they operate. In addition, validators participate in the on-chain vote of Kaia Blockchain and have the qualifications of GC (Governance Council), which makes key decisions in the ecosystem. In the future, the concepts of validator participating in block creation and GC participating in decision-making will be separated, so that anyone meeting certain conditions could participate in block creation and verification even if they are not a GC. Research and development of building this permissionless network is in progress.
+Các trình xác thực đang hoạt động tham gia vào quá trình đạt đồng thuận và thực hiện việc tạo khối cũng như xác minh trên blockchain Kaia. Những người tham gia đáp ứng các yêu cầu về staking và vận hành đã được quy định có thể trở thành Người xác thực mà không cần phải là thành viên của GC.
 
-Có hai loại phần thưởng được cung cấp nhằm khuyến khích các nhà xác thực thuộc Hội đồng Quản trị đóng góp vào việc đảm bảo an ninh và thúc đẩy sự phát triển của mạng lưới: phần thưởng đóng góp và phần thưởng staking.
+Kaia Blockchain cung cấp phần thưởng staking và phần thưởng đóng góp nhằm hỗ trợ hoạt động ổn định của mạng lưới và sự phát triển của hệ sinh thái. Các phần thưởng này được phân phối tùy theo mục đích và tiêu chí đủ điều kiện tương ứng.
 
-- Phần thưởng đóng góp khuyến khích các nhà xác thực tích cực đóng góp vào sự phát triển của mạng lưới, không chỉ dừng lại ở việc tạo và xác minh các khối. 10% (tương đương 20% của 50% phần thưởng dành cho người xác thực và cộng đồng) trong tổng lượng lạm phát hàng năm được phát hành sẽ được phân bổ vào quỹ phần thưởng đóng góp và được phân phối theo tỷ lệ tương ứng với những đóng góp có thể đo lường được trên chuỗi của từng người xác thực. Bất kỳ phần nào trong số lượng được phân bổ mà chưa được kiếm được — do các nhà xác thực không đáp ứng các ngưỡng đóng góp đã quy định — sẽ bị tiêu hủy, từ đó làm giảm tỷ lệ lạm phát thực tế. Điều này đảm bảo rằng việc phát hành token gắn liền với sự tăng trưởng thực tế của mạng lưới, thay vì việc phân phối vô điều kiện. Các chỉ số đóng góp và thông số vận hành được Quỹ xác định và công bố theo khuôn khổ Phần thưởng Đóng góp đã được cơ quan quản trị phê duyệt, và có thể được điều chỉnh.
-- Staking rewards are for staking KAIAs and contributing to the network stability and economic stability of Kaia Blockchain. The size of the reward is determined in proportion to the amount staked by a specific validator to the total amount of KAIA staked by all validators. 40% of the total inflation will be allocated as staking rewards. The size of the rewards in a specific block may vary depending on the number of the total KAIA staked by the validators active at a specific time.
+- Phần thưởng đóng góp nhằm khen thưởng những đóng góp có thể đo lường được vào sự phát triển của hệ sinh thái và chiếm 10% tổng lượng phát hành mới. Các tiêu chí về điều kiện tham gia và phân phối được quy định trong khung chương trình “Phần thưởng đóng góp”. Các khoản phân bổ chưa được hưởng do không đáp ứng các tiêu chí đóng góp sẽ bị hủy bỏ. Quỹ xác định và công bố các chỉ số đóng góp và các thông số hoạt động theo khuôn khổ này; các chỉ số và thông số này có thể được điều chỉnh.
+- Phần thưởng staking được phân phối cho các Validator đang hoạt động tham gia vào quá trình đạt đồng thuận và chiếm 40% tổng lượng tiền mới được phát hành. Phần thưởng của mỗi Validator tỷ lệ thuận với số tiền đặt cọc của nó so với tổng số tiền đặt cọc của các Validator đang hoạt động. Các trình xác thực không hoạt động sẽ không nhận được phần thưởng từ việc đặt cược.
 
-#### Kaia Blockchain Validator Reward Mechanism
+#### Cơ chế phân phối phần thưởng
 
-Every block will have a committee made up of randomly selected validators. Each committee will have one member to act as a proposer, and all other committee members will act as verifiers.
+Các trình xác thực đang hoạt động tham gia vào quá trình đạt đồng thuận thực hiện việc tạo và xác minh các khối. Người đề xuất khối sẽ tạo và đề xuất một khối, trong khi các Validator khác tham gia vào quá trình đồng thuận sẽ xác minh khối đó.
 
 **Phân phối phần thưởng đóng góp:**
-10% tổng lượng lạm phát được phát hành hàng năm (tương đương 20% của phần phân bổ 50% dành cho phần thưởng cho người xác thực và cộng đồng) được dành cho phần thưởng đóng góp và được phân phối dựa trên những đóng góp có thể đo lường được trên chuỗi của các người xác thực. Phần thưởng đóng góp mà mỗi người xác thực nhận được được tính toán và phân phối dựa trên các chỉ số đóng góp được đánh giá theo định kỳ.
+10% tổng lượng phát hành mới được dành cho phần thưởng đóng góp và được phân phối dựa trên mức độ đóng góp có thể đo lường được trên chuỗi của những người nhận đủ điều kiện. Các khoản thưởng được tính toán thông qua việc đánh giá mức đóng góp định kỳ.
 
-Nếu một người xác thực không đóng góp đủ theo các chỉ số đóng góp được đánh giá, người xác thực đó sẽ không nhận được phần thưởng đóng góp cho kỳ đó, và phần token KAIA tương ứng với ngưỡng đóng góp chưa đạt được sẽ bị đốt. Các thông số chi tiết quy định việc phân phối phần thưởng đóng góp, bao gồm ngưỡng đóng góp, khoảng thời gian đánh giá và các giao thức đủ điều kiện, sẽ được công bố công khai và có thể được điều chỉnh định kỳ.
+Các khoản phân bổ chưa được hưởng do không đáp ứng các tiêu chí quy định sẽ bị hủy bỏ. Các thông số chi tiết, bao gồm tiêu chí đóng góp, khoảng thời gian đánh giá và các giao thức đủ điều kiện, đã được công bố và có thể được điều chỉnh theo khuôn khổ Chương trình Thưởng Đóng góp.
 
 **Phân bổ phí giao dịch:**
 
 Về phí giao dịch, nếu tổng phí giao dịch được tạo ra trong một khối nhỏ hơn phần thưởng dành cho người đề xuất khối, thì số phí đó sẽ bị đốt. Nếu phí giao dịch vượt quá phần thưởng dành cho người đề xuất khối, một nửa số tiền vượt quá sẽ bị tiêu hủy, và nửa còn lại sẽ được trả cho người đề xuất khối dưới dạng phần thưởng.
 
-Quy tắc đó về bản chất vẫn không thay đổi. Tuy nhiên, với việc áp dụng Chương trình Phần thưởng Đóng góp, phần thưởng dành cho người đề xuất sẽ bằng không. Do đó, một nửa phí giao dịch luôn được đốt, còn nửa còn lại luôn được trả cho người đề xuất khối.
+Quy tắc đó về bản chất vẫn không thay đổi. Tuy nhiên, với việc ra mắt Chương trình Phần thưởng Đóng góp, phần thưởng dành cho người đề xuất sẽ bằng không. Do đó, một nửa phí giao dịch luôn được đốt, còn nửa còn lại luôn được trả cho người đề xuất khối.
 
 **Phân phối phần thưởng staking:**
-Phần thưởng staking tương đương 40% (tức 80% của 50% phần thưởng dành cho Validator và Cộng đồng) trong tổng lượng lạm phát hàng năm được phát hành sẽ được chia cho các validator theo tỷ lệ tương ứng với số tiền staking của họ. As long as the Kaia Blockchain validators meet the minimum 5 million KAIA staking requirement, they are free to stake or unstake their KAIA. A one-week delay is required to withdraw the staked KAIA to prevent any immediate withdrawals by malicious members.
+40% tổng lượng tiền mới được phát hành được dành cho phần thưởng staking và được phân phối theo tỷ lệ tương ứng với số tiền staking của các Validator đang hoạt động tham gia vào quá trình đạt đồng thuận. Các nhà xác thực phải duy trì mức yêu cầu đặt cược tối thiểu; nếu không tuân thủ, họ sẽ mất tư cách Nhà xác thực đang hoạt động. Để ngăn chặn việc rút tiền ngay lập tức từ phía các thành viên có ý đồ xấu, việc rút KAIA đã được staking phải tuân theo thời gian chờ một tuần.
 
-### Kaia Blockchain Fund
+### Quỹ Blockchain Kaia
 
-#### Background
+#### Bối cảnh
 
-The financial resources of the Kaia Blockchain ecosystem are reorganized and operated into the Kaia Ecosystem Fund (KEF) and Kaia Infrastructure Fund (KIF). Both KEF and KIF will be used to establish stable integrated governance and an active ecosystem and will be transparently executed according to the agreed-upon ratio. The usage plan of the ecosystem resources will be shared with the community in advance. Especially for KEF, individual expenditures will be executed with GC approval. This will allow all ecosystem participants to be proactively aware of the impact of the ecosystem resource execution.
+Các nguồn lực tài chính của hệ sinh thái Kaia Blockchain được tái cơ cấu và vận hành thông qua Quỹ Hệ sinh thái Kaia (KEF) và Quỹ Cơ sở hạ tầng Kaia (KIF). Cả KEF và KIF đều sẽ được sử dụng để xây dựng một cơ chế quản trị tích hợp ổn định và một hệ sinh thái năng động, đồng thời sẽ được triển khai một cách minh bạch theo tỷ lệ đã thỏa thuận. Especially for KEF, individual expenditures will be executed with GC approval. This will allow all ecosystem participants to be proactively aware of the impact of the ecosystem resource execution.
 
 #### Kaia Ecosystem Fund
 
@@ -217,15 +225,14 @@ The uses of KEF are categorized as follows:
 3. Ecosystem Services and Infrastructure Development: This involves the development of services with clear utilities, support for marketing, and securing essential infrastructure for the ecosystem.
 4. KEF Indirect Investment: This involves medium to long-term investments carried out indirectly through delegation to professional crypto Venture Capitals. A portion of the profits generated from the recovery of investment amounts is either burned or returned to the Kaia Blockchain ecosystem.
 5. Governance Committee Budget: This budget is allocated for the operation of committees in specific sectors such as Gaming, DeFi, and Community. The committees aim to grow the Kaia Blockchain ecosystem in their respective sectors through expertise in investing, marketing, grants, and providing liquidity.
-6. Other ecosystem and community-building activities
+6. Các hoạt động khác nhằm phát triển hệ sinh thái và xây dựng cộng đồng, bao gồm cả những hoạt động được mô tả trong [Quỹ Cơ sở hạ tầng Kaia](#kaia-infrastructure-fund), có thể được tài trợ thông qua KEF nếu Hội đồng Quản trị (GC) thông qua việc sử dụng KEF cho hoạt động cụ thể đó trước đó bằng hình thức bỏ phiếu.
 
 ##### Execution Method
 
 KEF operates under a system where the Governance Council (GC) reviews and approves the use of its funds. The budget executed through the foundation is managed through the following process:
 
-1. Each quarter, necessary budgets by category of expenditure are reported to and approved by the GC.
-2. Within the approved budget limits, specific expenditures are also approved individually by the GC.
-3. Details of the expenditures are transparently disclosed after their use.
+1. Các nguồn lực của KEF chỉ được sử dụng cho các mục đích nằm trong phạm vi của một đề xuất cụ thể đã được Hội đồng Quản trị (GC) thông qua trước đó thông qua bỏ phiếu.
+2. Details of the expenditures are transparently disclosed after their use.
 
 Even if not through the foundation, new proposals for the use of KEF can be made via the GC, and these specific proposals will also require individual approval by the GC. Plans are in place to develop and enhance a structure that allows more ecosystem participants to efficiently propose and participate in the use of KEF. Additionally, for some categories requiring more specialized and rapid decision-making, separate governance committees may operate.
 
@@ -235,7 +242,7 @@ Even if not through the foundation, new proposals for the use of KEF can be made
 
 Kaia Infrastructure Fund (KIF) is a financial resource used for purposes such as R&D, ecosystem acceleration, and foundation operation. For this purpose, 25% of the total KAIA issued when creating a block will be distributed to KIF.
 
-KIF is executed by the foundation through an internal control system after a prior announcement of the budget plan for each detailed category with all execution details being transparently disclosed.
+KIF được Quỹ thực hiện thông qua hệ thống kiểm soát nội bộ, với tất cả các chi tiết thực hiện đều được công bố một cách minh bạch.
 
 ##### Usage
 
@@ -247,11 +254,10 @@ The uses of KIF are categorized as follows:
 
 ##### Execution Method
 
-The foundation directly establishes a budget plan and executes the funds accordingly for KIF. To ensure transparent execution, the foundation discloses the budget plans and execution details in advance and afterward.
+The foundation directly establishes a budget plan and executes the funds accordingly for KIF. Để đảm bảo tính minh bạch, quỹ công bố chi tiết các khoản chi thực tế sau khi thực hiện.
 
 1. Establishment of the budget and fund execution plan by the foundation
-2. Disclosure of the budget plans by detailed category
-3. Disclosure of the execution details after executing the funds through an internal control system by the foundation
+2. Disclosure of the execution details after executing the funds through an internal control system by the foundation
 
 ### KAIA Issuance/Distribution Plan
 
@@ -261,7 +267,7 @@ As the Klaytn and Finschia ecosystems merge, KLAY and FNSA, which were the base 
 
 ##### KLAY Issuance and Burning Volume
 
-On June 24, 2019, a total of 10 billion KLAY were issued on the genesis block at the launch of the mainnet of the Klaytn Blockchain. After the launch of the mainnet, a 3% annual inflation rate was applied based on the genesis issuance volume, newly issuing 9.6 KLAY in each block starting from block 1. Căn cứ vào quyết định ban hành vào tháng 10 năm 2022, 6,4 KLAY đã được phát hành cho mỗi khối, bắt đầu từ ngày 13 tháng 11 năm 2022 (#106444801). Về khối lượng KLAY bị đốt, một phần của quỹ dự trữ ban đầu đã được đốt tính đến ngày 16 tháng 4 năm 2023, và một phần của nguồn cung lưu hành đã được đốt thông qua cơ chế đốt từ phí giao dịch và cơ chế mua lại. As a result, the estimated total supply is 5,971M KLAY at the time of integration, as of June 27, 2024.
+On June 24, 2019, a total of 10 billion KLAY were issued on the genesis block at the launch of the mainnet of the Klaytn Blockchain. After the launch of the mainnet, a 3% annual inflation rate was applied based on the genesis issuance volume, newly issuing 9.6 KLAY in each block starting from block 1. Dựa trên quyết định [KGP-3](https://govforum.klaytn.foundation/t/kgp-3-reduction-of-klaytn-block-reward/117) ban hành vào tháng 10 năm 2022, 6,4 KLAY đã được phát hành cho mỗi khối, bắt đầu từ ngày 13 tháng 11 năm 2022 (#106444801). Về khối lượng KLAY bị đốt, một phần của quỹ dự trữ ban đầu đã được đốt theo [KGP-6](https://govforum.klaytn.foundation/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157) ngày 16 tháng 4 năm 2023, và một phần của nguồn cung lưu hành đã được đốt thông qua cơ chế đốt từ phí giao dịch và cơ chế mua lại. As a result, the estimated total supply is 5,971M KLAY at the time of integration, as of June 27, 2024.
 
 ##### KLAY Private Sale
 
@@ -359,7 +365,15 @@ All block validators produce the result of the rebalance event called memo in th
 
 ### Governance Core Components
 
-Kaia Governance hoạt động dựa trên ba thành phần chính: Cộng đồng Kaia, Hội đồng Kaia và Quỹ Kaia DLT. Kaia Community encompasses all KAIA holders, who have the right to express their opinions on Kaia Mainnet operations via the governance forum and social channel. Kaia Council represents the community and directly participates in the governance decisions of the project based on the coins it holds and voting rights delegated from the community. Cuối cùng, Quỹ Kaia DLT tận dụng chuyên môn về công nghệ blockchain và Web3 để cung cấp các bằng chứng, dựa trên kiến thức chuyên môn và dữ liệu, nhằm hỗ trợ Hội đồng Kaia trong việc ra quyết định và triển khai các quyết định đã được thông qua thông qua cơ chế quản trị. Kaia Governance ensures effective decision-making and execution with this systematic structure and pursues transparent and fair community operation.
+Hệ thống quản trị Kaia hoạt động thông qua ba thành phần cốt lõi: Cộng đồng Kaia, Hội đồng Quản trị (GC) và Quỹ Kaia DLT. Cộng đồng Kaia bao gồm tất cả những người nắm giữ KAIA, những người có thể bày tỏ quan điểm của mình về hoạt động và sự phát triển của mạng lưới thông qua diễn đàn quản trị và các kênh mạng xã hội. Chủ sở hữu KAIA có thể tham gia gián tiếp vào quá trình quản trị bằng cách ủy quyền số KAIA mà họ nắm giữ cho các thành viên GC. Hội đồng Quản trị (GC) đại diện cho cộng đồng trong các quyết định về các vấn đề quan trọng và góp phần vào sự phát triển của hệ sinh thái. Quyền biểu quyết của một thành viên GC được tính dựa trên số cổ phần sở hữu và số cổ phần được ủy quyền của thành viên đó, theo các quy tắc quản trị. Quỹ Kaia DLT cung cấp kiến thức chuyên môn và dữ liệu để hỗ trợ các quyết định quản trị, đồng thời triển khai các quyết định được thông qua trong quá trình quản trị.
+
+#### Các nhà xác thực và Hội đồng Quản trị
+
+Kaia Blockchain phân biệt vai trò vận hành mạng lưới của các Validator với vai trò quản trị của Hội đồng Quản trị (GC). Những người tham gia đáp ứng các yêu cầu về staking và vận hành đã được quy định có thể trở thành Người xác thực mà không cần phải là thành viên của GC. Chỉ riêng tư cách người xác thực không mang lại quyền biểu quyết trong cơ chế quản trị.
+
+Các Validator đang hoạt động là những Validator được chọn để tham gia vào quá trình đạt đồng thuận. Họ phải duy trì số lượng KAIA đặt cọc tối thiểu là 5 triệu và đáp ứng các yêu cầu về hiệu suất hoạt động của mạng lưới, được đánh giá thông qua VRank. Trong trường hợp số lượng Người xác thực đủ điều kiện vượt quá số lượng vị trí tham gia đồng thuận hiện có, các Người xác thực đang hoạt động sẽ được lựa chọn dựa trên tổng số KAIA đã đặt cược. Các trình xác thực đang hoạt động tạo ra và xác thực các khối, đồng thời duy trì tính bảo mật và sự ổn định của mạng. Các trình xác thực không hoạt động không tham gia vào quá trình đạt đồng thuận. Các trạng thái hoạt động và quy tắc chuyển đổi của Validator được mô tả trong [Hoạt động hiệu suất cao không cần xin phép](#high-performance-permissionless-operation).
+
+Hội đồng Quản trị (GC) đại diện cho cộng đồng trong các quyết định về các vấn đề quan trọng và góp phần vào sự phát triển của hệ sinh thái. Các thành viên GC đảm nhận trách nhiệm vận hành với tư cách là Người xác thực và phải đáp ứng các yêu cầu riêng về điều kiện tham gia và đăng ký để tham gia quản trị. Do đó, tư cách thành viên GC kết hợp giữa trách nhiệm vận hành mạng lưới với quyền hạn quản trị.
 
 ### Governance System
 
@@ -375,7 +389,17 @@ Kaia builds the Kaia Governance system based on the belief that Web3 innovation 
 
 ### Governance Direction
 
-Kaia Governance adopts a strategy of adjusting the pace of the governance process, considering changes in the cryptocurrency market and the development stage of the Kaia ecosystem. The discussion and processing speed of the agenda are determined through a consensus between the foundation, council, and community, which reflects the rapidly changing cryptocurrency market situation and the ongoing growth process of Project Kaia. Currently, in 2024, the ecosystem of Project Kaia is still in the development stage despite the rapid progress over the past five years, and Kaia takes a governance approach with growth as its priority. By establishing a structure where the agendas can be discussed and decided quickly, the project plans to proactively respond to the changing market environments and accelerate the growth of the ecosystem.
+Kaia Governance adopts a strategy of adjusting the pace of the governance process, considering changes in the cryptocurrency market and the development stage of the Kaia ecosystem. The discussion and processing speed of the agenda are determined through a consensus between the foundation, council, and community, which reflects the rapidly changing cryptocurrency market situation and the ongoing growth process of Project Kaia. Khi hệ sinh thái Kaia tiếp tục phát triển, cơ chế quản trị của Kaia đặt ưu tiên hàng đầu vào sự phát triển bền vững của hệ sinh thái, đồng thời thích ứng với những thay đổi của điều kiện thị trường và nhu cầu của hệ sinh thái.
+
+By establishing a structure where the agendas can be discussed and decided quickly, the project plans to proactively respond to the changing market environments and accelerate the growth of the ecosystem.
+
+### Quản lý và hủy tư cách thành viên GC
+
+Để trở thành thành viên GC, người tham gia phải duy trì đủ điều kiện làm Validator và tham gia vào quá trình quản trị. Các thành viên GC phải thực hiện đầy đủ các trách nhiệm liên quan đến vận hành mạng lưới, tham gia vào quá trình ra quyết định và duy trì thông tin đăng ký chính xác và đáng tin cậy.
+
+Nếu một thành viên GC bị giáng chức, tư cách thành viên GC của người đó sẽ tự động bị thu hồi. Việc liên tục không tham gia các cuộc bỏ phiếu quản trị, các sai sót nghiêm trọng trong thông tin đăng ký GC hoặc không đáp ứng các yêu cầu của quỹ ủy thác, hoặc hành vi cố ý gây hại làm suy yếu sự ổn định của mạng lưới hoặc hệ sinh thái có thể dẫn đến đề xuất loại bỏ. Các thành viên Hội đồng Quản trị sẽ quyết định việc duy trì tư cách thành viên thông qua một cuộc bỏ phiếu quản trị.
+
+Khung quy định về duy trì và chấm dứt tư cách thành viên này gắn kết quyền hạn quản trị với các trách nhiệm vận hành mạng lưới và việc tiếp tục thực hiện vai trò của GC.
 
 ## Technology
 
@@ -389,7 +413,7 @@ Second, transparency is crucial. Decision-making at the layer 1 protocol has wid
 
 Third, sustainability is essential. Operating a blockchain over the long term presents various challenges, such as the continuous increase in block data and the economics necessary to sustain network operations. Kaia Blockchain is designed to reduce operational costs and increase profitability, ensuring its long-term viability.
 
-The forthcoming content will cover two main topics. The first is the genesis of the Kaia Blockchain, describing the technologies applied, including consensus mechanisms, smart contracts, and on-chain governance, which collectively reflect the extensive technical considerations made to achieve its goals. The second topic is the evolution of the Kaia Blockchain. It will introduce a variety of new technologies that are planned for the near future, including maintaining high performance while allowing anyone to operate a validator node in a permissionless manner, enhancing transparency in block transaction ordering to mitigate the negative effects of Maximal Extractable Value (MEV), and block archiving techniques for swift verification of historical blocks. These innovations will set the Kaia Blockchain apart, enhancing its uniqueness and attractiveness.
+The forthcoming content will cover two main topics. The first is the genesis of the Kaia Blockchain, describing the technologies applied, including consensus mechanisms, smart contracts, and on-chain governance, which collectively reflect the extensive technical considerations made to achieve its goals. Chủ đề thứ hai đề cập đến cơ chế vận hành không cần cấp phép, cho phép mọi người tham gia mạng lưới đồng thời vẫn duy trì hiệu suất và tính ổn định cao, cùng với các công nghệ và định hướng phát triển nhằm giảm thiểu tác động tiêu cực của Giá trị Khai thác Tối đa (MEV) và lưu trữ dữ liệu khối.
 
 ### Birth of Kaia Blockchain
 
@@ -407,11 +431,13 @@ Blockchains use a “distributed ledger,” which consists of a connected networ
 
 Kaia aims to become an enterprise-support and service-oriented platform. Therefore, the finality problem must be solved, with the network allowing many nodes to participate in the network. For this purpose, Kaia uses an optimized version of Istanbul BFT, which implements PBFT with modifications to suit the characteristics of blockchain networks.
 
-Kaia Blockchain has three types of nodes: Consensus Node(CN), Proxy Nodes(PN), and Endpoint Nodes (EN). CN is managed by a validator and is responsible for block creation. These blocks are verified by all the nodes within the network.
+Kaia Blockchain có hai loại nút: Nút đồng thuận (CN) và Nút điểm cuối (EN). Các CN được vận hành bởi các Validator và chịu trách nhiệm tạo khối. Các khối này được các nút trên toàn mạng xác minh.
 
 ![](/img/misc/kaia-nodes.png)
 
 Kaia Blockchain has adopted and enhanced Istanbul BFT to achieve rapid finality. Since validation and consensus occur with each block, there are no forks, and the finality of the blocks where consensus is reached is immediately guaranteed. Block proposers are selected in an unpredictable manner using a Verifiable Random Function (VRF), thereby offering high resistance to centralized Denial of Service (DoS) attacks. CN must deposit a certain amount of tokens, maintaining reasonable networking costs while enabling easy operation by any EN, thus enhancing the scalability of the blockchain network usage.
+
+Trong mạng lưới không cần xin phép, điều kiện để trở thành Người xác thực và việc tham gia thực tế vào quá trình đạt đồng thuận là hai khía cạnh riêng biệt. Các nút đáp ứng các yêu cầu về đặt cược và vận hành đã được quy định có thể tham gia vào Nhóm Xác thực, từ đó các Xác thực viên đang hoạt động sẽ được lựa chọn để tham gia vào quá trình đạt đồng thuận theo chính sách của mạng. Điều kiện tham gia quá trình đạt được sự đồng thuận là vấn đề riêng biệt so với quyền hạn quản trị của các thành viên GC.
 
 ##### Multi-channel Broadcast
 
@@ -423,7 +449,7 @@ Kaia Blockchain adopts a multi-channel approach to deal with network congestion.
 
 The consensus process consists of the following three stages:
 
-1. Election: The Committee is composed of Consensus Nodes (CNs) that participate in achieving consensus. This is a similar task to the leader election in a general distributed system. The proposer is randomly selected through VRF since knowing them in advance can make them vulnerable to targeted DoS (denial of service).
+1. Lựa chọn: Một người đề xuất khối được chọn từ các Validator đang hoạt động tham gia vào quá trình đồng thuận. Một cơ chế lựa chọn không thể dự đoán trước, dựa trên VRF, giúp giảm thiểu rủi ro của các cuộc tấn công nhắm mục tiêu vào một bên đề xuất đã được xác định từ trước.
 2. Block Generation: Elected proposers create a block and make a proposal to the committee. The block proposal made through the P2P network is sent to the committee.
 3. Block Verification: The committee verifies and signs the block proposed by the proposer. A block is complete when more than a quorum of signatures is collected.
 
@@ -445,21 +471,26 @@ Kaia Virtual Machine provides several methods to write and run Smart Contracts o
 
 Kaia Blockchain manages a part of protocol as smart contracts, which are called system contracts. Block validators directly or indirectly interact with system contracts. System contracts facilitate transparent and easy-to-access protocol operation. There is a specification that defines a Registry contract which will contain new system contracts. It can be viewed by a REST API and thus users can continuously check and monitor system contracts.
 
+Trong cơ cấu vận hành không cần xin phép, các hợp đồng hỗ trợ việc đăng ký và quản lý tư cách của các Validator, hoạt động staking và việc tham gia quản trị sẽ tương tác với giao thức. Điều kiện tham gia vận hành mạng và quyền hạn quản trị được quản lý riêng biệt theo các quy định áp dụng cho từng vai trò.
+
 Since system contracts can directly impact the blockchain protocol, they need to be managed in a highly secure manner. They are internally classified as the highest level of security, and thus they are managed as a multi-sig by default. Storing of keys and signing of transactions are performed in an isolated device which is never connected to online. In addition, there are internal manuals and tools for systematic management of system contracts.
 
 These are essential system contracts:
 
-- AddressBook: a contract which manages a list of validators.
-- GovParam: a contract for on-chain governance on network parameters .
-- SimpleBlsRegistry: a BLS key storage for validators.
+- AddressBookV2: quản lý thông tin về bộ xác thực (Validator) và các ứng viên (Candidate), các khóa BLS, cũng như trạng thái tham gia.
+- GovParam: lưu trữ các thay đổi về tham số mạng đã được phê duyệt cho ứng dụng từ khối kích hoạt được chỉ định.
+- Bỏ phiếu: hỗ trợ các đề xuất quản trị và việc bỏ phiếu của các thành viên GC đủ điều kiện, đồng thời tích hợp với công cụ theo dõi việc đặt cược tương ứng.
+- StakingTrackerV3: theo dõi thông tin về việc staking và GC được sử dụng để xác định tư cách tham gia quản trị và tính toán quyền biểu quyết.
+- CnStakingV4: quản lý việc đặt cược và rút tiền của các Validator.
+- PublicDelegation (Phiên bản 2): hỗ trợ việc ủy quyền công khai, thu hồi ủy quyền và ủy quyền lại kết hợp với các hợp đồng đặt cược của Validator.
 
 #### On-Chain Governance
 
 On-chain governance is an on-chain decision-making system among stakeholders. On-chain governance is implemented in a structure including smart contracts and has several advantages over off-chain governance. The entire process of governance is transparently recorded, and anyone can check the progress of governance on-chain (transparency). Since the governance process proceeds solely according to the contract logic, the voting and results cannot be tampered with maliciously (integrity). Therefore, the intentions of the participants can be reflected without any distortion in the governance process. Also, it is impossible to deny a vote because no one except the voter can vote (non-repudiation). As a result, the voters become accountable for their voting behaviors. An environment where the voting results can be enforced compulsorily or automatically can be created (enforceability). Without enforceability, the implementer may ignore the voting results, which will eventually reduce the credibility of governance.
 
-Kaia Blockchain implements an on-chain governance system satisfying the above properties. The on-chain governance of Kaia Blockchain is designed to be fair and to ensure diverse opinions are shared. Voting entities can vote on all agenda items. Voting rights are calculated in proportion to the amount of staking. However, there is a cap on voting rights to prevent minority opinions from being ignored. Users can delegate their staking amount to other voters.
+Kaia Blockchain triển khai một hệ thống quản trị trên chuỗi đáp ứng các đặc tính được mô tả ở trên. Hệ thống này được thiết kế nhằm đảm bảo tính công bằng và tạo điều kiện cho việc bày tỏ các quan điểm đa dạng. Các thành viên Hội đồng Quản trị (GC) đáp ứng các điều kiện theo quy định về quản trị có quyền bỏ phiếu đối với tất cả các nội dung trong chương trình nghị sự. Chỉ riêng tư cách người xác thực không mang lại quyền biểu quyết trong quản trị. Quyền biểu quyết của một thành viên GC được tính dựa trên số cổ phần sở hữu và số cổ phần được ủy quyền của chính thành viên đó, đồng thời phải tuân thủ mức trần nhằm hạn chế sự tập trung quyền lực quá mức. Chủ sở hữu KAIA có thể tham gia gián tiếp vào quá trình quản trị bằng cách ủy quyền số KAIA mà họ nắm giữ cho các thành viên GC.
 
-The voting process is transparent and open. Types of agendas include text agendas, parameter change agendas, and fund expense agendas. For some agendas, such as parameter change agendas, a transaction can be attached to the agenda. In this case, once the agenda is passed, the transaction will be automatically executed. This allows the mandatory performance of governance by automatically reflecting the changes in network parameters as well as executing funds through governance.
+The voting process is transparent and open. Types of agendas include text agendas, parameter change agendas, and fund expense agendas. For some agendas, such as parameter change agendas, a transaction can be attached to the agenda. Việc thông qua chương trình nghị sự không tự nó thực thi giao dịch kèm theo. Sau khi chương trình nghị sự được thông qua và quá trình xem xét cần thiết của Hội đồng Quỹ DLT hoàn tất, thư ký, với tư cách là người thực thi được ủy quyền, sẽ gửi một giao dịch thực thi và Hợp đồng bỏ phiếu sẽ thực hiện giao dịch kèm theo.
 
 Other than this, various detailed policy decisions, such as restrictions on voting rights, voting periods, and voter participation, are needed for a comprehensive and fair decision-making system. A highly reliable network will be built by establishing a governance system that harmoniously reflects the needs and expectations of various stakeholders.
 
@@ -490,23 +521,39 @@ Kaia Blockchain is configurable via several network parameters, with which they 
 
 ![](/img/misc/enforceability.png)
 
-The above figure shows how network parameters are updated via on-chain governance. A governance proposal can contain a transaction, which will be executed once the proposal passes. When proposing, the proposer attaches a transaction which invokes GovParam. When the proposal passes, the secretary sends a transaction to execute the proposal, which will internally invoke the transaction contained in the proposal. Validators check GovParam every block and apply the new network parameter value at the activation block. In this way, the network parameters can be enforced in a decentralized manner.
+The above figure shows how network parameters are updated via on-chain governance. Một đề xuất quản trị có thể bao gồm một giao dịch, giao dịch này sẽ được thực hiện sau khi đề xuất được thông qua, như đã mô tả ở trên. When proposing, the proposer attaches a transaction which invokes GovParam. When the proposal passes, the secretary sends a transaction to execute the proposal, which will internally invoke the transaction contained in the proposal. Validators check GovParam every block and apply the new network parameter value at the activation block. In this way, the network parameters can be enforced in a decentralized manner.
 
-### Kaia Evolution
+Các thành viên GC quyết định các thay đổi thông qua cơ chế quản trị, trong khi các Validator xác minh và áp dụng các thay đổi đã được phê duyệt theo quy định của giao thức. Điều này giúp kết nối quá trình ra quyết định về quản trị với việc triển khai kỹ thuật, đồng thời vẫn giữ rõ ranh giới trách nhiệm của từng bên.
 
-The Kaia Blockchain is committed to continuously adopting new technologies to achieve the three technical objectives introduced earlier. Some of these technologies are expected to be developed and implemented in the near future. Specifically, new technologies that Kaia blockchain will adopt can improve the aforementioned three goals; high performance permissionless allows anyone to become a node validator, mitigating the negative effect of MEV with transparent tx ordering, archiving old blocks in a verifiable manner, and public governance delegation can facilitate high performance, transparency, and sustainability.
+### Hoạt động không cần xin phép và phát triển mạng lưới
 
-#### High-Performance Permissionless
+Kaia Blockchain phát triển cơ cấu hoạt động và công nghệ của mình nhằm nâng cao hiệu suất, tính minh bạch và tính bền vững. Mô hình tham gia không cần xin phép của nó kết hợp các tiêu chí đủ điều kiện đã được xác định với việc đánh giá hiệu suất nhằm duy trì cả tính mở trong việc tham gia lẫn sự ổn định của mạng lưới. Bên cạnh cơ cấu này, Kaia còn nỗ lực nâng cao hiệu quả mạng lưới thông qua việc giảm thiểu tác động tiêu cực của MEV và lưu trữ dữ liệu khối có thể xác minh được.
 
-BFT-type consensus algorithms generally have restrictions in the process of participating as a validator. This is due to the tendency of the performance of the entire network to deteriorate caused by abnormal nodes when validators participate freely. As an integrated chain, Kaia pursues a completely permissionless network and will develop into a network where anyone can participate as a block creation node while maintaining high performance. After introducing the Permissionless Network, nodes meeting certain conditions will be given the role of block creation nodes. Specifically, an automated qualification verification process will be introduced to check whether the block creation node is qualified to maintain stability. In terms of consensus participating in the creation and verification of blocks, there are “candidates” and validators. In terms of governance, there are Governance Council Members. One can register as a candidate and meet specific conditions to become a validator. Validators can receive rewards by participating in the block creation consensus process. Permissionless Network is implemented through the following factors:
+#### Hoạt động hiệu suất cao không cần xin phép
 
-●     _**Thuật toán lựa chọn người đề xuất không thể dự đoán:**_ Một thuật toán giúp tăng cường khả năng chống lại các cuộc tấn công từ chối dịch vụ (DoS) bằng cách thay đổi phương thức lựa chọn người đề xuất khối theo cách khó dự đoán.
+Kaia Blockchain cho phép bất kỳ ai đáp ứng các tiêu chí đủ điều kiện đã quy định đều có thể tham gia vào hoạt động của mạng lưới. Để duy trì hiệu suất và tính ổn định của mạng lưới dựa trên IBFT, Kaia đánh giá hiệu suất của các nút và quản lý nhóm các Validator đang tích cực tham gia vào quá trình đạt đồng thuận.
 
-●     _**VRank (Khung đánh giá uy tín của người xác thực):**_ Một khung đánh giá uy tín của người xác thực.
+##### Điều kiện tham gia và các bang đang triển khai
 
-●     _**Hệ thống trừ phần thưởng đối với người xác thực tự động:**_ Một hệ thống áp dụng hình phạt đối với các hành vi sai sót hoặc có chủ ý gây hại của người xác thực.
+Các nút muốn tham gia cần đăng ký với tư cách là Ứng viên và trở thành Người xác thực bằng cách đáp ứng các tiêu chí đánh giá hiệu suất cũng như yêu cầu đặt cọc tối thiểu là 5.000.000 KAIA. Số tiền đặt cọc bao gồm cả việc tự đặt cọc và ủy quyền công khai.
 
-●     _**Giao dịch hệ thống và thông điệp đồng thuận:**_ Phản ánh thông tin đồng thuận mới nhất trong hợp đồng cho từng khối thông qua một “giao dịch hệ thống” được người đề xuất khối tạo ra tự động.
+- **Ứng viên:** Một nút đang được đánh giá để đủ điều kiện trở thành Người xác thực.
+- **Validator đang hoạt động:** Một nút vẫn duy trì tư cách Validator và tích cực tham gia vào quá trình đạt đồng thuận.
+- **Validator không hoạt động:** Một nút vẫn giữ tư cách Validator nhưng không tham gia vào quá trình đạt đồng thuận.
+
+##### Sự tham gia dựa trên sự đồng thuận và đánh giá hiệu quả
+
+Mạng lưới giới hạn cả quy mô của nhóm Validator lẫn số lượng Validator đang hoạt động tham gia vào quá trình đạt đồng thuận. Nếu số lượng Người xác thực vượt quá giới hạn tham gia tích cực, các thành viên tham gia quá trình đạt đồng thuận sẽ được lựa chọn dựa trên tổng số cổ phần, bao gồm cả Ủy quyền công khai. Các giới hạn này có thể được điều chỉnh theo chính sách mạng.
+
+VRank đánh giá hiệu suất của các nút và mức độ tham gia vào quá trình đồng thuận nhằm hỗ trợ việc quản lý tư cách và trạng thái hoạt động của các Validator. Các ứng viên phải đáp ứng các tiêu chí VRank trong suốt khoảng thời gian đánh giá đã quy định. Các trình xác thực không đáp ứng các tiêu chuẩn vận hành hoặc không tham gia vào quá trình đạt đồng thuận sẽ bị vô hiệu hóa. Phần thưởng cho việc tham gia đạt đồng thuận chỉ được trao cho các Validator đang hoạt động.
+
+##### Việc duy trì tư cách tham gia và hạ cấp
+
+Các trình xác thực không đáp ứng yêu cầu đặt cược tối thiểu sẽ bị loại khỏi quá trình đạt đồng thuận và trở thành các trình xác thực không hoạt động. Các Validator không hoạt động trong khoảng thời gian quy định sẽ mất tư cách Validator và phải trải qua quá trình đánh giá Ứng viên một lần nữa để gia nhập lại. Một thành viên GC khi mất tư cách Validator cũng sẽ mất tư cách thành viên GC.
+
+##### Phản ứng trước hành vi sai trái
+
+Mạng lưới liên tục giám sát hoạt động của các Validator. Khi phát hiện hành vi sai phạm, Validator sẽ bị loại khỏi quá trình đồng thuận và chuyển sang trạng thái không hoạt động, có thể là tạm thời hoặc cho đến epoch tiếp theo, tùy thuộc vào mức độ nghiêm trọng của vi phạm. Việc áp dụng hình thức cắt giảm như một biện pháp xử phạt kinh tế phải tuân theo thỏa thuận mạng riêng biệt và quá trình rà soát chính sách.
 
 #### Maximal Extraction Value
 
@@ -530,13 +577,13 @@ By dramatically reducing the verification cost by the above methods, new validat
 
 #### Public Delegation
 
-Kaia Blockchain provides a function where validator operators can be delegated. To provide this function as a default, Kaia Blockchain will additionally develop and provide a contract providing a public delegation function in conjunction with staking contracts for validators. This will allow users to participate in governance in the future by expanding the voting power of voters by delegating tokens to other voters expressing opinions on their behalf. This structure is similar to representative democracy, a form of politics in which the people elect members of the National Assembly, and the members of the National Assembly vote when the National Assembly passes an agenda. The users, furthermore, can delegate or revoke their delegation whenever they wish in Kaia Blockchain. This will allow general holders to reflect their opinions in governance and a governance system respecting diverse opinions will be established.
+Chức năng Ủy quyền công khai cho phép những người nắm giữ KAIA đóng góp vào sự ổn định kinh tế của mạng lưới bằng cách ủy quyền KAIA cho một Validator mà không cần tự vận hành một Validator. KAIA được ủy quyền được tính vào tổng số cổ phần của Người xác thực để đáp ứng các yêu cầu về tư cách tham gia, việc lựa chọn thành viên tham gia cơ chế đồng thuận và tính toán phần thưởng staking. Việc ủy quyền cho một Validator và việc tham gia vào cơ chế quản trị là hai vấn đề riêng biệt. Số cổ phần được ủy quyền cho một Người xác thực là thành viên của GC có thể góp phần vào quyền biểu quyết của thành viên GC đó theo các quy tắc quản trị. Việc ủy quyền cho một Người xác thực không phải là thành viên của Hội đồng Quản trị (GC) bản thân nó không tạo ra quyền biểu quyết trong cơ chế quản trị. Phương thức ủy quyền công khai hoạt động kết hợp với các hợp đồng staking. Người dùng có thể ủy quyền hoặc thu hồi ủy quyền của mình theo các thủ tục được quy định bởi giao thức và các hợp đồng có liên quan.
 
 ## Roadmap
 
 Kaia Blockchain is an integrated mainnet platform that started with the integration of the Finschia Foundation and the Klaytn Foundation. Its core goal is to provide an infrastructure for the adoption of Web3. To achieve this goal, Kaia Blockchain seeks to facilitate the development of blockchain-based projects through builder-centric support. Through this, new potentials of Web3 technology will be explored. Kaia Blockchain provides developers with essential toolkits, SDKs, and IDEs to help them easily implement innovative and competitive solutions at all stages of project development.
 
-In addition, strategies such as messenger integration through cooperation with Kakao and LINE will help Web2 users easily transfer to Web3. This approach will accelerate the adoption of Web3 technology and allow more users to experience the benefits of blockchain technology. Kaia Blockchain will foster the growth of a strong developer community and explore new possibilities in blockchain technology by enabling access to various infrastructure assets and KAIA funds while also supporting decentralized governance and permissionless participation.
+In addition, strategies such as messenger integration through cooperation with Kakao and LINE will help Web2 users easily transfer to Web3. This approach will accelerate the adoption of Web3 technology and allow more users to experience the benefits of blockchain technology. Kaia Blockchain cung cấp quyền truy cập vào các tài sản cơ sở hạ tầng và các quỹ KAIA, đồng thời hỗ trợ sự tham gia của các Validator không cần xin phép và cơ chế quản trị GC có trách nhiệm giải trình. Điều này giúp mở rộng sự tham gia vào hoạt động mạng lưới và các đóng góp cho hệ sinh thái, từ đó hỗ trợ sự phát triển của cộng đồng nhà phát triển và mở ra những tiềm năng mới cho công nghệ blockchain.
 
 The roadmap of the integrated mainnet focuses on supporting developers and driving Web3 adoption at the same time. This will enable Kaia Blockchain to help both developers and general users build successful projects, adopt blockchain technology more broadly, and establish a solid foundation to explore the new possibilities of the Web3 world.
 
