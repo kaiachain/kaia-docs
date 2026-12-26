@@ -117,6 +117,10 @@ const config = {
             require.resolve('./src/css/custom.css'),
           ]
         },
+        sitemap: {
+          // Superseded white paper versions stay reachable from the version dropdown but out of the sitemap
+          ignorePatterns: ['**/kaiatech/kaia-white-paper/v*/**'],
+        },
       }),
     ],
   ],

@@ -1,4 +1,12 @@
-# Kaia Blockchain White Paper v1.3
+# Kaia Blockchain White Paper v1.4
+
+```mdx-code-block
+import WhitePaperVersions from '@site/src/components/WhitePaperVersions';
+
+<WhitePaperVersions current="v1.4" />
+```
+
+_Version 1.4, effective 21 December 2026. Approved by Resolution of Councillors of KAIA DLT Foundation dated 21 December 2026._
 
 ## Important Notice
 
@@ -65,7 +73,7 @@ Kaia Blockchain aims to create Asia's #1 blockchain through the integration of t
 1. **Top-Level Transaction Finality**: Provides higher TPS and decentralization while maintaining the 1-second transaction finality.
 2. **Ethereum Compatibility:** EVM-based dApps can be onboarded without any modifications with the provision of 100% Ethereum compatibility.
 3. **Convenient Account Model:** The account model of Kaia Blockchain enables the assigning of various keys to accounts, which strengthens account security and improves user experience.
-4. **Permissionless and Decentralized Structure**: Kaia Blockchain is converting into a permissionless validator structure while also increasing the network’s decentralization.
+4. **Permissionless and Decentralized Structure**: Kaia Blockchain allows anyone who meets the defined staking and operational requirements to participate as a Validator. It distinguishes the network operation role of Validators from the decision-making role of the Governance Council (GC), supporting open participation and accountable governance.
 
 ## Token Economy
 
@@ -75,7 +83,7 @@ Public blockchain platforms are maintained through a token model, which greatly 
 
 In blockchains, governance structures drive change. Blockchain platforms must change to keep pace with external developments as available technologies continue to expand and market needs change. Unlike general products developed and maintained by a single company or a central governing body, a public blockchain is not suitable for a single entity to make and implement unilateral decisions. For example, even if the main developers decide on a software update, the miners may not apply it. Therefore, a governance process is needed to collect the opinions of all participants in the ecosystem and make decisions based on the collected opinions in order for the blockchain network to implement timely changes. A stable governance structure must exist for the blockchain to adjust appropriately in response to external changes.
 
-This chapter explains the token model and governance system of Kaia Blockchain. Kaia Blockchain aims to help builders quickly implement, scale, and achieve successful results based on its large user base, vast on-chain assets, and technology. This document will go over the design principles used to create the current features of Kaia Blockchain and how these features may change. The information provided in this document will be verified through relevant data, and part of this content may be subject to change after sufficient verification and review.
+This chapter explains the token model and governance system of Kaia Blockchain. Kaia Blockchain aims to help builders quickly implement, scale, and achieve successful results based on its large user base, vast on-chain assets, and technology. This document will go over the design principles used to create the current features of Kaia Blockchain, how these features may change and also serves as the Tokenomics Paper. The information provided in this document will be verified through relevant data, and part of this content may be subject to change after sufficient verification and review.
 
 ### Design Principles
 
@@ -84,7 +92,7 @@ Designing the token economy and governance structure of a blockchain platform is
 The core design principles of the token design of Kaia Blockchain are:
 
 - **Rewarding Ecosystem Contributors:** For a blockchain platform to be sustainable and provide great value to users, simply maintaining the network is not enough; the growth of the platform ecosystem is also very important. Therefore, Kaia Blockchain will identify the entities contributing to this growth and provide rewards and support commensurate with the contribution of each participant. This will result in not only contributors to block creation and verification but also service providers who have contributed to the growth of the platform ecosystem receiving reasonable compensation in proportion to their contribution, acting as an attractive incentive for potential external contributors.
-- **Contribution Rewards:** A concrete implementation of this principle. Through a contribution-based distribution mechanism, network participants including validators and community members who actively contribute to the defined contribution metrics receive rewards commensurate with their level of contribution, while unearned rewards are burned reducing effective net issuance.
+- **Contribution Rewards:** A concrete implementation of this principle. Under the Contribution Rewards framework, eligible participants receive rewards in proportion to their performance against defined contribution metrics. Unearned rewards are burned, reducing effective net issuance.
 - **Elastic Token Economy:** The token economy has numerous active participants with different interests and is greatly affected by various internal and external changes. Therefore, the token economy will be flexible to external variables based on consistent core principles rather than maintaining a single model. Based on these core principles, the token economy of Kaia Blockchain can respond quickly and flexibly to external changes. At the same time, it can support the ecosystem participants to operate stably and align the direction to promote overall growth.
 - **Sustainable Growth:** Blockchain platforms must maintain continuous growth. In other words, it must retain the existing and new participants within the ecosystem based on a reasonable incentive model and a system that can flexibly respond to the needs and impacts of rapidly changing markets within and outside the ecosystem. In return, Kaia Blockchain will be able to achieve balanced and stable growth based solely on the contributions of ecosystem participants without any artificial value expansion.
 - **Simplicity:** Kaia Blockchain will be explainable simply and clearly. This will allow for quick optimizations and fixes in the future. Its simplicity will allow everyone involved to easily understand the functionality.
@@ -119,7 +127,7 @@ Kaia Blockchain provides incentives through the issuance of new KAIA and transac
 
 On the Kaia Blockchain mainnet, a certain amount of KAIA is issued whenever a new block is created. Each time a new block is created, a certain amount of KAIA will be newly issued, and the target initial annual inflation rate (amount of KAIA newly issued per year / total KAIA token in the market) of Kaia Blockchain will be set at 5.2%[^1]. The number of newly issued KAIA per block at this point is not permanently set; it can be changed through governance voting. By default, the inflation rate of KAIA reflects the economic growth rate of Kaia Blockchain. Although the goal is a lower value, the exact value will be determined through the governance. In the mid to long term, the inflation rate and new issuance quantity per block can be automatically calculated and applied based on the inflation algorithm inherent in the chain.
 
-It should be noted that while the gross inflation rate and per-block issuance quantity remain unchanged, the effective net inflation may be lower than the nominal rate. This is because unearned contribution rewards allocations are burned according to the governance-approved contribution rewards mechanism, reducing the actual volume of newly issued KAIA entering circulation. In other words, additional deflation pressure through unearned contribution rewards is introduced on top of the existing burn structure. The extent of this reduction depends on the aggregate contribution levels of active validators in any given period. For further details, see the Contribution-Based Burning section under the 4-Layer Burn Model.
+It should be noted that while the gross inflation rate and per-block issuance quantity remain unchanged, the effective net inflation may be lower than the nominal rate. This is because unearned contribution rewards allocations are burned according to the governance-approved contribution rewards mechanism, reducing the actual volume of newly issued KAIA entering circulation. In other words, additional deflation pressure through unearned contribution rewards is introduced on top of the existing burn structure. The extent of this reduction depends on the contribution levels achieved by eligible contribution reward recipients in each period. For further details, see the Contribution-Based Burning section under the 4-Layer Burn Model.
 
 ##### Transaction Fee
 
@@ -139,7 +147,7 @@ The transaction fees for Kaia Blockchain are currently determined by applying a 
 
 ##### Block Reward Distribution
 
-The block reward for each block is determined by the sum of the KAIA issued at the time of block creation and the transaction fee. This is distributed as follows. However, the specific ratio and category of the block reward distribution may be changed by governance.
+The block reward for each block consists of the KAIA newly issued at the time of block creation and the transaction fees. The newly issued KAIA is distributed as follows; transaction fees are distributed separately as described in [Reward Distribution Mechanism](#reward-distribution-mechanism). However, the specific ratio and category of the block reward distribution may be changed by governance.
 
 - Validators and Community: 50%
     - Of the 50%, 20% is contribution rewards
@@ -151,7 +159,7 @@ The block reward for each block is determined by the sum of the KAIA issued at t
 
 ##### Burning
 
-The method for maintaining or enhancing the KAIA value is an essential element of any incentive structure based on KAIA. In Kaia Blockchain’s ecosystem growth stage, the additional issuance of the KAIA motivates the ecosystem members to participate. However, a method to control the circulation volume is necessary for it to operate as a long-term sustainable incentive. Kaia Blockchain 4-Layer Burn Model prevents excessive inflation. The 4-Layer Burn Model is an extensive concept that includes not only the inherent burning function of Kaia Blockchain but also the burning concept that can occur through validator contribution mechanisms and relationships with ecosystem projects. This extensive burn model will effectively regulate circulation volume and provide stable value incentives to the network participants when the Kaia Blockchain ecosystem reaches maturity. The description of each Layer is as follows.
+The method for maintaining or enhancing the KAIA value is an essential element of any incentive structure based on KAIA. In Kaia Blockchain’s ecosystem growth stage, the additional issuance of the KAIA motivates the ecosystem members to participate. However, a method to control the circulation volume is necessary for it to operate as a long-term sustainable incentive. Kaia Blockchain 4-Layer Burn Model prevents excessive inflation. The 4-Layer Burn Model is an extensive concept that includes not only the inherent burning function of Kaia Blockchain but also the burning concept that can occur through contribution reward mechanisms and relationships with ecosystem projects. This extensive burn model will effectively regulate circulation volume and provide stable value incentives to the network participants when the Kaia Blockchain ecosystem reaches maturity. The description of each Layer is as follows.
 
 1. Transaction-Based Burning
 
@@ -167,25 +175,25 @@ Business-based burning is not an inherent function of Kaia Blockchain. Rather it
 
 4. Contribution-Based Burning
 
-Under the contribution rewards mechanism, a portion of the validator reward allocation is distributed only to validators who meet defined on-chain contribution thresholds. When validators do not fully meet these thresholds, the unearned portion of the contribution rewards allocation is not distributed but is burned. This creates a direct link between network participation and token supply. Burn amounts are determined deterministically from on-chain contribution data and are executed periodically by the Foundation under the governance-approved Contribution Rewards framework, without requiring a separate governance vote for each burn.
+Under the contribution rewards mechanism, rewards are distributed to eligible recipients who meet defined on-chain contribution criteria. Allocations that remain unearned because these criteria are not met are burned, linking token supply to actual contributions to ecosystem growth. Burn amounts are calculated from on-chain contribution data, and burns are executed periodically by the Foundation under the Contribution Rewards framework, without requiring a separate governance vote for each burn.
 
-### Validator Incentives
+### Network Operation and Ecosystem Contribution Incentives
 
-Validators are operators in Kaia Blockchain who are responsible for block creation and verification based on the consensus algorithm. Validators are required to stake at least 5 million KAIA on the nodes they operate. In addition, validators participate in the on-chain vote of Kaia Blockchain and have the qualifications of GC (Governance Council), which makes key decisions in the ecosystem. In the future, the concepts of validator participating in block creation and GC participating in decision-making will be separated, so that anyone meeting certain conditions could participate in block creation and verification even if they are not a GC. Research and development of building this permissionless network is in progress.
+Active Validators participate in consensus and perform block creation and verification on Kaia Blockchain. Participants who meet the defined staking and operational requirements may become Validators without holding GC membership.
 
-Two types of incentives are provided to encourage governance council validators to contribute to network security and growth: contribution rewards and staking rewards.
+Kaia Blockchain provides staking rewards and contribution rewards to support stable network operation and ecosystem growth. These rewards are distributed according to their respective purposes and eligibility criteria.
 
-- Contribution rewards incentivize validators to actively contribute to network growth beyond block creation and verification. 10% (20% of the 50% Validator and Community Rewards) of the total annual inflation issued is allocated to the contribution rewards pool and is distributed in proportion to each validator's measurable on-chain contributions. Any portion of the allocation that remains unearned, because validators do not meet the defined contribution thresholds, is burned, thereby reducing the effective inflation rate. This ensures that token issuance is tied to realized network growth rather than unconditional distribution. The contribution metrics and operational parameters are defined and disclosed by the Foundation under the governance-approved Contribution Rewards framework and may be adjusted.
-- Staking rewards are for staking KAIAs and contributing to the network stability and economic stability of Kaia Blockchain. The size of the reward is determined in proportion to the amount staked by a specific validator to the total amount of KAIA staked by all validators. 40% of the total inflation will be allocated as staking rewards. The size of the rewards in a specific block may vary depending on the number of the total KAIA staked by the validators active at a specific time.
+- Contribution rewards compensate measurable contributions to ecosystem growth and account for 10% of total new issuance. Eligibility and distribution criteria are defined by the Contribution Rewards framework. Allocations that remain unearned because the contribution criteria are not met are burned. The Foundation defines and publishes contribution metrics and operational parameters under this framework, and these may be adjusted.
+- Staking rewards are distributed to active Validators participating in consensus and account for 40% of total new issuance. Each Validator’s reward is proportional to its stake relative to the total stake of active Validators. Inactive Validators do not receive staking rewards.
 
-#### Kaia Blockchain Validator Reward Mechanism
+#### Reward Distribution Mechanism
 
-Every block will have a committee made up of randomly selected validators. Each committee will have one member to act as a proposer, and all other committee members will act as verifiers.
+Active Validators participating in consensus perform block creation and verification. The block proposer creates and proposes a block, while the other Validators participating in consensus verify it.
 
 **Contribution rewards distribution:**
-10% of the total annual inflation issued (equivalent to 20% of the 50% Validator and Community Rewards allocation) is allocated to contribution rewards and distributed based on validators’ measurable on-chain contributions. The contribution rewards earned by each validator are calculated and distributed according to contribution metrics assessed at regular intervals.
+10% of total new issuance is allocated to contribution rewards and distributed according to eligible recipients’ measurable on-chain contributions. Rewards are calculated through periodic contribution assessments.
 
-If a validator fails to sufficiently contribute to the evaluated contribution metrics, the validator will not receive contribution rewards for that period, and the portion of KAIA tokens corresponding to the unmet contribution threshold will be burned. The detailed parameters governing contribution rewards distribution, including contribution thresholds, assessment intervals, and eligible protocols, will be publicly disclosed and may be periodically adjusted.
+Allocations that remain unearned because the defined criteria are not met are burned. Detailed parameters, including contribution criteria, assessment intervals, and eligible protocols, are published and may be adjusted under the Contribution Rewards framework.
 
 **Transaction fee distribution:**
 
@@ -194,13 +202,13 @@ Regarding transaction fees, if the total transaction fees generated in a block a
 The rule itself has not changed. However, with the introduction of Contribution Rewards, the proposer reward becomes zero. As a result, half of the transaction fees are always burned, and the other half is always paid to the block proposer.
 
 **Staking rewards distribution:**
-Staking rewards equivalent to 40% (80% of the 50% Validator and Community Rewards) of the total annual inflation issued are shared among the validators in proportion to their staking amount. As long as the Kaia Blockchain validators meet the minimum 5 million KAIA staking requirement, they are free to stake or unstake their KAIA. A one-week delay is required to withdraw the staked KAIA to prevent any immediate withdrawals by malicious members.
+40% of total new issuance is allocated to staking rewards and distributed in proportion to the stakes of active Validators participating in consensus. Validators must maintain the minimum staking requirement; failure to do so results in the loss of Active Validator status. To prevent immediate withdrawals by malicious members, withdrawal of staked KAIA is subject to a one-week waiting period.
 
 ### Kaia Blockchain Fund
 
 #### Background
 
-The financial resources of the Kaia Blockchain ecosystem are reorganized and operated into the Kaia Ecosystem Fund (KEF) and Kaia Infrastructure Fund (KIF). Both KEF and KIF will be used to establish stable integrated governance and an active ecosystem and will be transparently executed according to the agreed-upon ratio. The usage plan of the ecosystem resources will be shared with the community in advance. Especially for KEF, individual expenditures will be executed with GC approval. This will allow all ecosystem participants to be proactively aware of the impact of the ecosystem resource execution.
+The financial resources of the Kaia Blockchain ecosystem are reorganized and operated into the Kaia Ecosystem Fund (KEF) and Kaia Infrastructure Fund (KIF). Both KEF and KIF will be used to establish stable integrated governance and an active ecosystem and will be transparently executed according to the agreed-upon ratio. Especially for KEF, individual expenditures will be executed with GC approval. This will allow all ecosystem participants to be proactively aware of the impact of the ecosystem resource execution.
 
 #### Kaia Ecosystem Fund
 
@@ -217,15 +225,14 @@ The uses of KEF are categorized as follows:
 3. Ecosystem Services and Infrastructure Development: This involves the development of services with clear utilities, support for marketing, and securing essential infrastructure for the ecosystem.
 4. KEF Indirect Investment: This involves medium to long-term investments carried out indirectly through delegation to professional crypto Venture Capitals. A portion of the profits generated from the recovery of investment amounts is either burned or returned to the Kaia Blockchain ecosystem.
 5. Governance Committee Budget: This budget is allocated for the operation of committees in specific sectors such as Gaming, DeFi, and Community. The committees aim to grow the Kaia Blockchain ecosystem in their respective sectors through expertise in investing, marketing, grants, and providing liquidity.
-6. Other ecosystem and community-building activities
+6. Other ecosystem and community-building activities, including those described in [Kaia Infrastructure Fund](#kaia-infrastructure-fund), may be funded through KEF if the Governance Council (GC) approves the use of KEF for the specific activity in advance by vote.
 
 ##### Execution Method
 
 KEF operates under a system where the Governance Council (GC) reviews and approves the use of its funds. The budget executed through the foundation is managed through the following process:
 
-1. Each quarter, necessary budgets by category of expenditure are reported to and approved by the GC.
-2. Within the approved budget limits, specific expenditures are also approved individually by the GC.
-3. Details of the expenditures are transparently disclosed after their use.
+1. KEF resources may be used only for purposes covered by a specific proposal approved in advance by a vote of the GC.
+2. Details of the expenditures are transparently disclosed after their use.
 
 Even if not through the foundation, new proposals for the use of KEF can be made via the GC, and these specific proposals will also require individual approval by the GC. Plans are in place to develop and enhance a structure that allows more ecosystem participants to efficiently propose and participate in the use of KEF. Additionally, for some categories requiring more specialized and rapid decision-making, separate governance committees may operate.
 
@@ -235,7 +242,7 @@ Even if not through the foundation, new proposals for the use of KEF can be made
 
 Kaia Infrastructure Fund (KIF) is a financial resource used for purposes such as R&D, ecosystem acceleration, and foundation operation. For this purpose, 25% of the total KAIA issued when creating a block will be distributed to KIF.
 
-KIF is executed by the foundation through an internal control system after a prior announcement of the budget plan for each detailed category with all execution details being transparently disclosed.
+KIF is executed by the foundation through an internal control system, with all execution details being transparently disclosed.
 
 ##### Usage
 
@@ -247,11 +254,10 @@ The uses of KIF are categorized as follows:
 
 ##### Execution Method
 
-The foundation directly establishes a budget plan and executes the funds accordingly for KIF. To ensure transparent execution, the foundation discloses the budget plans and execution details in advance and afterward.
+The foundation directly establishes a budget plan and executes the funds accordingly for KIF. To ensure transparency, the foundation discloses the details of actual expenditures after execution.
 
 1. Establishment of the budget and fund execution plan by the foundation
-2. Disclosure of the budget plans by detailed category
-3. Disclosure of the execution details after executing the funds through an internal control system by the foundation
+2. Disclosure of the execution details after executing the funds through an internal control system by the foundation
 
 ### KAIA Issuance/Distribution Plan
 
@@ -261,7 +267,7 @@ As the Klaytn and Finschia ecosystems merge, KLAY and FNSA, which were the base 
 
 ##### KLAY Issuance and Burning Volume
 
-On June 24, 2019, a total of 10 billion KLAY were issued on the genesis block at the launch of the mainnet of the Klaytn Blockchain. After the launch of the mainnet, a 3% annual inflation rate was applied based on the genesis issuance volume, newly issuing 9.6 KLAY in each block starting from block 1. Based on the decision of in October 2022, 6.4 KLAY have been issued for each block starting from November 13, 2022 (#106444801). As for the KLAY burn volume, a portion of the genesis reserve was burned based on of April 16, 2023, and a portion of circulating supply was burned based on the transaction fee burning and buyback burning. As a result, the estimated total supply is 5,971M KLAY at the time of integration, as of June 27, 2024.
+On June 24, 2019, a total of 10 billion KLAY were issued on the genesis block at the launch of the mainnet of the Klaytn Blockchain. After the launch of the mainnet, a 3% annual inflation rate was applied based on the genesis issuance volume, newly issuing 9.6 KLAY in each block starting from block 1. Based on the decision of [KGP-3](https://govforum.klaytn.foundation/t/kgp-3-reduction-of-klaytn-block-reward/117) in October 2022, 6.4 KLAY have been issued for each block starting from November 13, 2022 (#106444801). As for the KLAY burn volume, a portion of the genesis reserve was burned based on [KGP-6](https://govforum.klaytn.foundation/t/kgp-6-proposal-to-establish-a-sustainable-and-verifiable-klay-token-economy/157) of April 16, 2023, and a portion of circulating supply was burned based on the transaction fee burning and buyback burning. As a result, the estimated total supply is 5,971M KLAY at the time of integration, as of June 27, 2024.
 
 ##### KLAY Private Sale
 
@@ -359,7 +365,15 @@ All block validators produce the result of the rebalance event called memo in th
 
 ### Governance Core Components
 
-Kaia Governance operates based on three main components: Kaia Community, Kaia Council, and Kaia DLT Foundation. Kaia Community encompasses all KAIA holders, who have the right to express their opinions on Kaia Mainnet operations via the governance forum and social channel. Kaia Council represents the community and directly participates in the governance decisions of the project based on the coins it holds and voting rights delegated from the community. Lastly, Kaia DLT Foundation utilizes its expertise in blockchain and Web3 technology to provide evidence, based on professional knowledge and data that could assist Kaia Council in making decisions and implementing the decisions made through governance. Kaia Governance ensures effective decision-making and execution with this systematic structure and pursues transparent and fair community operation.
+Kaia governance operates through three core components: the Kaia Community, the Governance Council (GC), and the Kaia DLT Foundation. The Kaia Community includes all KAIA holders, who may express their views on network operation and development through the governance forum and social channels. KAIA holders may participate indirectly in governance by delegating their stake to GC members. The GC represents the community in decisions on major matters and contributes to ecosystem growth. A GC member’s voting power is calculated from its own stake and delegated stake in accordance with governance rules. The Kaia DLT Foundation provides expertise and data to support governance decisions and implements decisions made through governance.
+
+#### Validators and Governance Council
+
+Kaia Blockchain distinguishes the network operating role of Validators from the governance role of the Governance Council (GC). Participants who meet the defined staking and operational requirements may become Validators without holding GC membership. Validator status alone does not confer governance voting rights.
+
+Active Validators are Validators selected to participate in consensus. They must maintain a minimum stake of 5 million KAIA and meet the network’s operational performance requirements assessed through VRank. Where the number of eligible Validators exceeds the available consensus participation slots, Active Validators are selected based on total staked KAIA. Active Validators create and verify blocks and maintain the network’s security and stability. Inactive Validators do not participate in consensus. The Validator operating states and transition rules are described in [High-Performance Permissionless Operation](#high-performance-permissionless-operation).
+
+The GC represents the community in decisions on major matters and contributes to ecosystem growth. GC members assume Validator operating responsibilities and fulfill separate eligibility and registration requirements for governance participation. GC membership therefore combines network operating responsibilities with governance authority.
 
 ### Governance System
 
@@ -375,7 +389,17 @@ Kaia builds the Kaia Governance system based on the belief that Web3 innovation 
 
 ### Governance Direction
 
-Kaia Governance adopts a strategy of adjusting the pace of the governance process, considering changes in the cryptocurrency market and the development stage of the Kaia ecosystem. The discussion and processing speed of the agenda are determined through a consensus between the foundation, council, and community, which reflects the rapidly changing cryptocurrency market situation and the ongoing growth process of Project Kaia. Currently, in 2024, the ecosystem of Project Kaia is still in the development stage despite the rapid progress over the past five years, and Kaia takes a governance approach with growth as its priority. By establishing a structure where the agendas can be discussed and decided quickly, the project plans to proactively respond to the changing market environments and accelerate the growth of the ecosystem.
+Kaia Governance adopts a strategy of adjusting the pace of the governance process, considering changes in the cryptocurrency market and the development stage of the Kaia ecosystem. The discussion and processing speed of the agenda are determined through a consensus between the foundation, council, and community, which reflects the rapidly changing cryptocurrency market situation and the ongoing growth process of Project Kaia. As the Kaia ecosystem continues to evolve, Kaia’s governance prioritizes sustainable ecosystem growth while adapting to changing market conditions and ecosystem needs.
+
+By establishing a structure where the agendas can be discussed and decided quickly, the project plans to proactively respond to the changing market environments and accelerate the growth of the ecosystem.
+
+### GC Membership Maintenance and Removal
+
+GC membership requires continued Validator eligibility and participation in governance. GC members must fulfill their network operating responsibilities, participate in decision-making, and maintain accurate and reliable registration information.
+
+If a GC member is demoted, its GC membership is automatically revoked. Persistent failure to participate in governance votes, material inaccuracies in GC registration information or failure to meet trust requirements, or malicious conduct that undermines the stability of the network or ecosystem may lead to a removal proposal. GC members determine whether membership is retained through a governance vote.
+
+This membership maintenance and removal framework ties governance authority to network operating responsibilities and the continued fulfillment of the GC role.
 
 ## Technology
 
@@ -389,7 +413,7 @@ Second, transparency is crucial. Decision-making at the layer 1 protocol has wid
 
 Third, sustainability is essential. Operating a blockchain over the long term presents various challenges, such as the continuous increase in block data and the economics necessary to sustain network operations. Kaia Blockchain is designed to reduce operational costs and increase profitability, ensuring its long-term viability.
 
-The forthcoming content will cover two main topics. The first is the genesis of the Kaia Blockchain, describing the technologies applied, including consensus mechanisms, smart contracts, and on-chain governance, which collectively reflect the extensive technical considerations made to achieve its goals. The second topic is the evolution of the Kaia Blockchain. It will introduce a variety of new technologies that are planned for the near future, including maintaining high performance while allowing anyone to operate a validator node in a permissionless manner, enhancing transparency in block transaction ordering to mitigate the negative effects of Maximal Extractable Value (MEV), and block archiving techniques for swift verification of historical blocks. These innovations will set the Kaia Blockchain apart, enhancing its uniqueness and attractiveness.
+The forthcoming content will cover two main topics. The first is the genesis of the Kaia Blockchain, describing the technologies applied, including consensus mechanisms, smart contracts, and on-chain governance, which collectively reflect the extensive technical considerations made to achieve its goals. The second topic covers the permissionless operating structure that opens network participation while maintaining high performance and stability, together with technologies and development directions for mitigating the negative effects of Maximal Extractable Value (MEV) and archiving block data.
 
 ### Birth of Kaia Blockchain
 
@@ -407,11 +431,13 @@ Blockchains use a “distributed ledger,” which consists of a connected networ
 
 Kaia aims to become an enterprise-support and service-oriented platform. Therefore, the finality problem must be solved, with the network allowing many nodes to participate in the network. For this purpose, Kaia uses an optimized version of Istanbul BFT, which implements PBFT with modifications to suit the characteristics of blockchain networks.
 
-Kaia Blockchain has three types of nodes: Consensus Node(CN), Proxy Nodes(PN), and Endpoint Nodes (EN). CN is managed by a validator and is responsible for block creation. These blocks are verified by all the nodes within the network.
+Kaia Blockchain has two types of nodes: Consensus Nodes (CNs) and Endpoint Nodes (ENs). CNs are operated by Validators and are responsible for block creation. These blocks are verified by nodes throughout the network.
 
 ![](/img/misc/kaia-nodes.png)
 
 Kaia Blockchain has adopted and enhanced Istanbul BFT to achieve rapid finality. Since validation and consensus occur with each block, there are no forks, and the finality of the blocks where consensus is reached is immediately guaranteed. Block proposers are selected in an unpredictable manner using a Verifiable Random Function (VRF), thereby offering high resistance to centralized Denial of Service (DoS) attacks. CN must deposit a certain amount of tokens, maintaining reasonable networking costs while enabling easy operation by any EN, thus enhancing the scalability of the blockchain network usage.
+
+In the permissionless network, Validator eligibility and actual consensus participation are distinct. Nodes that meet the defined staking and operational requirements may enter the Validator Pool, from which active Validators are selected to participate in consensus under network policy. Eligibility to participate in consensus is separate from the governance authority of GC members.
 
 ##### Multi-channel Broadcast
 
@@ -423,7 +449,7 @@ Kaia Blockchain adopts a multi-channel approach to deal with network congestion.
 
 The consensus process consists of the following three stages:
 
-1. Election: The Committee is composed of Consensus Nodes (CNs) that participate in achieving consensus. This is a similar task to the leader election in a general distributed system. The proposer is randomly selected through VRF since knowing them in advance can make them vulnerable to targeted DoS (denial of service).
+1. Selection: A block proposer is selected from the active Validators participating in consensus. A VRF-based, unpredictable selection mechanism reduces the risk of targeted attacks against a proposer identified in advance.
 2. Block Generation: Elected proposers create a block and make a proposal to the committee. The block proposal made through the P2P network is sent to the committee.
 3. Block Verification: The committee verifies and signs the block proposed by the proposer. A block is complete when more than a quorum of signatures is collected.
 
@@ -445,21 +471,26 @@ Kaia Virtual Machine provides several methods to write and run Smart Contracts o
 
 Kaia Blockchain manages a part of protocol as smart contracts, which are called system contracts. Block validators directly or indirectly interact with system contracts. System contracts facilitate transparent and easy-to-access protocol operation. There is a specification that defines a Registry contract which will contain new system contracts. It can be viewed by a REST API and thus users can continuously check and monitor system contracts.
 
+In the permissionless operating structure, contracts supporting Validator registration and eligibility management, staking, and governance participation interact with the protocol. Network operating eligibility and governance authority are managed separately under the rules applicable to each role.
+
 Since system contracts can directly impact the blockchain protocol, they need to be managed in a highly secure manner. They are internally classified as the highest level of security, and thus they are managed as a multi-sig by default. Storing of keys and signing of transactions are performed in an isolated device which is never connected to online. In addition, there are internal manuals and tools for systematic management of system contracts.
 
 These are essential system contracts:
 
-- AddressBook: a contract which manages a list of validators.
-- GovParam: a contract for on-chain governance on network parameters .
-- SimpleBlsRegistry: a BLS key storage for validators.
+- AddressBookV2: maintains Validator and Candidate information, BLS keys, and participation states.
+- GovParam: stores approved network parameter changes for application from the designated activation block.
+- Voting: supports governance proposals and voting by eligible GC members and integrates with the applicable staking tracker.
+- StakingTrackerV3: tracks staking and GC information used for governance eligibility and voting-power calculations.
+- CnStakingV4: manages Validator staking and withdrawals.
+- PublicDelegation (V2): supports public delegation, withdrawal, and redelegation in conjunction with Validator staking contracts.
 
 #### On-Chain Governance
 
 On-chain governance is an on-chain decision-making system among stakeholders. On-chain governance is implemented in a structure including smart contracts and has several advantages over off-chain governance. The entire process of governance is transparently recorded, and anyone can check the progress of governance on-chain (transparency). Since the governance process proceeds solely according to the contract logic, the voting and results cannot be tampered with maliciously (integrity). Therefore, the intentions of the participants can be reflected without any distortion in the governance process. Also, it is impossible to deny a vote because no one except the voter can vote (non-repudiation). As a result, the voters become accountable for their voting behaviors. An environment where the voting results can be enforced compulsorily or automatically can be created (enforceability). Without enforceability, the implementer may ignore the voting results, which will eventually reduce the credibility of governance.
 
-Kaia Blockchain implements an on-chain governance system satisfying the above properties. The on-chain governance of Kaia Blockchain is designed to be fair and to ensure diverse opinions are shared. Voting entities can vote on all agenda items. Voting rights are calculated in proportion to the amount of staking. However, there is a cap on voting rights to prevent minority opinions from being ignored. Users can delegate their staking amount to other voters.
+Kaia Blockchain implements an on-chain governance system that satisfies the properties described above. The system is designed to ensure fairness and allow diverse opinions to be expressed. GC members who are eligible under the governance rules may vote on all agenda items. Validator status alone does not confer governance voting rights. A GC member’s voting power is calculated from its own stake and delegated stake, subject to a cap that limits excessive concentration of authority. KAIA holders may participate indirectly in governance by delegating their stake to GC members.
 
-The voting process is transparent and open. Types of agendas include text agendas, parameter change agendas, and fund expense agendas. For some agendas, such as parameter change agendas, a transaction can be attached to the agenda. In this case, once the agenda is passed, the transaction will be automatically executed. This allows the mandatory performance of governance by automatically reflecting the changes in network parameters as well as executing funds through governance.
+The voting process is transparent and open. Types of agendas include text agendas, parameter change agendas, and fund expense agendas. For some agendas, such as parameter change agendas, a transaction can be attached to the agenda. Passing an agenda does not by itself execute the attached transaction. After the agenda passes and the applicable review by the DLT Foundation Council is completed, the secretary, as the authorised executor, submits an execution transaction and the Voting contract performs the attached transaction.
 
 Other than this, various detailed policy decisions, such as restrictions on voting rights, voting periods, and voter participation, are needed for a comprehensive and fair decision-making system. A highly reliable network will be built by establishing a governance system that harmoniously reflects the needs and expectations of various stakeholders.
 
@@ -490,23 +521,39 @@ Kaia Blockchain is configurable via several network parameters, with which they 
 
 ![](/img/misc/enforceability.png)
 
-The above figure shows how network parameters are updated via on-chain governance. A governance proposal can contain a transaction, which will be executed once the proposal passes. When proposing, the proposer attaches a transaction which invokes GovParam. When the proposal passes, the secretary sends a transaction to execute the proposal, which will internally invoke the transaction contained in the proposal. Validators check GovParam every block and apply the new network parameter value at the activation block. In this way, the network parameters can be enforced in a decentralized manner.
+The above figure shows how network parameters are updated via on-chain governance. A governance proposal can contain a transaction, which is executed after the proposal passes, as described above. When proposing, the proposer attaches a transaction which invokes GovParam. When the proposal passes, the secretary sends a transaction to execute the proposal, which will internally invoke the transaction contained in the proposal. Validators check GovParam every block and apply the new network parameter value at the activation block. In this way, the network parameters can be enforced in a decentralized manner.
 
-### Kaia Evolution
+GC members decide on changes through governance, while Validators verify and apply approved changes in accordance with the protocol. This connects governance decision-making with technical execution while keeping their respective responsibilities distinct.
 
-The Kaia Blockchain is committed to continuously adopting new technologies to achieve the three technical objectives introduced earlier. Some of these technologies are expected to be developed and implemented in the near future. Specifically, new technologies that Kaia blockchain will adopt can improve the aforementioned three goals; high performance permissionless allows anyone to become a node validator, mitigating the negative effect of MEV with transparent tx ordering, archiving old blocks in a verifiable manner, and public governance delegation can facilitate high performance, transparency, and sustainability.
+### Permissionless Operation and Network Development
 
-#### High-Performance Permissionless
+Kaia Blockchain develops its operating structure and technology to improve performance, transparency, and sustainability. Its permissionless participation model combines defined eligibility requirements with performance evaluation to maintain both open participation and network stability. Alongside this structure, Kaia pursues improvements in network efficiency through mitigation of the negative effects of MEV and verifiable block data archiving.
 
-BFT-type consensus algorithms generally have restrictions in the process of participating as a validator. This is due to the tendency of the performance of the entire network to deteriorate caused by abnormal nodes when validators participate freely. As an integrated chain, Kaia pursues a completely permissionless network and will develop into a network where anyone can participate as a block creation node while maintaining high performance. After introducing the Permissionless Network, nodes meeting certain conditions will be given the role of block creation nodes. Specifically, an automated qualification verification process will be introduced to check whether the block creation node is qualified to maintain stability. In terms of consensus participating in the creation and verification of blocks, there are “candidates” and validators. In terms of governance, there are Governance Council Members. One can register as a candidate and meet specific conditions to become a validator. Validators can receive rewards by participating in the block creation consensus process. Permissionless Network is implemented through the following factors:
+#### High-Performance Permissionless Operation
 
-● 	***Unpredictable Proposer Selection Algorithm:*** An algorithm that strengthens resistance to DoS attacks by changing the block proposer selection method difficult to predict.
+Kaia Blockchain allows anyone who meets the defined eligibility requirements to participate in network operation. To maintain the performance and stability of its IBFT-based network, Kaia evaluates node performance and manages the set of Validators that actively participate in consensus.
 
-● 	***VRank (Validator Reputation Evaluation Framework):*** A framework that evaluates the reputation of a validator.
+##### Eligibility and Operating States
 
-● 	***Autonomous Validator Slashing System:*** A system that penalizes erroneous or malicious actions of validators.
+Nodes seeking to participate register as Candidates and become Validators by meeting performance evaluation criteria and the minimum staking requirement of 5,000,000 KAIA. The staking amount includes both self-stake and Public Delegation.
 
-● 	***System Transaction and Consensus Msg:*** A reflection of the latest consensus information in the contract for each block through a “system transaction” automatically generated by the block proposer.
+- **Candidate:** A node undergoing evaluation to qualify as a Validator.
+- **Active Validator:** A node that retains Validator eligibility and actively participates in consensus.
+- **Inactive Validator:** A node that retains Validator eligibility but does not participate in consensus.
+
+##### Consensus Participation and Performance Evaluation
+
+The network limits both the size of the Validator Pool and the number of active Validators participating in consensus. If the number of Validators exceeds the active participation limit, consensus participants are selected by total stake, including Public Delegation. These limits may be adjusted under network policy.
+
+VRank evaluates node performance and consensus participation to support the management of Validator eligibility and active status. Candidates must meet the VRank criteria over the defined evaluation period. Validators that fail to meet operational standards or do not participate in consensus become inactive. Rewards for consensus participation are paid only to active Validators.
+
+##### Eligibility Maintenance and Demotion
+
+Validators that fall below the minimum staking requirement are excluded from consensus and become Inactive Validators. Validators that remain inactive for the defined period lose their Validator status and must go through the Candidate evaluation again to rejoin. A GC member that loses its Validator status also loses its GC membership.
+
+##### Response to Faulty Behavior
+
+The network continuously monitors Validator operations. When faulty behavior is detected, the Validator is excluded from consensus and becomes inactive, either temporarily or until the next epoch depending on its severity. The introduction of slashing as an economic penalty is subject to separate network agreement and policy review.
 
 #### Maximal Extraction Value
 
@@ -530,13 +577,13 @@ By dramatically reducing the verification cost by the above methods, new validat
 
 #### Public Delegation
 
-Kaia Blockchain provides a function where validator operators can be delegated. To provide this function as a default, Kaia Blockchain will additionally develop and provide a contract providing a public delegation function in conjunction with staking contracts for validators. This will allow users to participate in governance in the future by expanding the voting power of voters by delegating tokens to other voters expressing opinions on their behalf. This structure is similar to representative democracy, a form of politics in which the people elect members of the National Assembly, and the members of the National Assembly vote when the National Assembly passes an agenda. The users, furthermore, can delegate or revoke their delegation whenever they wish in Kaia Blockchain. This will allow general holders to reflect their opinions in governance and a governance system respecting diverse opinions will be established.
+Public Delegation allows KAIA holders to contribute to the network’s economic security by delegating KAIA to a Validator without operating a Validator themselves. Delegated KAIA is included in the Validator’s total stake for eligibility requirements, consensus participant selection, and staking reward calculations. Delegation to a Validator and participation in governance are distinct. Stake delegated to a Validator that holds GC membership may contribute to that GC member’s voting power under the governance rules. Delegation to a Validator without GC membership does not, by itself, create governance voting rights. Public Delegation operates in conjunction with staking contracts. Users may delegate or withdraw their delegation in accordance with the procedures defined by the protocol and the applicable contracts.
 
 ## Roadmap
 
 Kaia Blockchain is an integrated mainnet platform that started with the integration of the Finschia Foundation and the Klaytn Foundation. Its core goal is to provide an infrastructure for the adoption of Web3. To achieve this goal, Kaia Blockchain seeks to facilitate the development of blockchain-based projects through builder-centric support. Through this, new potentials of Web3 technology will be explored. Kaia Blockchain provides developers with essential toolkits, SDKs, and IDEs to help them easily implement innovative and competitive solutions at all stages of project development.
 
-In addition, strategies such as messenger integration through cooperation with Kakao and LINE will help Web2 users easily transfer to Web3. This approach will accelerate the adoption of Web3 technology and allow more users to experience the benefits of blockchain technology. Kaia Blockchain will foster the growth of a strong developer community and explore new possibilities in blockchain technology by enabling access to various infrastructure assets and KAIA funds while also supporting decentralized governance and permissionless participation.
+In addition, strategies such as messenger integration through cooperation with Kakao and LINE will help Web2 users easily transfer to Web3. This approach will accelerate the adoption of Web3 technology and allow more users to experience the benefits of blockchain technology. Kaia Blockchain provides access to infrastructure assets and KAIA funds while supporting permissionless Validator participation and accountable GC governance. This broadens participation in network operation and ecosystem contributions, supporting developer community growth and new possibilities for blockchain technology.
 
 The roadmap of the integrated mainnet focuses on supporting developers and driving Web3 adoption at the same time. This will enable Kaia Blockchain to help both developers and general users build successful projects, adopt blockchain technology more broadly, and establish a solid foundation to explore the new possibilities of the Web3 world.
 
