@@ -1,101 +1,798 @@
-# Kaia Chain DLT Framework
+# 카이아 DLT 재단 DLT 프레임워크
 
-Our Distributed Ledger Technology (DLT) framework is designed to provide an efficient and reliable digital ledger system. The framework consists of the following key features:
+- **문서 유형:** DLT 프레임워크
+- **버전:** 2.0
+- **날짜:** 2026년 12월
+- **준거법:** 2023년 ADGM DLT 기초 규정
+- **승인:** 2026년 12월 21일자 의원 결의안
+- **게시처:** [https://docs.kaia.io/kaiatech/kaia-dlt-framework/](https://docs.kaia.io/kaiatech/kaia-dlt-framework/)
 
-## Layer Structure
+**다운로드:**
 
-- 당사의 DLT 프레임워크는 합의 노드(CN)와 엔드포인트 노드(EN)라는 두 계층의 노드로 구성됩니다. CN is managed by a Validator and is responsible for block creation. These blocks are verified by all the nodes within the network.
-- 코어 셀(CC)은 합의 노드(CN)를 운영합니다. 컨센서스 노드는 블록 생성 과정에 참여하고, 엔드포인트 노드로부터 거래 요청을 수신하며, 블록을 해당 노드들로 전파합니다. 이들 사이에 위치했던 프록시 노드(PN)는 Kaia v3.0에서 폐지되었습니다.
-- Endpoint Nodes (ENs) serve as endpoints for Kaia network handling RP API requests and processing data sent to and from service chains.
+- [Kaia DLT 재단 — DLT 프레임워크 v2.0 (PDF)](pathname:///files/kaia-dlt-framework-v2.0.pdf)
+- 이전 버전: [DLT 프레임워크 v1.0 (PDF)](pathname:///files/kaia-dlt-framework-v1.0.pdf), 2026년 12월 21일부로 대체됨
 
-![](/img/learn/kaia_network_node.png)
+## 1. 목적 및 범위
 
-## Consensus algorithm
+본 DLT 프레임워크(이하 “프레임워크”)는 카이아 DLT 재단(이하 “재단”)이 2023년 ADGM DLT 재단 규정(이하 “규정”), 특히 그 부칙: 정의에 따라, 그리고 2024년 8월 16일자 DLT 재단 정관(이하 “정관”)에 의거하여 제정되었습니다.
 
-Blockchains use a “distributed ledger,” which consists of a connected network between individuals with several network participants to record and manage the transaction information. Each blockchain adopts a consensus algorithm that is most suitable for it, with the aim of efficient and smooth consensus on transaction validation and block generation among network participants.
+본 프레임워크는 백서 및 헌장과는 별개의 독립된 거버넌스 문서로, DLT 재단의 분산 원장 기술(“DLT”) 사용 및 감독을 규율합니다.
 
-- Kaia uses an optimized version of Istanbul BFT, which implements PBFT (Practical Byzantine Fault Tolerance) with modifications to suit the characteristics of blockchain networks.
+이 문서는 DLT 재단이 채택한 DLT 시스템, 해당 시스템과 관련하여 DLT 재단 및 제3자 제공업체의 역할과 책임, 시스템의 무결성을 보호하기 위해 마련된 조직적·기술적 보안 조치, 정기적인 보안 감사에 대한 절차, 그리고 프레임워크가 최신 상태를 유지하고 대중이 접근할 수 있도록 보장하는 버전 관리 및 공개 메커니즘에 대해 설명합니다.
 
-The performance of Kaia is as follows:
+본 지침은 DLT 재단 이사회가 정관 제24조 및 규정 제25조 제3항에 따라 이사들의 결의로 채택한 것이며, 본 지침 제8조에 명시된 절차에 따라 개정될 수 있습니다.
 
-- Process 4,000 transactions/sec
-- Instant transaction finality
-- Creation time of 1 second/block
+법적 근거: 규정 제7조 제1항 (d)호, 제23조, 제24조 및 제25조; 부칙: 규정의 정의(“DLT 프레임워크”의 정의); 헌장 제11조, 제22조 및 제24조. 작성 규칙: 본 기본틀에서 별도의 명시가 없는 “제[번호]조”에 대한 언급은 ‘규정’을 가리키며, ‘헌장’의 조항에 대한 언급은 “헌장 제[번호]조”로 명시적으로 표기한다. 이는 서로 다른 내용을 다루면서도 조항 번호가 중복되는 두 문서 간의 혼동을 방지하기 위함이다.
 
-## Smart Contract
+## 2. 정의
 
-- Kaia supports a distributed virtual machine for executing smart contracts, which is designed to be fast and efficient, providing the best and swiftest development environment for dApp developers and projects.
+본 기본방침에서 다음 용어들은 아래에 명시된 의미를 가집니다. 본 문서에 정의되지 않은 용어는 규정 또는 정관에서 부여된 의미를 가진다.
 
-- The current version of Kaia Virtual Machine (KVM) is a derivative of the Ethereum Virtual Machine (EVM). It supports all Opcodes of the Ethereum Virtual Machine equally while providing additional precompiled contracts unique to the Kaia Virtual Machine.
+| 용어                                   | 정의                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 헌장                                   | 2024년 8월 16일자로 제정된 카이아 DLT 재단 정관(이하 “정관”)으로, 그 조항에 따라 수시로 개정된 내용을 포함한다.                                                                                                                                                                                                                                                                              |
+| 이사회 / DLT 재단 이사회                     | 정관에 따라 구성된, 이사들로 이루어진 DLT 재단의 운영 기구. 아래에 소개된 KAIA 거버넌스 위원회와 혼동하지 마십시오.                                                                                                                                                                                                                                                                                  |
+| 의원                                   | DLT 재단 이사회의 한 구성원.                                                                                                                                                                                                                                                                                                                                                      |
+| 위임된 사항                               | 정관 부칙 2에 명시된 바와 같이, KAIA 거버넌스 위원회와 관련된 결정.                                                                                                                                                                                                                                                                                                                              |
+| DLT                                  | 2023년 ADGM DLT 기초 규정에서 정의된 분산 원장 기술.                                                                                                                                                                                                                                                                                                                                    |
+| DLT 프레임워크                            | 본 문서는 DLT 재단 이사회의 승인을 받았으며, 본 문서의 제8조에 따라 수시로 개정됩니다.                                                                                                                                                                                                                                                                                                                    |
+| 설립자                                  | Finschia DLT 재단(ADGM 등록 번호 15682) 및 Kaia Labs Limited(구 Klaytn Foundation Limited)(싱가포르 등록 번호 202019424C).                                                                                                                                                                                                     |
+| 재단                                   | 2023년 ADGM DLT 재단 규정(ADGM DLT Foundations Regulations 2023)에 따라 설립된 카이아 DLT 재단.                                                                                                                                                                                                                                                                      |
+| 사건                                   | 제6.6조에 정의된 바와 같이.                                                                                                                                                                                                                                                                                                                                       |
+| 사고 대응 계획                             | 제6.6.1조에 정의된 바와 같이.                                                                                                                                                                                                                                                                                                                     |
+| IS 컴퍼니                               | 정보 보안 회사: 규정 제7조 제1항 (d)호에 따라 DLT 재단의 DLT 및 DLT 프레임워크에 대한 보안 감사를 수행하도록 지정된 평판이 좋은 정보 보안 업체.                                                                                                                                                                                                                                          |
+| KAIA 거버넌스 위원회(GC) | KAIA 네트워크의 거버넌스 기구로, 검증자 운영 의무를 이행하고 백서에 명시된 별도의 GC 자격 및 등록 요건을 충족하는 적격 토큰 보유자들로 구성됩니다. KAIA 거버넌스 위원회 위원들은 정관 부속서 2에 따라 위임된 사안에 대해 심의하고, 안건을 제출하며, 투표할 권한을 가진다. 검증자 지위만으로는 GC 회원 자격이나 거버넌스 의결권을 부여받지 못합니다. KAIA 거버넌스 위원회의 결정은 DLT 재단 위원회의 검토 및 해당되는 경우 거부권 행사의 대상이 됩니다.                                                 |
+| KAIA 네트워크                            | DLT 재단의 퍼블릭 블록체인 플랫폼.                                                                                                                                                                                                                                                                                                                                                   |
+| KAIA 토큰                              | KAIA 네트워크의 블록체인 네이티브 유틸리티 토큰입니다. 티커: KAIA.                                                                                                                                                                                                                                                                                              |
+| KVM                                  | 카이아 가상 머신(Kaia Virtual Machine)은 KAIA 네트워크에서 스마트 계약을 실행하는 데 사용되는 이더리움 가상 머신(EVM)의 파생 실행 환경입니다.                                                                                                                                                                                                                                    |
+| 모니터링 대상 이벤트                          | 제6.5.3조에 정의된 바와 같이                                                                                                                                                                                                                                                                                                                                      |
+| 모니터링 대상 시스템                          | 제6.5.1조에 정의된 바와 같이                                                                                                                                                                                                                                                                                                                                      |
+| 노드 운영자                               | KAIA 네트워크에서 노드를 운영 및 유지 관리할 책임이 있는 개인 또는 단체. 노드 운영자의 책임은 운영 대상 노드의 유형과 본 프레임워크 하에서 해당 노드가 수행하는 역할에 따라 달라집니다. 노드를 운영한다고 해서 그 자체만으로는 검증자 지위, GC 회원 자격 또는 거버넌스 의결권이 부여되지는 않습니다.                                                                                                                                                            |
+| 등록 담당자                               | 아부다비 글로벌 마켓 등록청의 등록관.                                                                                                                                                                                                                                                                                                                                                   |
+| 규정                                   | 수시로 개정되는 「2023년 ADGM 분산원장기술(DLT) 기초 규정」.                                                                                                                                                                                                                                                                                                             |
+| 예비 사항                                | 정관 부속서 1에 명시된 DLT 재단 이사회의 권리 또는 권한.                                                                                                                                                                                                                                                                                                                                     |
+| 의원 결의안                               | DLT 재단 이사회가 정관에 명시된 의결 정족수 및 과반수 요건에 따라 내린 결정.                                                                                                                                                                                                                                                                                                                          |
+| 보안 감사                                | 규정 제23조(4)항 및 제25조(3)항, 그리고 정관 제22조에 따라, DLT 재단의 DLT 및 DLT 프레임워크가 관련 모범 사례에 부합하는지 그 무결성, 보안성 및 일관성을 평가하고 확인하기 위해 IS 회사가 수행한 감사.                                                                                                                                                                                                   |
+| 시스템 계약                               | 본 프레임워크의 3.2절에서 자세히 설명된 바와 같이, 검증자 정보 및 참여 상태 관리, 스테이킹 및 거버넌스를 포함하여 KAIA 네트워크 프로토콜의 일부를 관리하거나 지원하는 스마트 계약.                                                                                                                                                                                                                                              |
+| 토큰 보유자                               | 백서 및 헌장에 명시된 바와 같이, KAIA 토큰 보유자.                                                                                                                                                                                                                                                                                                                                        |
+| 토큰 경제학 백서                            | DLT 재단의 토큰 경제학 백서는 백서 내의 한 섹션으로 수록되어 있습니다.                                                                                                                                                                                                                                                                                                                              |
+| 검증기                                  | 백서에 명시된 스테이킹 및 운영 요건에 따라 KAIA 네트워크 운영에 참여하는 노드 운영자. ‘활성 검증자’는 검증자 자격을 유지하며 합의 과정에 참여하는 반면, ‘비활성 검증자’는 검증자 자격을 유지하지만 합의 과정에는 참여하지 않습니다. 검증자의 자격 요건 및 운영 상태는 백서 및 프로토콜에 따라 결정됩니다. 검증자(Validator)의 네트워크 운영 역할은 GC 구성원의 거버넌스 의사결정 역할과는 별개입니다. 검증자 지위만으로는 GC 회원 자격이나 거버넌스 의결권을 부여받지 못합니다. |
+| 백서                                   | 2024년 8월자 카이아 블록체인 백서(수시로 개정된 내용 포함).                                                                                                                                                                                                                                                                                                                |
 
-- Kaia supports Solidity and maintains interoperability with Ethereum development toolkits such as Remix, Hardhat, Truffle, and Foundry. A Smart Contract written with Solidity can be compiled using the existing Solidity compiler and can be run on Kaia without additional work.
+## 3. DLT 적용 범위 및 온체인 활동 흔적
 
-## Security measures
+이 섹션에서는 DLT 재단이 사용하는 분산 원장 기술, 재단을 대신하여 배포된 스마트 계약, KAIA 토큰의 기술적 매개변수, 그리고 관련 네트워크상의 통제 및 관리 체계를 설명합니다.
 
-- We introduced a VRF(Verifiable Random Function) with the selection of the committee leader for the block generation consensus algorithm. VRF is a technology that randomly selects proposer nodes that generate blocks on each round, making it impossible to predict which nodes will be selected.
+### 3.1 현재 사용 중인 분산 원장 기술
 
-- Kaia chain has a clear separation between the validator keys and rewards keys to protect them from stealing. Validator signatures need to be verified by all the committee members verifying the block creation.
+DLT 재단은 현재, 이전의 Klaytn과 Finschia 메인넷이 통합되어 탄생한, 이더리움 가상 머신(EVM)과 호환되는 퍼블릭 레이어 1 블록체인인 KAIA 네트워크에서 운영되고 있습니다. KAIA 네트워크는 정해진 스테이킹 및 운영 요건을 충족하는 운영자가 검증자로 참여할 수 있도록 개방되어 있습니다.
 
-## Interoperability
+KAIA 네트워크는 블록체인 합의에 맞게 조정된 실용적 비잔틴 결함 내성(PBFT) 원리를 통합한, 최적화된 이스탄불 비잔틴 결함 내성(IBFT) 구현 방식을 사용합니다. 주요 노드 유형으로는 검증자가 운영하며 블록 생성 및 합의 형성을 담당하는 ‘합의 노드(CN)’와 외부 요청을 처리하는 ‘엔드포인트 노드(EN)’가 있습니다. 블록 제안자는 예측 가능성을 줄이고 표적형 서비스 거부 공격에 대한 저항력을 강화하기 위해 검증 가능한 난수 생성 함수(VRF)를 통해 선정됩니다.
 
-- Kaia Blockchain is based on EVM so its compatible with Ethereum and all contracts developed in Solidity can run seamlessly with in Kaia Ecosystem.
+개방적인 참여와 운영 안정성을 모두 유지하기 위해, 네트워크는 스테이킹 요건과 VRank 기반의 성과 평가를 통해 검증자 자격 및 합의 참여를 관리합니다. 활성 검증자는 해당 네트워크 정책 및 프로토콜 규칙에 따라 선정됩니다. 재단은 검증자 참여 현황과 네트워크 상태를 지속적으로 모니터링하며, 운영상의 이상 현상이나 보안 사고 발생 시 본 프레임워크에 따라 필요한 조치를 조율합니다.
 
-- Our DLT framework is designed based on EVM-SDK(Software Development Kit) technology, and is designed to interoperate with the same EVM-SDK based chains to deploy smart contracts without any code changes.
+본 기본합의서 작성일 현재, KAIA 네트워크가 보고한 성능 특성은 다음과 같습니다. 거래 처리량은 초당 약 4,000건, 블록 생성 시간은 약 1초이며, 블록이 완성되는 즉시 거래가 확정됩니다. 스마트 계약은 솔리디티(Solidity) 프로그래밍 언어와 호환되는 개발 툴킷을 지원하는 이더리움 가상 머신(Ethereum Virtual Machine)의 파생 버전인 카이아 가상 머신(“KVM”)을 통해 실행됩니다.
 
-- It facilitates cross-platform transactions and smart contracts by enabling mutual asset movement, message exchange, and contract execution via inter.
+### 3.2 스마트 계약 레지스트리
 
-## Tokenization
+다음 표는 재단이 배포, 관리 또는 통제하는 핵심 시스템 계약과, 허가 없이 운영될 수 있도록 지원하는 관련 계약 유형을 정리한 재단의 등록부입니다.
 
-- Kaia chain supports native coins as KAIA.
+검증자별 스테이킹 및 공개 위임 계약은 계약 유형과 공유 관리 구조별로 기록됩니다. 개별 배포 내역은 관련 온체인 레지스트리 및 팩토리 기록과 공식 검증 도구를 통해 확인할 수 있습니다. 본 등록부의 수정 사항은 본 프레임워크 제8.3조에 따라야 한다.
 
-- The framework provides the ability to issue and manage tokens, which can represent a variety of assets, including but not limited to cryptocurrencies, utility tokens, or asset-backed tokens, or NFTs.
+| 계약 / 유형                                  | 네트워크     | 표준 / 사양                                               | 함수                                                                        | 탐색기 / 참조                                                                              |
+| ---------------------------------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| AddressBookV2                            | KAIA 메인넷 | [KIP-290](https://kips.kaia.io/KIPs/kip-290); KIP-286 | 유효성 검사자 및 후보자 정보, BLS 키, 참여 상태를 관리합니다.                    | [부록 A](#a1-addressbookv2)를 참조하십시오.                                    |
+| GovParam                                 | KAIA 메인넷 | [KIP-81](https://kips.kaia.io/KIPs/kip-81)            | 지정된 활성화 블록에서 애플리케이션에 대한 네트워크 매개변수 변경 사항을 저장소에 승인했습니다.     | [GovParam](https://kaiascan.io/en/address/0x362976cc2ef6751de6bf6008e3e90e1e02deca51) |
+| 투표                                       | KAIA 메인넷 | [KIP-81](https://kips.kaia.io/KIPs/kip-81)            | 자격 요건을 갖춘 GC 구성원의 거버넌스 제안 및 투표를 지원하며, 해당 스테이킹 추적기와 연동됩니다. | [투표](https://kaiascan.io/en/address/0xca4ef926634a530f12e55a0aee87f195a7b22aa3)       |
+| StakingTrackerV3                         | KAIA 메인넷 | KIP-81; [KIP-290](https://kips.kaia.io/KIPs/kip-290)  | 거버넌스 참여 자격 및 의결권 산정에 사용되는 스테이킹 및 GC 정보를 추적합니다.            | [부록 A](#a4-stakingtrackerv3)를 참조하십시오.                                 |
+| CnStakingV4                              | KAIA 메인넷 | [KIP-290](https://kips.kaia.io/KIPs/kip-290); KIP-287 | 밸리데이터의 스테이킹 및 인출을 관리합니다.                                  | [부록 A](#a5-cnstakingv4)를 참조하십시오.                                      |
+| PublicDelegation (V2) | KAIA 메인넷 | [KIP-290](https://kips.kaia.io/KIPs/kip-290); KIP-163 | 밸리데이터 스테이킹 계약과 연계하여 공개 위임, 위임 철회 및 재위임을 지원합니다.            | [부록 A](#a6-publicdelegation-v2)를 참조하십시오.                              |
 
-## Governance Protocol
+재단이 시스템 계약에 대해 갖는 관리 및 업그레이드 권한은 제6.2항에 명시된 키 관리 및 다중 서명 통제 절차의 적용을 받습니다. 검증자별 운영 권한과 프로토콜 기반 실행은 재단의 행정 권한과는 구별됩니다.
 
-- The on-chain governance of Kaia is designed to be fair and to ensure diverse opinions are shared. Voting entities can vote on all agenda items. Voting rights are calculated in proportion to the amount of staking. However, there is a cap on voting rights to prevent minority opinions from being ignored. Voters can delegate their staking amount to other voters.
+허가 없이 운영되는 것을 지원하는 새로운 계약 및 기존 계약의 대체 또는 수정은 제8.3조에 따라 본 등록부 및 부록 A에 반영되어야 한다.
 
-- The submitted proposal is on-chain data that anyone can inquire about, and the description and information of the proposal, the result of the vote and the execution history of the proposal are recorded and transparently disclosed.
+## 4. 정관과의 거버넌스 연계
 
-## Validators
+이 절에서는 DLT 재단의 DLT 시스템에 대한 거버넌스가 정관 및 규정에 어떻게 부합하는지를 설명합니다.
 
-The consensus process consists of the following three stages:
+### 4.1 조직 및 거버넌스 구조
 
-- Step 1 – Election: A committee consisting of one proposer and several nodes is selected. This is a similar task to the leader election in a generally distributed system. The proposer and the committee are randomly selected through VRF since knowing them in advance can make them vulnerable to targeted DoS (denial of service).
+정관에 명시된 바와 같이, 재단의 조직 및 거버넌스 구조는 DLT 재단 이사회, 설립자, 수탁자(지명된 경우) 및 토큰 보유자로 구성됩니다. KAIA 네트워크 내에서, 검증자(Validators)의 운영적 역할은 DLT 재단 이사회와는 별개의 독립 기관인 KAIA 거버넌스 위원회(GC)의 거버넌스 의사결정 권한과 엄격히 구분됩니다.
 
-- Step 2 - Block Generation: Elected proposers create a block and make a proposal to the committee. The block proposal made through the P2P network is sent to the committee.
+정해진 스테이킹 및 운영 기준을 충족하는 네트워크 참여자는 검증자로 참여할 수 있습니다. 반면, GC 참여는 별도로 정해진 자격 요건 및 등록 요건을 충족해야 합니다. GC 구성원들은 검증자 운영에 대한 전적인 책임을 지는 한편, 헌장 부속서 2에 명시된 위임 사안에 대해 심의하고, 안건을 제안하며, 표결에 참여합니다. 단순히 검증자 지위를 획득하거나 유지한다고 해서 GC 회원 자격이나 거버넌스 의결권이 부여되는 것은 아닙니다. 위임 사안에 대한 표결은 정관 제18조(d)항 및 규정 제27조(4)(b)(iii)항에 따라 DLT 재단 이사회의 승인을 받아야 합니다.
 
-- Step 3 - Block Verification: The committee verifies and signs the block proposed by the proposer. A block is complete when more than a quorum of signatures is collected.
+GC 참여 및 회원 자격 유지에 대해서는 백서 및 관련 거버넌스 정책이 적용됩니다. 신규 참여 시에는 필수 등록 정보는 물론, 정식 심사 및 검증 절차를 거쳐야 합니다. GC 구성원은 적극적인 거버넌스 참여와 더불어 운영상의 검증자 의무를 지속적으로 이행해야 합니다. 검증자 자격 박탈 또는 GC 회원 기준 위반이 발생할 경우, 정해진 거버넌스 절차에 따라 자동으로 등급이 하향 조정되거나 공식적으로 제명됩니다.
 
-## Token Economy
+GC의 결정은 정관 제18조 (d)항 및 정관 제11조에 명시된 거부권에 따라 DLT 재단 이사회의 검토 및 해당되는 경우 거부권 행사의 대상이 됩니다.
 
-- The framework is automatically issued by the native token, KAIA, at the creation of each block, and the amount of KAIA issuance in each block is determined by the inflation ratio to the total supply. Kaia Blockchain provides incentives through newly minted KAIA and transaction fees.
+본 프레임워크는 DLT 재단 이사회 또는 KAIA 거버넌스 이사회의 구성, 선임, 정족수 또는 의결 요건을 재명시하지 않으며, 이러한 사항은 전적으로 정관 및(토큰 보유자의 참여와 관련하여) 백서에 따라 규율됩니다.
 
-- On the mainnet of Kaia Blockchain, a certain amount of KAIA is issued whenever a new block is created. Each time a new block is created, a certain amount of KAIA will be newly issued, and the target initial annual inflation rate (amount of KAIA newly issued per year / total KAIA token in the market) of Kaia Blockchain will be set at 5.2% .
+### 4.2 DLT 프레임워크 승인 및 개정 절차
 
-- Block Reward for each block will be distributed in prespecified percentages (that can be changed subject to on-chain governance voting).
+본 프레임워크는 DLT 재단 이사회가 정관 제24조 (a)항 및 (b)항과 규정 제25조 제3항에 따라 이사회 결의안을 통해 승인하였으며, 이에 대한 모든 개정안 역시 이사회 결의안을 통해 승인받아야 합니다. 본 기본규정의 개정은 정관 부칙 1(ii)에 따라 DLT 재단 이사회의 전속 권한에 속합니다. 본 기본 합의서의 개정을 승인하기 위해 토큰 보유자의 결의는 필요하지 않으나, DLT 재단 이사회는 적절하다고 판단될 경우 KAIA 거버넌스 위원회 또는 더 광범위한 토큰 보유자 커뮤니티와 협의할 재량권을 보유합니다.
 
-  1. 검증자 및 커뮤니티: 50%
-     1. 이 50% 중 20%는 기여 보상(총 발행량의 10%)입니다.
-     2. 이 50% 중 80%는 스테이킹 보상입니다(총 발행량의 40%).
-  2. KEF (Kaia Ecosystem Fund): 25%
-  3. KIF (Kaia Infrastructure Fund): 25%
+이 프레임워크에 대한 모든 업데이트는 정관 제24조(b)항 및 규정 제25조(3)항에 따라, DLT 재단 이사회의 승인을 받기 전에 먼저 보안 감사를 통해 확인되어야 합니다.
 
-## Auditability and transparency
+DLT 재단 이사회는 본 프레임워크에 대한 공격으로 인해 해로운 결과를 초래할 수 있는 모든 결정(KAIA 거버넌스 이사회의 결정 포함)에 대해, 정관 제11조 (a)(ii)항에 따라 거부권을 행사해야 한다.
 
-- All transactions provide an immutable and verifiable history of all state changes by recording the process from submission to execution in a block and transparently disclosing the entire past block history.
+### 4.3 DLT 시스템의 변경 관리
 
-- Kaia 체인은 KaiaScan과 OKX Kaia 익스플로러를 통해 블록체인에서 발생하는 모든 거래를 확인할 수 있습니다.
+KAIA 네트워크 매개변수의 변경 사항은 GovParam 시스템 계약을 통해 적용됩니다. 네트워크 매개변수 변경이 필요한 거버넌스 제안서가 GovParam을 호출하는 트랜잭션과 함께 제출됩니다. 제안이 승인되면 권한을 부여받은 당사자가 거래를 실행하며, 검증자들은 지정된 활성화 블록부터 새로운 매개변수 값을 읽어들이고 이를 분산된 방식으로 자동으로 적용합니다.
 
-- The data recorded in each block in the past can be viewed by anyone through the query function, thereby increasing transparency and confidence in the system.
+GC 구성원들은 온체인 거버넌스 절차를 통해 네트워크 매개변수를 결정하며, 검증자들은 승인된 변경 사항을 독립적으로 검증하고 프로토콜에 적용합니다. 이 설계는 거버넌스 의사결정과 기술적 실행을 연결하는 동시에, 거버넌스 투표권자와 노드 검증자 간의 운영상 엄격한 분리를 유지합니다.
 
-- Kaia Chain provides voting platform “Square” to disclose all the expenses incurred and quarterly known transactions.
+이 메커니즘은 본 프레임워크 제1절에서 언급된 DLT 시스템에 대한 기술적 변경 관리 절차를 구성합니다. 거버넌스 제안에 대한 논의, 제출 및 투표 절차는 백서에 설명되어 있으므로 여기서는 다시 언급하지 않습니다.
 
-## Network Monitoring:
+### 4.4 프로토콜 업그레이드 및 하드포크
 
-- Kaia Blockchain adopts a multi-channel approach to deal with network congestion. By allocating separate propagation channels to transactions and blocks, the Kaia network can propagate newly created blocks in a timely manner even when the network faces severe congestion due to a large number of transactions. In turn, Kaia guarantees the dApps on the network to continue responding to end-user requests despite intermittent network traffic surges.
+KAIA 네트워크에 영향을 미치는 프로토콜 업그레이드 및 하드포크는 기술 검토, 보안 검증, 거버넌스 절차, 그리고 조정된 네트워크 활성화 등을 포함하는 체계적인 절차를 통해 관리되어야 합니다.
 
-- Kaia chain deploys the network monitoring for all the validators in the blockchain.
+일반적인 절차는 다음과 같습니다:
 
-## DLT 프레임워크 문서
+1. **제안 및 기술 검토**
 
-- [Kaia DLT 재단 — DLT 프레임워크 v1.0 (PDF)](pathname:///files/kaia-dlt-framework-v1.0.pdf)
+   프로토콜 업그레이드 및 하드포크를 포함한 기술적 변경 사항은 KAIA 네트워크의 정해진 기술 개발 절차를 통해 제안될 수 있습니다. 프로토콜 사양, 합의 규칙 또는 코어 네트워크 동작에 영향을 미치는 중대한 변경 사항은, 적절한 경우, 기술적 목적, 사양, 설계 및 잠재적 영향을 명시한 카이아 개선 제안서(KIP)를 통해 문서화되고 검토되어야 한다. 이에 따른 코드 변경 사항은 재단의 GitHub 기반 소스 코드 저장소와 풀 리퀘스트(Pull Request) 절차를 통해 제안, 검토 및 관리됩니다. 기술 검토는 코드 구현 전 또는 구현과 병행하여, 목적, 범위 및 네트워크에 미치는 영향을 바탕으로 수행됩니다.
+
+2. **거버넌스 검토 및 승인**
+
+   KAIA 네트워크의 지속 가능한 개발 및 유지 관리에 관한 결정, 인플레이션율 또는 배분율의 개정, 또는 정관에 따라 위임된 사항에 해당하는 기타 사안에 관한 제안된 변경 사항은 해당 KAIA 거버넌스 위원회의 거버넌스 절차를 통해 검토 및 표결에 부쳐져야 한다. 이러한 모든 결정은 DLT 재단 이사회의 검토 및 거부권 행사 가능성에 따라 변경될 수 있습니다.
+
+3. **개발, 테스트 및 보안 보증**
+
+   공식적인 거버넌스 승인을 거친 후, 최종 확정된 릴리스 후보(RC) 코드베이스는 재단의 관리 하에 있는 소프트웨어 개발 프로세스를 통해 구현되며, 코드 검토, 테스트 및 검증을 거칩니다. 제7조에 따라, 중대한 프로토콜 업그레이드 및 하드포크는 독립적인 정보보안(IS) 업체가 수행하는 공식적인 제3자 보안 감사의 대상이 되어야 한다.
+
+4. **출시, 일정 수립 및 활성화**
+
+   해당 기술, 거버넌스 및 보안 검토 요건이 모두 충족된 후, 관련 소프트웨어는 재단의 통제된 배포 절차를 통해 배포되어야 합니다. 하드포크를 포함하여 조정된 네트워크 활성화가 필요한 경우, 검증자들이 필요한 소프트웨어 업그레이드 및 운영 준비를 수행할 충분한 시간을 확보할 수 있도록, 지정된 활성화 블록 또는 기타 적절한 활성화 시점을 사전에 결정하고 공지해야 합니다.
+
+5. **소통 및 문서 업데이트**
+
+   중요한 프로토콜 업그레이드 및 하드포크는 재단이 지정한 공식 채널을 통해 검증자, KAIA 거버넌스 위원회 및 기타 관련 이해관계자들에게 적절히 공지되어야 합니다. 이러한 변경으로 인해 본 기본框架, 백서, 스마트 계약 등록부 또는 기타 관련 공시 내용을 수정해야 하는 경우, 제8조에 명시된 해당 수정, 공표 및 제출 절차가 적용됩니다.
+
+중대한 보안 사고나 네트워크 장애에 대응하여 긴급한 프로토콜 변경이 필요한 경우, 해당 변경 사항은 제6.6.3항에 명시된 비상 절차에 따라 처리될 수 있다.
+
+## 5. 역할과 책임
+
+이 절에서는 DLT 재단의 DLT 거버넌스에 참여하거나 이를 지원하는 각 주체의 역할과 책임을 규정하고 있습니다. 각 기관은 제6.6.2절에 자세히 설명된 바와 같이 사고 대응과 관련된 책임을 지고 있습니다.
+
+| 엔티티                                                                                  | 역할                                                                                                            | DLT 관련 업무                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DLT 재단 이사회 (이사)                                                   | DLT 재단의 운영 기구. 의원들의 결의에 따라 결정을 내린다.                                           | 초기 DLT 프레임워크 및 의원 결의에 따른 모든 개정안을 승인하며, DLT 프레임워크의 무결성을 훼손할 수 있는 결정에 대해 거부권을 행사하고, IS 회사를 임명한다(첫 번째 임명 이후).                                                                                 |
+| 설립자 (핀스키아 DLT 재단; 카이아 랩스 리미티드(구 클레이튼 재단 리미티드)) | DLT 재단의 창립자들.                                                                                 | IS 회사의 첫 번째 약속을 잡으십시오;                                                                                                                                                                                                        |
+| 검증기                                                                                  | 백서에 명시된 정의된 요건에 따라 네트워크 운영에 참여하는 노드 운영자                                                                       | 독립적인 노드 인프라와 운영 키를 관리하며, 프로토콜에 정의된 활성 상태에 따라 블록 생성 및 합의 검증에 참여하고, 네트워크 업그레이드, 하드포크 및 사고 대응에 필요한 운영 조치를 수행합니다.                                                                                                 |
+| KAIA 거버넌스 위원회(GC)                                                 | 백서에 명시된 특정 GC 등록 및 거버넌스 자격 기준을 충족하면서 검증자(Validator) 운영 책임을 맡는 적격 네트워크 참여자. | 검증자(Validator)로서의 모든 운영 의무를 이행하는 것 외에도, 제안을 제출하고, 위임된 사안에 대한 온체인 투표에 참여하며, 규정 준수된 GC 등록 정보를 유지하고, 해당 거버넌스 정책에 따라 회원 자격을 유지하기 위한 지속적인 참여 기준을 충족해야 합니다.                                      |
+| 기업 서비스 제공업체                                                                          | DLT 재단에 법인 사무 및 등록 사무소 서비스를 제공합니다.                                                            | 규정 제25조(4)항에 따라, 본 프레임워크 및 모든 개정 사항이 발효된 날로부터 14일 이내에 등록관에게 제출하는 것을 포함하여 규제 관련 서류 제출을 지원하며; 또한, 규정 제7조(1)항(d)호에 따라 요청이 있을 경우 등록관에게 보안 감사 보고서를 제출합니다. |
+| 정보 보안 기업 (IS 기업)                                                  | 정보 보안 업체를 지정하였으며, 해당 업체는 평판이 좋고 등록관청이 인정하는 업체입니다(규정 제7조 제1항 제d호).          | 매년 보안 감사를 실시하며, DLT 프레임워크가 모범 사례에 부합함을 확인하는 보고서를 발행하고, 필요한 경우 등록기관을 지지하는 보고서를 발행한다.                                                                                                                           |
+
+참고: 백서에서 DLT와 관련된 거버넌스 또는 기술적 역할이 없는 생태계 파트너로 명시된 주체는 이 표에 포함되지 않습니다. DLT 재단의 생태계 내 관계에 대한 자세한 내용은 백서를 참조하시기 바랍니다.
+
+## 6. 보안 및 기술적 조치
+
+이 절에서는 규정 제23조 제4항에 따라 DLT 재단이 자사의 DLT 및 DLT 프레임워크의 무결성과 보안을 보호하기 위해 적용하는 조직적, 기술적 및 보안적 조치에 대해 설명합니다.
+
+### 6.1 스마트 계약 보안
+
+KVM은 모든 이더리움 가상 머신(EVM) 오프코드를 지원하며, 표준 EVM 사전 컴파일된 계약과의 충돌을 방지하기 위해 0x03ff부터 시작하는 내림차순 범위에서 할당된 KAIA 네트워크 전용 사전 컴파일된 계약을 추가로 제공합니다. 시스템 계약서는 내부적으로 최고 수준의 보안 등급으로 분류됩니다.
+
+KAIA 네트워크의 합의 메커니즘은 프로토콜 수준에서 추가적인 보호 기능을 제공합니다. 블록 제안자는 ‘검증 가능한 난수 함수(Verifiable Random Function)’를 통해 예측 불가능한 방식으로 선정되므로, 표적형 서비스 거부(DoS) 공격에 대한 취약성을 줄여줍니다. 또한 IBFT 합의 방식은 각 블록마다 검증과 합의가 이루어지기 때문에, 블록에 대한 합의가 이루어지면 포킹 없이 즉시 최종성이 보장됩니다.
+
+### 6.2 키 관리 및 다중 서명 방식
+
+시스템 계약은 다중 서명 방식에 따라 관리됩니다. 서명 키는 분리 및 통제된 보관 체계를 통해 보호되며, 관리 거래의 경우 해당 다중 서명 승인 기준과 통제된 서명 절차를 준수해야 합니다.
+
+### 6.3 조직의 보안 조치
+
+재단은 다음과 같이 강력한 기술적 및 조직적 보안 통제 조치를 유지하고 있습니다.
+
+#### (a) 접근 제어 및 인증
+
+재단은 최소 권한 원칙에 따라 역할 기반 접근 제어(RBAC)를 시행합니다. 모든 주요 운영 및 관리 시스템에 필수 다단계 인증(MFA)이 적용됩니다. 사용자 세션은 강제 타임아웃 및 재인증 요건을 통해 관리되며, 직원의 퇴사 또는 역할 변경 시 즉시 접근 권한이 취소됩니다.
+
+#### (b) 업무 분리
+
+중요 시스템에 대한 권한이 한 곳에 집중되는 것을 방지하기 위해 운영 업무가 분리되어 있습니다. 프로토콜 개발 및 코드 검토 기능은 시스템 계약에 대한 관리 권한의 행사와 분리되어 있습니다. 시스템 계약에 대한 중대한 관리 조치는 제6.2항에 명시된 바와 같이 다중 서명 메커니즘을 통한 다자간 승인을 반드시 거쳐야 합니다. 그리고 부록 B – 기밀 부록으로 ADGM에 별도로 제출됨.
+
+#### (c) 피싱 및 사회공학적 공격에 대한 보호
+
+관리자 권한, 시스템 구성 변경, 자금 또는 암호화 키와 관련된 모든 요청에 대해서는 필수적인 보조 채널 인증을 포함한 검증 절차가 적용됩니다.
+
+#### (d) 사고 보고
+
+직원들은 자격 증명의 유출 의심, 서버 침입 또는 무단 활동이 의심될 경우 즉시 보고해야 합니다. 대응 절차에 따라 세션 취소, 인증 정보 재발급, 서버 격리 및 로그 포렌식 조사를 포함한 신속한 확산 방지 조치가 의무화됩니다. DLT 네트워크 및 프로토콜에 영향을 미치는 사고에 대한 구체적인 절차는 제6.6절 ‘사고 대응 및 사업 연속성’에서 별도로 다루고 있습니다.
+
+#### (e) 보안 교육 프로그램
+
+재단은 모든 직원을 대상으로 피싱 식별, 다단계 인증 절차, 보안 키 관리, 비상 상황 보고 절차 등을 다루는 보안 인식 교육을 지속적으로 실시하고 있습니다.
+
+### 6.4 기술 인프라, 개발 및 배포 통제
+
+재단은 본 프레임워크의 범위 내에서 KAIA 네트워크 및 시스템 계약의 무결성, 보안 및 안정적인 운영을 보호하기 위해 고안된 기술 인프라, 소프트웨어 개발, 배포 및 변경 관리 통제 체계를 유지하고 있습니다.
+
+KAIA 네트워크는 네트워크 정체를 완화하기 위해 다중 채널 방송 아키텍처를 채택하고 있습니다. 트랜잭션과 블록에 대해 별도의 전파 경로가 할당되므로, 트랜잭션 부하가 높은 시기에도 새로 생성된 블록이 적시에 계속 전파될 수 있습니다. 또한 재단은 네트워크와 관련 인프라 및 검증자의 운영 상태를 지속적으로 모니터링하기 위한 체계를 운영하고 있습니다.
+
+#### (a) 클라우드 인프라
+
+재단은 KAIA 네트워크 및 관련 서비스의 운영을 지원하기 위해 아마존 웹 서비스(AWS)와 구글 클라우드 플랫폼(GCP)을 활용하고 있습니다. 클라우드 인프라는 네트워크 운영, 관련 서비스 및 기술 시스템을 지원하기 위해 사용되며, 각 시스템의 목적, 보안 요구 사항 및 운영 요구 사항에 따라 적절한 클라우드 환경이 선정됩니다.
+
+프로덕션 인프라에 대한 접근은 제6.3항에 명시된 재단의 관련 접근 제어 및 보안 절차에 따라 제한되고 관리됩니다. 보안상의 이유로, 개별 클라우드 계정 정보, 서버 구성, 네트워크 아키텍처, 리전 및 기타 세부적인 인프라 구성 내용은 본 프레임워크에서 공개되지 않습니다.
+
+#### (b) 소프트웨어 개발 및 변경 관리
+
+KAIA 네트워크의 소스 코드는 관리되는 소스 코드 저장소와 풀 리퀘스트(Pull Request) 기반의 개발 프로세스를 통해 관리됩니다. 코드 변경 사항은 공식 릴리스에 반영되기 전에 해당 변경 사항의 성격과 잠재적 영향에 상응하는 검토 및 테스트를 거쳐야 합니다.
+
+재단은 소스 코드 버전 관리, 동료 코드 검토, 자동화된 빌드 및 테스트 절차, 릴리스 버전 관리, 그리고 소스 코드 및 릴리스 아티팩트에 대한 중대한 변경 사항에 대한 통제 등 개발 및 변경 통제 체계를 유지하고 있습니다.
+
+컨센서스, 프로토콜 동작 또는 기타 네트워크 핵심 기능에 영향을 미치는 중대한 변경 사항은 추가적인 기술적 검토 및 검증을 거쳐야 합니다. 적절한 경우, 중요한 프로토콜 또는 합의 사항의 변경 사항은 해당 기술 사양 또는 제안 절차를 통해 문서화하여, 의도된 동작을 해당 구현과 함께 검토할 수 있도록 한다.
+
+보안 취약점은 통제된 보고 및 시정 절차를 통해 처리됩니다. 또한 재단은 KAIA 프로토콜에 영향을 미칠 수 있는 잠재적 취약점을 파악하고 이를 해결하기 위해 책임 있는 공개(responsible disclosure) 및 버그 바운티 제도를 운영하고 있습니다.
+
+#### (c) 배포 및 운용 통제
+
+재단은 자동화된 소프트웨어 빌드, 테스트 및 릴리스 프로세스를 지원하기 위해 GitHub Actions를 CI/CD 환경으로 활용하고 있습니다. 중요한 소프트웨어 변경 사항은 해당 코드 검토, 테스트 및 검증 절차를 거친 후 출시됩니다.
+
+소프트웨어 릴리스 및 릴리스 아티팩트는 통제되고 버전 관리가 이루어지는 릴리스 절차를 통해 관리됩니다. 필요한 경우, 중요한 프로토콜 변경 사항은 프로덕션 네트워크에서 적용되기 전에 비프로덕션 환경에서 검증됩니다.
+
+릴리스가 합의 규칙이나 기타 네트워크 동작에 영향을 미치고 검증자 소프트웨어 업그레이드가 필요한 경우, 재단은 안정적인 네트워크 전환을 지원하기 위해 검증자들과 협력하여 해당 릴리스 및 업그레이드 절차를 조정합니다.
+
+AWS와 관련된 배포 작업의 경우, GitHub Actions는 OIDC(OpenID Connect) 기반의 단기 권한을 사용하여 필요한 AWS 리소스에 액세스함으로써, 장기적으로 유지되는 정적 액세스 키에 대한 의존도를 줄입니다. 도커 이미지는 재단의 공식 관리 저장소를 통해 배포되며, 주요 릴리스 버전 태그는 무단 또는 임의의 수동 변경으로 인한 위험을 줄이기 위해 자동화된 릴리스 절차를 통해 관리됩니다.
+
+제6.3(b)항에 따라, 개발 및 코드 검토 기능은 시스템 계약에 대한 실질적인 관리 권한의 행사로부터 분리되어 있습니다.
+
+#### (d) 스마트 계약 배포 및 변경 관리
+
+새로운 시스템 계약의 배포 및 기존 시스템 계약의 중대한 수정, 업그레이드, 마이그레이션 또는 교체는本番 배포 전에 해당 계약의 기능 및 위험 프로필에 적합한 기술 검토, 테스트 및 보안 평가를 거쳐야 한다.
+
+시스템 계약의 운영 환경 배포는 재단의 통제 하에 있는 배포 및 승인 절차를 통해 수행되어야 하며, 권한을 부여받은 당사자(들)의 승인이 필요합니다. 이러한 배포는 개별 개발자의 재량에 따라 단독으로 수행되어서는 안 된다.
+
+배포, 업그레이드 또는 마이그레이션 과정에서 관리자 권한의 행사가 필요한 경우, 제6.2항에 명시된 해당 키 관리 및 다중 서명 통제 조치가 적용되어야 한다. 배포 절차의 일환으로, 재단은 배포된 계약에 대해 적절한 검증을 수행해야 하며, 여기에는 해당되는 경우 계약 주소, 관련 구성 및 관리 권한이 포함됩니다.
+
+새로 배포된 시스템 계약은 제3.2조 및 부록 A에 명시된 스마트 계약 등록부에 반영되어야 하며, 제6.5조에 설명된 해당 배포 후 모니터링 조치에 포함되어야 한다.
+
+기존 시스템 계약에 대한 기능 개선, 이전 또는 교체는 실질적으로 동등한 개발, 검토, 승인 및 배포 관리 절차를 따라야 합니다.
+
+#### (e) 지속적인 모니터링 도구
+
+재단은 KAIA 네트워크 및 관련 인프라의 상태를 모니터링하고, 운영 장애나 비정상적인 상황을 감지하기 위해 지속적인 모니터링 및 경보 체계를 운영하고 있습니다.
+
+DataDog은 네트워크 및 관련 시스템 전반에 걸쳐 주요 운영 지표를 수집하고 모니터링하는 데 사용됩니다. 사전에 정의된 조건에 따라 이상 현상이 감지되면, Slack을 비롯한 지정된 알림 채널을 통해 담당 운영 담당자에게 경고가 전달됩니다.
+
+배포 후 모니터링, 경보 및 사고 탐지에 대한 구체적인 절차는 6.5절에서 별도로 설명되어 있습니다.
+
+### 6.5 모니터링, 경보 및 사고 탐지 기능 배포 후
+
+이 절에서는 DLT 재단이 본 프레임워크의 3.1절 및 3.2절에 설명된 DLT 시스템과 스마트 계약이 배포된 후 이를 지속적으로 모니터링하고, 비정상적이거나 무단 활동을 탐지하며, 탐지된 사건을 대응을 위해 상급 부서로 보고하는 절차를 설명합니다. 이러한 조치는 규정 제23조 제4항에 따라 DLT 재단이 자사의 DLT 및 DLT 프레임워크의 무결성과 보안을 보호하기 위해 시행하는 조직적, 기술적 및 보안 조치의 일부를 구성하며, 본 프레임워크 제7.3항에 따라 매년 실시되는 보안 감사에서 평가 대상이 됩니다.
+
+#### 6.5.1 모니터링 범위
+
+DLT 재단은 다음 각 호에 해당하는 사항(이하 통칭하여 “모니터링 대상 시스템”)에 대해 지속적인 모니터링이 이루어지도록 보장하여야 한다:
+
+- **시스템 계약 및 레지스트리 계약.** 제3.2절 및 부록 A에 나열된 계약 및 계약 유형의 온체인 상태와 관련 활동으로, 특히 다음을 포함합니다: (i) 재단의 행정 및 업그레이드 권한 행사; (ii) 검증자 등록 정보, 참여 상태 및 BLS 키에 대한 중대한 변경; (iii) GovParam의 매개변수 변경 및 제4.3조에 따라 정식으로 승인된 거버넌스 제안과의 연계; (iv) GC 자격 및 거버넌스 참여 권리와 관련된 중대한 변경; 그리고 (v) 스테이킹, 공개 위임 및 관련 공유 구성 요소와 관련된 보안상의 이상 현상. 이벤트를 검토하고 적절한 대응 조치를 결정할 때에는 정상적인 프로토콜에 따른 등록 및 상태 전환을 비정상적이거나 무단 활동과 구분해야 한다.
+- **다중 서명 실행 주소.** 시스템 계약 기능이 실행되는 주소에서 시작된 모든 발신 거래. (해당 주소들은 재단의 기밀 운영 기록에 보관되어 있으므로), 제6.2조에 따라 진행된 승인된 서명 절차를 통해 이루어지지 않은 모든 거래가 식별되어 상급 부서로 보고될 수 있도록 합니다. 제3.2항에 나열된 모든 계약은 모니터링 대상에 포함됩니다.
+- **네트워크 및 합의 상태.** 블록 생성 연속성 및 블록 시간, 최종성, 합의 노드 참여율 및 정족수, 엔드포인트 노드 가용성, 트랜잭션 처리량 및 멥풀 혼잡도, 그리고 6.4절에서 설명한 다중 채널 브로드캐스트 아키텍처를 통한 피어 투 피어 전파 등을 포함한 KAIA 네트워크의 운영 상태.
+- **재단이 운영하는 인프라.** 제6.4조에 명시된 바와 같이, DLT 재단이 직접 또는 재단을 대신하여 운영하는 노드, 클라우드 인프라, 서명 장치(제6.2조에 따라 오프라인 및 격리된 저장 환경과 일치하도록 모니터링하는 것이 기술적으로 가능한 범위 내에서), 저장소 및 지원 디지털 인프라.
+
+  재단이 직접 운영하거나 관리하는 주요 기술 인프라는 다음과 같은 범주로 분류됩니다:
+
+  - **소스 코드 및 리포지토리 인프라:** KAIA 네트워크 및 관련 시스템의 소스 코드와 변경 내역을 관리하는 데 사용되는 GitHub 리포지토리 및 관련 코드 관리 환경.
+  - **CI/CD 인프라:** 소프트웨어 빌드, 테스트, 릴리스 및 배포 프로세스를 자동화하는 데 사용되는 GitHub Actions 기반 CI/CD 환경.
+  - **클라우드 인프라:** 네트워크 운영 및 관련 기술 서비스를 지원하기 위해 사용되는 Amazon Web Services(AWS) 및 Google Cloud Platform(GCP) 기반의 클라우드 인프라.
+  - **네트워크 및 노드 인프라:** KAIA 네트워크의 운영을 지원하고 네트워크 상태를 모니터링하기 위해 재단이 직접 관리하는 노드 및 관련 네트워크 인프라.
+  - **아티팩트 및 컨테이너 인프라:** 릴리스 아티팩트와 Docker 이미지를 관리하고 배포하는 데 사용되는 공식 저장소 및 관련 배포 인프라.
+  - **모니터링 및 알림 인프라:** 네트워크, 노드 및 관련 시스템의 상태와 주요 운영 지표를 지속적으로 모니터링하기 위해 사용되는 DataDog 기반 모니터링 인프라와 지정된 알림 채널.
+  - **운영 지원 인프라:** 앞서 설명한 시스템의 운영, 배포 및 관리에 필요한 기타 기술적·운영적 지원 시스템.
+
+  이러한 인프라 구성 요소는 재단의 내부 자산 관리 및 접근 통제 절차에 따라 관리됩니다. 보안상의 이유로, 개별 클라우드 계정, 프로젝트 ID, 서버 호스트 이름, IP 주소, 리전, 네트워크 구성 및 기타 상세한 자산 정보와 같은 세부 사항은 본 프레임워크에서 공개되지 않습니다. 재단은 내부 관리 목적으로 상세한 인프라 현황 목록을 별도로 관리하고 있습니다.
+- **외부 위협 정보.** KVM, Solidity 툴체인, KAIA 네트워크에서 사용하는 클라이언트 소프트웨어 릴리스 및 종속성, 그리고 이와 유사한 EVM 호환 네트워크와 관련된 공개된 취약점, 익스플로잇 및 위협 정보.
+
+#### 6.5.2 모니터링 도구 및 방법
+
+모니터링 대상 시스템에 대한 모니터링은 다음의 조합을 통해 수행됩니다: (a) 제6.5.1항에 설명된 계약, 주소 및 이벤트를 관찰하도록 구성된 자동화된 온체인 모니터링 도구; (b) DLT 재단의 디지털 인프라 전반 및 제6.4조에 명시된 바와 같이 모든 검증자(Validator)에 배포된 인프라 및 애플리케이션 모니터링; 그리고 (c) 제6.5.5조에 명시된 담당자가 수행하는 정기적인 수동 검토 및 조정. 모니터링은 연중무휴 24시간 지속적으로 운영되어야 한다.
+
+재단은 인프라 모니터링 도구와 온체인 보안 모니터링 도구를 결합하여 카이아 네트워크의 기술 인프라 및 주요 온체인 활동을 지속적으로 모니터링하고 있습니다.
+
+**네트워크 및 인프라 모니터링**
+
+KAIA 네트워크의 네트워크, 노드 및 관련 인프라 상태는 주로 DataDog을 통해 지속적으로 모니터링됩니다.
+
+주요 모니터링 분야는 다음과 같습니다:
+
+- 블록 생성 및 네트워크 가용성
+- 검증자 및 노드 상태
+- 네트워크 연결 상태 및 피어 상태
+- 리소스 및 성능 지표
+- 네트워크 운영과 관련된 기타 이상 현상
+
+사전에 정의된 조건에 따라 이상 현상이 감지되면, 관련 경보가 지정된 알림 채널을 통해 담당 운영 인력에게 전달되며, 필요한 경우 해당 사고 대응 절차에 따라 상위 단계로 보고됩니다.
+
+**온체인 및 스마트 계약 모니터링**
+
+재단은 보안 목적으로 Blockaid를 활용하여 주요 시스템 계약 및 관련 온체인 활동을 모니터링합니다.
+
+Blockaid는 주요 스마트 계약 및 온체인 거래와 관련된 비정상적인 활동과 잠재적인 보안 위협을 탐지하는 데 사용됩니다. 필요한 경우, 관련 담당자가 감지된 사건을 검토하고 평가합니다.
+
+모니터링 범위는 관련 시스템의 중요도와 위험 프로필을 바탕으로 결정되며, 여기에는 관리 기능의 실행, 비정상적인 계약 상호작용 및 기타 보안과 관련된 온체인 활동 등이 포함될 수 있습니다.
+
+**경보 및 대응**
+
+모니터링 도구가 이상 현상이나 잠재적인 보안 사고를 감지하면, 관련 담당자에게 경고가 전달됩니다.
+
+운영 담당자들은 해당 사건을 검토하고, 필요한 경우 다음과 같은 조치를 취합니다:
+
+- 이벤트 및 관련 로그를 검토하고;
+- 온체인 거래 및 계약 활동 검토;
+- 잠재적인 영향과 심각성을 평가하고;
+- 해당 사안을 관련 기술 담당자나 보안 담당자에게 상신하고; 그리고
+- 필요한 경우 해당 사고 대응 절차를 개시한다.
+
+**제3자 모니터링 서비스의 이용**
+
+재단은 특정 모니터링 기능을 지원하기 위해 DataDog 및 Blockaid를 비롯한 전문적인 제3자 모니터링 및 보안 서비스를 활용하고 있습니다.
+
+이러한 서비스는 네트워크 및 시스템 상태 수집 및 분석, 온체인 활동 탐지, 경보 생성 등의 활동을 지원합니다.
+
+그러나 제3자 서비스를 이용하는 경우에도, 모니터링 결과를 검토하고, 사고 발생 여부를 판단하며, 상급 부서로 보고하고, 최종 대응 조치를 취할 책임은 재단에 있습니다.
+
+재단은 이러한 체계를 통해 인프라 수준의 운영 현황과 온체인 보안 사건을 모두 모니터링함으로써, 잠재적인 운영 장애나 보안 위협을 적시에 파악하고 대응하고 있습니다.
+
+#### 6.5.3 경보 및 심각도 분류
+
+다음의 사건(각각 “모니터링 대상 사건”이라 함) 중 어느 하나가 감지될 경우, 지체 없이 자동 알림이 생성되어야 한다: (a) 시스템 계약의 관리 기능 또는 다중 서명 기능을 호출하는 모든 거래; (b) 승인된 서명 절차와 일치하지 않는 다중 서명 실행 주소에서 발생한 모든 트랜잭션; (c) 정식으로 승인된 거버넌스 제안과 일치하지 않는 GovParam의 매개변수 변경; (d) 검증자 집합 또는 BLS 키 레지스트리에 대한 예기치 않은 변경; (e) 블록 생성 중단, 최종성 상실 또는 제3.1조에 명시된 IBFT 합의에서 요구하는 정족수 미만으로의 합의 참여율 저하; (f) 재단이 운영하는 노드 또는 인프라의 가용성 상실 또는 성능 저하; 및 (g) 모니터링 대상 시스템과 관련이 있다고 평가된 취약점 또는 악용 사례의 공개.
+
+감지된 각 모니터링 이벤트에는 감지 시 심각도 등급이 부여되어야 한다. 제6.5.5항에 언급된 내부 절차에 따라 달리 결정되지 않는 한, 모니터링 대상 사건은 다음과 같이 분류되어야 합니다: ‘중대’(실제 또는 의심되는 무단 거래, 키 유출, 시스템 계약 또는 KVM의 악용, 또는 네트워크 전반에 걸친 블록 생성 또는 최종성 상실); 높음(침해 증거 없이 합의 참여도, 노드 가용성 또는 계약 기능에 중대한 저하가 발생한 경우); 중간(조사가 필요하나 즉각적인 운영상의 영향은 없는 이상 현상); 낮음(추세 분석 및 정기 검토를 위해 기록된 정보성 사건).
+
+재단은 KAIA 네트워크, 관련 인프라 및 시스템 계약의 온체인 활동에서 발생하는 이벤트를 지속적으로 모니터링하며, 이벤트의 성격과 잠재적 영향에 따라 경보를 분류합니다.
+
+**네트워크 및 인프라 알림**
+
+네트워크 및 인프라 측면에서 재단은 블록 생성, 검증자 및 노드 상태, 피어 연결 상태, 라운드 변경, RPC 가용성, 주요 서비스의 가용성 등 핵심 운영 지표를 모니터링합니다.
+
+사전에 정의된 임계값을 초과하거나 정상적인 네트워크 운영에 영향을 미칠 수 있는 상황이 감지되면 경보가 발령됩니다. 경보는 영향 정도에 따라 분류되며, 일반적인 운영 경고부터 중대 사건에 이르기까지 다양합니다.
+
+특히, 다음 유형의 상황은 합의 과정, 블록 생성 또는 네트워크 가용성에 직접적인 영향을 미칠 수 있으므로 심각도가 높은 이벤트로 간주됩니다:
+
+- 블록 생산의 지속적인 중단 또는 중대한 저하;
+- 여러 검증자 또는 합의 노드에 영향을 미치는 비정상적인 상황;
+- 컨센서스 라운드의 비정상적인 증가;
+- 네트워크 쿼럼이나 합의 유지 능력에 영향을 미칠 수 있는 장애; 그리고
+- 주요 RPC 또는 네트워크 서비스에 영향을 미치는 광범위한 서비스 중단.
+
+**온체인 시스템 계약 알림**
+
+재단은 DLT 프레임워크의 적용 범위에 포함된 것으로 확인된 시스템 계약의 주요 이벤트와 온체인 활동을 모니터링합니다.
+
+시스템 계약 관련 이벤트는 해당 기능의 중요도와 잠재적인 보안 영향에 따라 분류됩니다. 관리 권한이나 네트워크 상태에 영향을 미칠 수 있는 기능은 더 엄격한 수준의 보안 모니터링을 받습니다.
+
+더 높은 심각도로 간주될 수 있는 사건의 예로는 다음과 같은 것들이 있습니다:
+
+- 소유자 권한 또는 관리자 권한이 관련된 이벤트;
+- 다중 서명 방식을 통한 주요 행정 업무의 수행;
+- Validator 또는 네트워크 구성의 변경 사항;
+- 거버넌스 매개변수의 변경 사항;
+- BLS 키의 등록 또는 수정;
+- 계약 소유권 또는 관리 권한의 변경;
+- 비정상적이거나 예상치 못한 시스템 계약 상호작용; 그리고
+- 네트워크 또는 재단이 관리하는 자산에 중대한 영향을 미칠 수 있는 기타 사건.
+
+반면, 정상적인 운영의 일환으로 예상되는 일상적인 사건은 더 낮은 수준으로 분류될 수 있으며, 비정상적인 상황이나 사전에 정의된 보안 기준이 확인될 경우 추가 검토나 상급 기관에의 보고가 이루어집니다.
+
+**중대도 분류**
+
+경보의 심각도는 일반적으로 해당 사건의 발생 가능성, 영향 범위, 영향을 받는 시스템의 중요도, 네트워크나 자산에 미칠 잠재적 영향 등의 요소를 바탕으로 결정됩니다.
+
+다음과 같은 일반 분류 기준이 적용됩니다:
+
+| 중대도      | 일반 기준                                                                     |
+| -------- | ------------------------------------------------------------------------- |
+| 중요       | 합의 파기, 네트워크 가용성에 미치는 중대한 영향, 또는 핵심 시스템 계약과 관련된 무단 관리 활동 등 즉각적인 대응이 필요한 상황 |
+| 높음       | 네트워크 또는 핵심 시스템 계약에 중대한 영향을 미칠 수 있으며, 신속한 검토 및 대응이 필요한 사건                  |
+| 경고 / 보통  | 아직 네트워크나 보안에 즉각적인 영향이 확인되지 않은, 정상 작동 범위를 벗어난 사건들                          |
+| 정보성 / 낮은 | 운영상 기록 및 관찰이 필요한 일상적인 상태 변화 또는 사건                                         |
+
+시스템 계약과 관련된 사건에 대해 재단은 보수적인 접근 방식을 취합니다. 즉, 관리자 권한, 네트워크 상태, 검증자 구성, 거버넌스 또는 기타 보안상 민감한 기능과 관련된 사건에는 일반적으로 더 높은 심각도 수준이 부여됩니다.
+
+**경보 검토 및 상급 부서로 이관**
+
+경보가 발생하면 관련 운영 또는 기술 담당자가 해당 사건의 원인, 영향 범위 및 심각도를 검토합니다.
+
+사건이 ‘중대’ 또는 ‘고위험’ 등급으로 분류될 경우, 해당 기술 및 보안 담당자에게 우선적으로 보고되며, 필요한 경우
+
+경보는 재단의 지속적인 모니터링 체계를 통해 담당자에게 전달되며, 대응 우선순위는 해당 사건의 심각성과 실제 영향에 따라 결정됩니다.
+
+#### 6.5.4 사고 탐지 및 에스컬레이션
+
+‘중대(Critical)’ 또는 ‘높음(High)’ 등급으로 분류된 모니터링 대상 사건, 또는 제6.5.5조에 명시된 담당자가 DLT 재단의 DLT 또는 본 프레임워크의 무결성이나 보안이 실제로 침해되었거나 침해된 것으로 의심된다고 합리적으로 판단하는 기타 모든 사건은 의심되는 사고로 간주되어야 하며, 제6.6조에 명시된 사고 대응 계획에 따라 지체 없이 상급 기관에 보고되어야 한다.-대응 절차에 따라 지체 없이 상급 부서로 보고되어야 한다.
+
+이 프레임워크에 대한 공격으로 인해 의심되는 사건이 불리한 결과를 초래할 수 있는 경우, 해당 사안은 지체 없이 DLT 재단 이사회에 상정되어야 하며, 이를 통해 이사회는 본 프레임워크 제4.2조 및 헌장 제11조에 따라 거부권 행사 여부를 검토할 수 있도록 해야 한다.
+
+#### 6.5.5 역할, 책임 및 기록
+
+재단은 모니터링 및 경보 대응과 관련하여 데브옵스 팀, 핵심 팀, DLT 재단 위원회 간의 역할과 책임을 명확히 규정하고 있습니다.
+
+**DevOps 팀**
+
+DevOps 팀은 KAIA 네트워크 및 관련 인프라의 일상적인 모니터링과 경보에 대한 1차 검토를 담당합니다.
+
+주요 업무는 다음과 같습니다:
+
+- 네트워크, 노드 및 인프라 모니터링
+- 경보에 대한 초기 검토 및 분류
+- 장애 또는 이상 현상의 범위 및 운영상 영향 평가
+- 관련 로그 및 시스템 상태 확인
+- 필요한 경우 초기 대응 및 복구 조치를 수행한다
+- 프로토콜 또는 합의 수준에서의 분석이 필요한 문제를 코어 팀에 에스컬레이션하기
+
+일반적인 인프라 또는 운영 관련 문제는 우선 DevOps 팀에서 처리합니다. 보다 심층적인 기술적 분석이 필요한 경우, 데브옵스 팀은 관련 기술 팀과 협력합니다.
+
+**핵심 팀**
+
+코어 팀은 KAIA 프로토콜, 합의 메커니즘, 시스템 계약 및 코어 클라이언트와 관련된 기술적 문제를 분석하고 이에 대응하는 역할을 담당합니다.
+
+DevOps 팀이 에스컬레이션한 알림이나 인시던트가 프로토콜, 합의 사항 또는 시스템 계약과 관련이 있는 것으로 판단되는 경우, 핵심 팀은 다음과 같은 조치를 수행합니다:
+
+- 프로토콜 및 합의 메커니즘의 분석
+- 시스템 계약 및 온체인 활동 검토
+- 핵심 클라이언트 및 관련 코드 분석
+- 기술적 영향 및 심각도 평가 지원
+- 필요한 수정 사항, 완화 조치 또는 복구 조치 검토
+- 중대한 사고가 발생할 경우, 관련 대응 팀과 협력하여 기술적 해결책을 이행한다
+
+**DLT 재단 이사회**
+
+DLT 재단 이사회는 일상적인 모니터링 활동을 직접 수행하지는 않지만, DLT 프레임워크에 따라 전반적인 감독 및 거버넌스 기능을 수행합니다.
+
+일상적인 경고나 운영 알림은 관련 운영 팀에서 관리합니다. 그러나 중대 또는 고위험 사고를 포함하여 네트워크의 안정성, 보안, 재단이 관리하는 시스템 계약 또는 재단의 규제 의무에 중대한 영향을 미칠 수 있는 사안은 이사회로 상신됩니다.
+
+필요한 경우, 이사회는 다음 사항을 포함한 사안들을 검토합니다:
+
+- 중대한 사건 및 그 영향
+- 중대한 완화 또는 복구 조치
+- 거버넌스 또는 정책 결정이 필요한 사안
+- 규제 당국이나 외부 이해관계자에게 보고해야 할 수 있는 사항
+- 사고 발생 후 필요한 시정 조치
+
+이러한 모든 기록은 필요 시 또는 요청이 있을 경우 IS 회사에 제공되어야 하며, 규정 제14조 제4항에 따라 요청이 있을 경우 등록기관에도 제공되어야 한다. DLT 재단은 사고로 이어진 경보에 대한 기록을 보관해야 합니다. 중대한 사고와 관련된 기록(관련 경보, 지정된 심각도 등급, 수행된 에스컬레이션, 취해진 시정 조치 및 관련 모니터링 구성 또는 임계값 변경 사항 포함)은 3년 이상 보관해야 한다.
+
+#### 6.5.6 검토 및 보증
+
+본 제6.5조에 명시된 모니터링, 경보 및 사고 탐지 체계(경보 적용 범위, 임계값 및 에스컬레이션 성능 포함)의 적절성과 효과성은 다음과 같이 처리되어야 한다: (a) 본 프레임워크 제7.3조에 명시된 범위 내의 일환으로 매년 실시되는 보안 감사에서 평가되어야 하며; (b) 중대 사고 발생 시, 제3.2조 등록부에 기록된 신규 스마트 계약의 배포 또는 기존 스마트 계약의 중대한 수정 시, 그리고 KAIA 네트워크 프로토콜의 중대한 변경 시마다 검토되어야 하며, (c) 필요한 경우 본 프레임워크 제8.3조에 명시된 개정 절차에 따라 갱신되어야 한다.
+
+### 6.6 사고 대응 및 사업 연속성
+
+이 절에서는 DLT 재단이 자사의 DLT, 스마트 계약 또는 본 프레임워크의 무결성, 보안 또는 가용성에 영향을 미치는 사고에 대응하는 절차와, 운영 중단 발생 시 DLT 재단이 DLT 관련 운영의 연속성을 유지하기 위한 방안을 설명합니다. 이러한 조치는 규정 제23조 제4항에서 요구하는 조직적, 기술적 및 보안 조치의 일부를 구성하며, 본 프레임워크 제7.3조에 따라 매년 실시되는 보안 감사에서 평가 대상이 됩니다.
+
+본 프레임워크에서 “사고”란 제6.5조에 명시된 모니터링 절차를 통해 탐지되었거나 그 밖의 방법으로 확인 또는 보고된 모든 사건을 의미하며, 다음을 침해했거나 침해할 것으로 합리적으로 예상되는 경우를 말합니다: (a) KAIA 네트워크, KVM 또는 제3.2조에 명시된 레지스트리에 등재된 모든 스마트 계약의 무결성, 보안 또는 가용성; (b) 제6.2조에 명시된 키 및 다중 서명 체계의 기밀성, 무결성 또는 가용성; (c) 제6.4조에 명시된 DLT 재단의 디지털 인프라; 또는 (d) 제8.1조에 따라 공개된 본 프레임워크의 정확성, 가용성 또는 무결성. 제6.5.3조에 따라 ‘중대’ 또는 ‘높음’ 등급으로 분류된 모니터링 대상 이벤트는 탐지되는 즉시 의심되는 사고로 간주되어야 한다.
+
+#### 6.6.1 사고 대응 계획
+
+DLT 재단은 다음 단계에 걸쳐 사고 대응을 규율하는 문서화된 사고 대응 계획(이하 “사고 대응 계획”)을 유지 및 지속적으로 검토하여야 한다: (a) 탐지 및 보고: 제6.5조에 명시된 모니터링 및 경보 체계와 직원, 검증자 및 서비스 제공자가 이용할 수 있는 내부 보고 채널을 통해 수행; (b) 선별 및 분류: 제6.5.3조에 명시된 심각도 분류 기준을 적용; (c) 봉쇄: 사고의 영향을 제한하기 위한 즉각적인 조치로, 해당되는 경우 제6.6.3조에 명시된 조치를 포함한다; (d) 근절 및 복구: 사고의 원인을 제거하고 영향을 받은 시스템 및 계약을 복구하는 것; (e) 복구: 제6.5항에 기술된 모니터링 기준선을 기준으로 검증하여 정상 운영을 복원하는 것; 및 (f) 사고 후 검토: 제6.6.5항에 따라 수행되는 것.
+
+재단은 KAIA 네트워크 및 관련 기술 인프라에 영향을 미칠 수 있는 운영 장애, 보안 사고 및 기타 중대한 사고에 대처하기 위해 별도의 사고 대응 계획을 마련해 두고 있습니다.
+
+해당 절차는 ‘메인넷 사고 대응 가이드’ 형태로 내부적으로 문서화되어 있으며, 여기에는 사고의 성격과 관련 이해관계자에 따라 내부 대응, 거버넌스 위원회(GC)와의 협력, 커뮤니티와의 소통, 생태계 인프라 파트너와의 협력에 관한 절차가 포함되어 있습니다.
+
+사고 대응 프로세스는 일반적으로 다음과 같은 단계로 구성됩니다:
+
+1. 탐지 — 모니터링 및 경보를 통한 사고 또는 이상 현상 탐지
+2. 공지 — 관련 내부 직원 및 대응팀에 대한 사고 통보
+3. 의사소통 — 사고의 범위와 영향에 기반하여 관련 이해관계자와의 의사소통
+4. 복구 — 근본 원인 분석 및 필요한 완화 조치, 시스템 복구 또는 네트워크 복구 조치의 이행
+5. 후속 조치 — 복구 후 네트워크 및 시스템에 대한 지속적인 모니터링
+6. 사고 보고서 — 원인, 영향, 대응 조치 및 복구 조치의 기록
+7. 사후 분석 — 대응 절차 및 결과에 대한 검토, 그리고 필요한 개선 사항 파악
+
+사고의 유형과 심각도에 따라 데브옵스 팀, 핵심 팀 및 기타 관련 기술·운영 인력이 대응에 참여합니다. ‘중대’ 또는 ‘고위험’ 등급의 사고는 해당 내부 에스컬레이션 절차에 따라 처리됩니다.
+
+**문서화 및 기밀 유지**
+
+사고 대응 계획은 재단의 내부 접근 제한 문서 관리 시스템에 보관되어 있으며, 운영 및 보안상 민감한 정보가 포함되어 있어 공개되지 않습니다.
+
+상세한 대응 절차에는 내부 에스컬레이션 체계, 배정된 역할 및 책임, 기술적 복구 절차, 의사소통 절차, 그 외 보안상 민감한 운영 정보 등이 포함될 수 있습니다. 따라서 본 DLT 프레임워크는 전반적인 사고 대응 프레임워크와 그 핵심 원칙만을 설명합니다.
+
+이러한 접근 방식을 통해 재단은 공공 DLT 프레임워크 내 사고 대응을 위한 전반적인 거버넌스 및 통제 체계를 수립하는 한편, 실제 사고 대응에 필요한 세부 운영 정보는 적절한 접근 통제 하에 기밀로 관리됩니다.
+
+#### 6.6.2 사고 대응 팀 및 에스컬레이션
+
+사고 대응 계획의 실행에 대한 책임은 사고 지휘관이 이끄는 사고 대응 팀에 있으며, 이 팀은 재단 경영진(컨트롤 타워)의 감독 하에 운영되며, 데브옵스, 핵심 엔지니어링, 생태계/사업 개발, 커뮤니케이션, 법무, 보안 부문의 지정된 대표자들과 GC/검증자 노드 운영자들로 구성됩니다.
+
+**사고 대응 팀**
+
+주요 역할과 책임은 다음과 같습니다:
+
+- **관제탑 / 재단 리더십:**
+  - 중대한 사고 발생 시 재단 전체의 대응을 총괄하며, 필요한 경우 긴급 회의를 소집한다. 또한 중대한 네트워크 또는 보안 사고와 관련하여 DLT 재단 이사회와의 의사소통 및 상급 기관 보고 절차를 조율합니다.
+- **현장 지휘관:**
+  - 중대하거나 이에 준하는 중대한 사고에 대한 전반적인 사고 대응 절차를 주도합니다. 현장 지휘관은 사고의 심각도와 영향 범위를 평가하고, 필요한 대응팀을 구성하며, 기술적 대응, 네트워크 복구 및 통신 활동을 조정합니다.
+- **DevOps 팀:**
+  - 네트워크 및 인프라 모니터링을 통해 사고에 대한 초기 탐지 및 분류를 수행합니다. 팀은 관련 로그와 시스템 상태를 검토하고, 초기 대응 조치를 수행하며, 프로토콜 또는 합의 수준의 분석이 필요한 경우 해당 사안을 핵심 팀과 사고 지휘관에게 상신합니다.
+  - DevOps 팀은 또한 네트워크 및 노드 운영과 관련된 복구 작업을 수행합니다. 필요한 경우, 검증자 및 GC 노드 운영자와 협력하여 노드 재시작, 재동기화, 구성 변경, 바이너리 롤백 또는 기타 네트워크 복구 조치를 수행합니다.
+- **핵심 팀 / 원인 분석 및 해결:**
+  - KAIA 프로토콜, 합의 메커니즘, 코어 클라이언트 및 시스템 계약과 관련된 기술적 원인을 분석합니다. 필요한 경우, 팀은 핫픽스, 클라이언트 업데이트 또는 기타 기술적 완화 조치를 마련하고, 해당 인시던트의 해결을 지원합니다.
+- **비즈 팀:**
+  - 사고가 거래소, 기관, 주요 DApp 또는 기타 비즈니스/생태계 파트너에 영향을 미치는 경우, 비즈니스 팀은 관련 파트너들에게 사고 현황, 영향 범위 및 복구 진행 상황을 전달하고 필요한 조치를 조율합니다.
+- **생태계 개발 팀:**
+  - 사고가 RPC 제공업체, 익스플로러, 지갑 또는 기타 생태계 인프라 파트너에 영향을 미치는 경우, 에코 팀은 관련 인프라 파트너와 소통하고, 네트워크 현황 및 필요한 기술적 조치에 대한 정보를 제공하며, 대응 조치를 조율할 책임이 있습니다.
+- **커뮤니티/소통 기능:**
+  - 사고가 사용자나 커뮤니티에 영향을 미치는 경우, 이 부서는 확인된 정보를 바탕으로 필요한 대외 커뮤니케이션을 수행하고, 사고 진행 상황 및 복구 현황에 대한 최신 정보를 제공합니다.
+- **GC / 검증자 노드 운영자:**
+  - 네트워크 수준의 사고가 발생할 경우, GC 및 검증자 노드 운영자는 관련 통신 채널이나 워룸에 참여하여 네트워크 복구에 필요한 조율된 노드 운영 조치를 수행합니다.
+
+사건의 성격에 따라 보안팀, 법무팀 또는 기타 관련 부서도 참여할 수 있습니다.
+
+재단은 연중무휴 24시간 자동 모니터링 및 경보 체계를 운영하고 있으며, ‘중대’ 또는 ‘고’ 심각도 사고가 감지되면 즉시 상급 부서로 보고하고 대응팀을 가동합니다. 어떤 사고가 ‘중대’ 또는 ‘고위험’ 등급으로 분류될 경우, 사고 대응팀을 가동해야 한다.
+
+‘중대(Critical)’ 등급으로 분류된 모든 사고 및 본 프레임워크에 대한 공격으로 인해 해로운 결과를 초래할 수 있는 모든 사고에 대해서는 지체 없이 DLT 재단 이사회에 통보되어야 하며, 이를 통해 이사회가 본 프레임워크 제4.2조 및 헌장 제11조, 그리고 기타 유보 사항에 따라 거부권 행사를 검토할 수 있도록 해야 한다.
+
+어떤 사고가 ‘중대’ 또는 ‘고위험’ 등급으로 분류될 경우, 사고 대응팀을 가동해야 한다. 일상적인 운영 경고 및 심각도가 낮은 인시던트는 우선 해당 운영 팀에서 처리해야 합니다.
+
+**(a) 중대 사고 및 중대한 영향:** ‘중대’로 분류된 모든 사고 또는 네트워크나 재단에 중대한 영향을 미칠 수 있는 모든 사고는 즉시 사고 지휘관 및 관제탑에 상신되어야 하며, 지체 없이 DLT 재단 이사회에 보고되어야 한다. 중대한 영향에는 다음이 포함되나, 이에 국한되지는 않습니다:
+
+- 네트워크 전체의 블록 생성 또는 최종 확정성에 중대한 영향을 미치는 사건;
+- 컨센서스 또는 검증자 운영에 중대한 영향을 미치는 사건;
+- 시스템 계약 또는 행정 권한과 관련된 물적 보안 사고;
+- 키 유출 의심 또는 무단 거래; 그리고
+- 재단의 자산, 지배구조 또는 규제상 의무에 중대한 영향을 미칠 수 있는 사건.
+
+**(b) 높음:** 심각도가 ‘높음’인 사고는 실제 영향과 예상 지속 기간을 바탕으로 평가되어야 하며, 필요한 경우 재단 경영진 및 이사회에 보고되어야 한다.
+
+**(c) 중·저 심각도 사고:** 중 또는 저 심각도 사건은 그 영향이 확대되거나 심각도 등급이 상향 조정되지 않는 한, 관련 운영 팀이 관리해야 한다.
+
+**거버넌스 및 의사소통 채널:** DLT 재단 이사회와의 의사소통은 특정 개인 한 명에게만 의존하기보다는 컨트롤 타워와 재단 지도부를 통해 조정되어야 합니다. 컨트롤 타워는 기술적 근본 원인 분석, 네트워크 복구 및 비상 대응 논의를 위원회, 거버넌스 위원회(GC)/검증자, 비즈니스 파트너, 생태계 인프라 파트너 및 커뮤니티와 조율해야 합니다.
+
+#### 6.6.3 DLT 시스템에 특화된 격리 조치
+
+제6.5.1항에 명시된 모니터링 대상 시스템에 사고가 영향을 미치는 경우, 상황에 따라 적절하고 비례적인 범위 내에서 다음과 같은 차단 조치가 포함될 수 있다:
+
+- **다중 서명 관리 하에 있는 시스템 계약.** 보안 사고가 발생하거나 시스템 계약에서 중대한 취약점이 발견될 경우, 재단은 해당 계약의 기술적 아키텍처 및 권한 구조에 맞춰 적절한 차단 조치를 시행합니다. 대응 조치에는 관리 기능 제한, 계약 관련 업무 제한, 해당 계약의 일시 중지, 업그레이드 또는 이전 등이 포함될 수 있습니다. 일시 중지, 비활성화 또는 업그레이드와 같은 비상 대응 기능은 계약에 따라 다르므로, 구체적인 대응 조치는 각 계약의 기술적 설계에 따라 결정됩니다. 모든 중대한 행정 조치는 제6.2조에 명시된 다중 서명 승인 절차에 엄격히 따릅니다.
+- **키 침해.** 영향을 받은 키 자료의 사용을 즉시 중단하고, 제6.3.b항에 언급된 기밀 부록 B에 기록된 키 복구 및 교체 절차를 이행하며, 영향을 받은 주소에서 무단 거래가 실행되지 않았음을 온체인에서 확인해야 합니다.
+- **불변 계약의 결함.** DLT 재단이 현재 활발히 사용 중인 불변 계약에서 결함이 발견되고, 코드 수준에서의 수정 조치가 불가능한 경우, DLT 재단은 해당 결함의 성격과 영향을 고려하여 적절한 대응 조치를 평가하고 시행해야 합니다. 이러한 조치에는 해당되는 경우 다음이 포함될 수 있습니다:
+
+  - (i) 영향을 받는 기능을 프로토콜 수준 또는 클라이언트 수준에서 분리, 제한 또는 우회할 수 있는지 여부를 평가하고;
+  - (ii) 시정 조치가 필요한 경우, 대체 계약을 작성, 검토 및 적용하고, 영향을 받는 상태, 잔액 또는 참조 항목에 대한 적절한 이전 계획을 수립 및 이행한다. 관련 불변 계약의 상황에 따라 적절히, 본 프레임워크에 명시된 해당 거버넌스 및 승인 절차를 따라야 합니다;
+  - (iii) 제6.6.4조에 따라 영향을 받는 당사자들에게 관련 정보를 전달하는 것.
+
+  실제로 적용 가능한 구체적인 대응 조치는 해당 불변 계약의 기술적 설계 및 기능에 따라 달라질 수 있습니다.
+- **합의 또는 네트워크 수준의 사고.** 블록 생성, 최종성 또는 정족수를 복구하기 위해 검증자 및 KAIA 거버넌스 위원회와 협력하며, 필요한 경우 긴급 클라이언트 릴리스 또는 하드포크의 준비 및 일정을 수립하는 것을 포함한다; 이러한 모든 프로토콜 변경은 본 프레임워크 제4조에 명시된 거버넌스 절차에 따라야 하며, 단, 사고가 노드, 네트워크 또는 인프라와 관련된 경우 재단은 필요에 따라 다음과 같은 적절한 대응 조치를 시행할 수 있습니다:
+
+  - 영향을 받은 노드 또는 서버의 네트워크 격리;
+  - 관련 인증 정보, API 키 또는 암호화 키의 취소 및 재발급;
+  - 노드 재시작 또는 재동기화;
+  - 구성 변경 사항;
+  - 이전 안정 버전에 대한 바이너리 롤백; 그리고
+  - 영향을 받은 인프라 또는 서비스에 대한 접근을 일시적으로 제한하는 조치.
+
+  이러한 조치들은 사고 지휘관의 총괄 하에 데브옵스 팀, 코어 팀 및 기타 관련 인력이 수행합니다.
+
+  **긴급 승인**
+
+  네트워크 보안이나 안정성에 중대한 영향을 미치는 비상 상황이 발생할 경우, 표준 릴리스 절차보다 더 신속한 대응이 필요할 수 있습니다.
+
+  이러한 상황에서 재단은 필요한 기술 검토 및 내부 승인 절차를 거친 후, 긴급 핫픽스, 클라이언트 업데이트, 구성 변경 또는 프로토콜 수준의 완화 조치를 시행할 수 있습니다.
+
+  네트워크에 대한 추가적인 피해를 방지하기 위해 긴급한 보안 조치가 필요한 경우, 필요한 대응 조치를 우선적으로 시행할 수 있으며, 필요한 보안 검토 또는 감사는 재단의 내부 정책에 따라 추후에 완료될 수 있습니다.
+
+  ‘중대’ 또는 ‘고’ 심각도 사고와 관련된 중대한 변경 사항은 사고 지휘관 및 재단 경영진에게 상신됩니다. 해당 변경 사항이 거버넌스나 네트워크에 중대한 영향을 미칠 수 있는 경우, 재단은 필요에 따라 DLT 재단 이사회와도 협력합니다.
+
+  **소통과 회복**
+
+  격리 조치가 검증자, GC, 거래소, DApp, 지갑, RPC 제공자, 블록체인의 탐색기 또는 기타 생태계 인프라에 영향을 미칠 수 있는 경우, 관련 팀은 영향을 받는 이해관계자들에게 필요한 기술적 조치 및 복구 정보를 전달합니다.
+
+  사고 상황이 안정화되면 재단은 원인과 영향을 검토하고, 필요한 경우 영구적인 수정 조치, 계약 이전, 클라이언트 업데이트 또는 기타 시정 조치를 시행합니다.
+- **인프라 사고.** 영향을 받은 노드 또는 환경의 격리, 중복 인프라로의 페일오버, 인증 정보 교체, 그리고 제3자 공급업체가 영향을 받은 경우 관련 서비스 계약에 명시된 에스컬레이션 및 시정 조치 조항의 적용.
+
+#### 6.6.4 의사소통 및 통지
+
+사고 대응 계획에는 사고와 관련된 의사소통 및 통지에 대해 다음과 같이 규정하여야 한다:
+
+- **등록기관..** 재단은 DLT 재단의 분산원장 기술(DLT) 또는 본 프레임워크의 무결성이나 보안에 중대한 영향을 미치거나, 본 프레임워크 또는 관련 공시의 기타 구성 요소에 대한 수정이 필요한 모든 사건(이하 “중대한 사건”)을 등록기관에 통지하여야 한다. 본 절의 목적상, “중대한 사고”란 (i) KAIA 네트워크의 핵심 운영 또는 보안에 심각한 차질을 초래하거나, (ii) 본 기본합의서에 대한 공식적인 개정이 필요한 사건이 발생한 경우로 간주됩니다. 해당 사고가 이 기준에 부합함을 확인하는 재단의 초기 평가가 완료된 후, 지체 없이 등록관에게 이를 통보해야 한다. 해당 사건이 본 기본지침의 개정을 필요로 하는 경우, 재단은 본 기본지침 제8.3조 및 규정 제25조 제4항에 명시된 준수 감사, 개정 및 제출 절차를 따라야 한다.
+- **검증자, KAIA 거버넌스 위원회 및 토큰 보유자 여러분.** KAIA 네트워크의 운영, 거래의 유효성 또는 스마트 계약과의 사용자 상호작용 보안에 영향을 미치는 사고에 대한 신속하고 정확한 공지는 아래에 나열된 DLT 재단의 주요 공식 채널을 통해 게시될 것입니다.
+
+  - X 공식 계정: @kaiachain
+  - 공식 커뮤니티 채널: 카이아 공식 디스코드 ([discord.gg/kaiachain](http://discord.gg/kaiachain))
+  - KAIA 공식 거버넌스 포럼 ([https://govforum.kaia.io/](https://govforum.kaia.io/)) 및 전용 GC/검증자 사고 대응 채널
+
+  토큰 보유자, 검증자 및 생태계 파트너는 공식적인 사고 관련 공지를 확인하기 위해 오로지 이러한 지정된 채널을 통해 게시된 공지사항만을 참고해야 합니다. 사고 대응이 진행 중인 동안에는 보안상 민감한 내부 정보나 확인되지 않은 가설을 공개해서는 안 됩니다. 다만, 상황의 긴급성에 따라 재단에서 지정한 담당자는 별도의 소통 채널을 통해 검증자 및 생태계 파트너와 실시간으로 소통할 수 있습니다.
+- **데이터 보호.** 사고에 개인정보 유출이 포함된 경우, 본 규정 제23조(1)항 및 제23조(2)항에 언급된 해당 ADGM 데이터 보호 규칙 및 규정에 따라 평가를 실시하고, 필요한 경우 통지를 해야 합니다. 카이아 DLT 재단은 DLT 운영과 관련하여 어떠한 개인정보도 수집하거나 처리하지 않습니다. 따라서, 본 프레임워크에 명시된 DLT 운영 및 사고 대응 절차의 범위 내에서는 개인정보 처리 및 개인정보보호책임자(DPO) 임명과 관련된 사항은 적용되지 않습니다. 또한 재단은 사고 관련 소통 과정에서 개인 식별 정보를 공개하지 않으며, 이러한 소통을 네트워크 및 기술적 사고 대응에 필요한 정보로만 제한합니다.
+- **IS 담당 부서.** IS 담당 부서에 사고를 보고해야 하는 경우는, 해당 사고가 제4.2조 및 제7.5조에 따라 본 프레임워크의 구조적 수정 또는 개정이 필요한 경우로 한정됩니다. 이러한 보고는 다음 예정된 보안 감사와 연계하여 이루어져야 하며, 제안된 업데이트를 확인하기 위해 필요한 경우 그보다 더 이른 시기에 이루어져야 합니다.
+- **법 집행 기관 및 기타 당국.** 해당 사건이 범죄 행위의 혐의와 관련된 경우, 또는 본 규정 제23조(2)항에 언급된 법률, 규칙 및 규정에 따라 신고가 요구되는 경우, 법 집행 기관 또는 기타 관할 당국에 신고합니다.
+
+#### 6.6.5 사고 후 검토 및 테스트
+
+‘중대’ 또는 ‘고위험’ 등급의 사고가 종결된 후, DLT 재단은 근본 원인, 제6.5.3항에 명시된 목표치를 기준으로 한 탐지 및 대응 일정을 다루는 사고 후 검토를 실시하며, 차단 및 의사소통의 효과성, 그리고 본 프레임워크(제8.3항의 개정 절차를 따라야 함), 제3.2항의 등록부, 제9항의 위험 등록부 또는 제6.5항의 모니터링 조치에 대한 결과적 업데이트를 포함한 모든 시정 조치를 다루어야 한다. DLT 재단은 최소한 매년 1회, 사고 대응 계획 및 사업 연속성·재해 복구 체계를 테스트해야 하며, 여기에는 주요 시스템 침해, 스마트 계약 악용(변경 불가능한 계약의 결함 포함), 네트워크 또는 인프라 중단 등을 순환적으로 다루는 시나리오 기반 훈련이 포함되어야 한다. 사고 후 검토 결과 및 시험 결과 요약은 내부적으로 문서화되어야 하며, 관련 규정에서 요구하거나, 등록 기관이 지시하거나, 예정된 연례 보안 감사 과정에서 합리적으로 요청된 경우에만 IS 회사에 제공되어야 한다.
+
+DLT 재단은 운영 준비 상태와 시스템 복원력을 평가하기 위해 정기적인 사고 대응 테스트 프로그램을 유지 및 시행해야 한다. 재단은 내부 절차에 따라 최소 6개월에 한 번씩 비상 훈련 및 사고 대응 훈련을 실시합니다. 재단은 시뮬레이션된 비상 상황에서 탐지 능력, 에스컬레이션 절차, 네트워크 복구 프로토콜 및 이해관계자와의 소통 체계를 평가하기 위해, 이러한 사고 대응 훈련이 지금까지 정기적으로 실시되어 왔음을 확인합니다.
+
+비상 훈련은 네트워크 장애, 합의 이상, 노드 장애, 보안 침해 등 현실적인 운영 위협 시나리오를 바탕으로 구성됩니다. 각 훈련에서는 다음을 평가합니다:
+
+- 위협 자동 탐지 및 초기 분류;
+- 사고 대응팀의 가동 및 사고 지휘관의 지휘·조정;
+- DevOps 팀과 핵심 팀 간의 기술적 에스컬레이션 절차;
+- 네트워크 복구 및 프로토콜 대응 절차; 그리고
+- 내부 및 외부 커뮤니케이션 채널(GC/검증자 운영자 및 생태계 파트너와의 협력을 포함).
+
+각 훈련이나 실제 사고 발생 후, 재단은 근본 원인, 대응의 적시성 및 복구 결과를 분석하기 위해 의무적인 사후 검토(회고)를 실시합니다. 확인된 운영 개선 사항은 재단의 모니터링, 경보 및 사고 대응 절차에 체계적으로 반영됩니다. 모든 훈련, 사후 검토 및 시정 조치 계획에 대한 종합적인 기록은 기밀 운영 기록으로 보관됩니다.
+
+#### 6.6.6 기록
+
+DLT 재단은 분류, 시간대, 취해진 조치, 이루어진 의사소통, 사고 후 검토 및 모의 훈련을 포함하여 보고된 모든 사고에 대한 기록을 보관해야 한다. 이러한 기록은 3년 이상 보관되어야 하며, 각 보안 감사 시 IS 회사에 제공되어야 하고, 규정 제14조 제4항에 따라 등록기관의 요청이 있을 경우 등록기관에 제공되어야 한다.
+
+## 7. 보안 감사
+
+이 조항은 규정 제23조(4)항 및 정관 제22조에 따라 보안 감사와 관련하여 DLT 재단이 준수해야 할 의무 및 절차를 규정하고 있습니다.
+
+### 7.1 주파수
+
+DLT 재단은 정관 제22조 및 규정 제23조 제4항에 따라 최소한 매년 1회 보안 감사를 실시하여야 한다. 연간 주기는 첫 번째 보안 감사 완료일로부터 시작됩니다.
+
+### 7.2 정보 보안 기업
+
+IS 회사의 임명은 다음과 같이 이루어집니다:
+
+- 첫 번째 임명: 설립자(들)에 의해 이루어짐;
+- 후속 임명: 정관 제22조 (b)항에 따라, 감사 기간이 종료되기 최소 30일 전에 DLT 재단 이사회가 임명한다.
+
+규정 제7조 제1항 (d)호에 따라, IS 회사는 평판이 좋고 등록관청이 인정하는 업체여야 합니다. IS 부서는 DLT 프레임워크가 정보 보안 및 DLT 거버넌스 분야의 모범 사례와 일치하는지 확인해야 합니다.
+
+### 7.3 보안 감사 범위
+
+- 본 프레임워크 제3.2절의 레지스트리에 등재된 모든 스마트 계약을 포함하여, DLT 재단의 DLT 시스템의 무결성 및 보안에 대한 평가.
+- 본 프레임워크가 정보 보안 및 분산 원장 기술(DLT) 거버넌스 분야의 관련 모범 사례와 일치하는지 확인.
+
+### 7.4 등기소への 제출
+
+DLT 재단은 규정 제23조 제4항에 따라, 완료된 각 보안 감사 보고서의 사본을 감사 완료일로부터 14일 이내에 등록기관에 제출하여야 한다. 규정 제23조 제6항에 따라, 이 기한을 준수하지 않을 경우 지연 제출 수수료가 부과됩니다.
+
+DLT 프레임워크가 개정되고 해당 개정이 DLT 재단 이사회의 승인을 거쳐 발효되는 경우, DLT 재단은 규정 제25조 제4항에 따라 개정 발효일로부터 14일 이내에 개정된 DLT 프레임워크 사본을 등록관에게 제출하여야 한다. 등록기관이 보안 감사 후 보고서를 요청하는 경우, 해당 보고서는 규정 제7조 제1항 (d)호에 따라 정보보안업체가 등록기관을 수취인으로 하여 발행하여야 한다.
+
+### 7.5 DLT 프레임워크 업데이트 조건
+
+이 프레임워크에 대한 모든 업데이트는 정관 제24조(b)항 및 규정 제25조(3)항에 따라, DLT 재단 이사회의 승인을 받기 전에 보안 감사를 통해 확인되어야 합니다. 제안된 변경 사항에 대한 사전 보안 감사 확인이 없이는 DLT 재단 이사회가 본 기본 합의서의 어떠한 개정안도 승인할 수 없다.
+
+### 7.6 이전 보안 감사 내역
+
+Kaia 출시와 함께 아래와 같은 보안 감사를 실시했습니다. Kaia 네트워크를 운영하던 기간 동안, 내부 보안 목적으로 수행된 몇 건의 감사가 더 있었으나, 이 감사 결과는 ADGM에 제출되지 않았습니다.
+
+| 기간                                                  | 감사관    | 범위                                                                                                                                                        |
+| --------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2024년 4월                                            | 해켄     | kaiachain/kaia 저장소 — 스마트 계약 코드 검토 및 보안 분석 보고서                                                                                                             |
+| 2024년 6월                                            | 해켄     | kaiachain/kaia 저장소 — Kaia용 스마트 계약 코드 검토 및 보안 분석 보고서                                                                                                       |
+| 2025년 3월                                            | Certik | Kaia v2.0.0 (체인)의 보안 감사                                                                                |
+| 2025년 5월                                            | Hacken | kaiachain/kaia + kaiachain/cldex-contracts — Kaia에 대한 스마트 계약 코드 검토 및 보안 분석 보고서                                                                            |
+| 2025년 8월                                            | CertiK | Kaia v2.1.0 보안 감사                                                                                                         |
+| 2025년 11월–12월 (2025년 12월 24일 완료) | CertiK | system_contracts, cldex-contracts(AddressBook, Registry, GovParam, SimpleBlsRegistry 등 포함)를 대상으로 하는 ADGM 규정 준수 감사 |
+| 2025년 11월                                           | CertiK | FNSA 셧다운 이후 브리지에 대한 보안 감사                                                                                                                                 |
+| 2026년 1월                                            | CertiK | Kaia v2.2.0 보안 감사                                                                                                         |
+| 2026년 4월                                            | CertiK | Kaia v2.2.2 (Flexible Reward) 보안 감사 — 범위: github.com/kaiachain/kaia    |
+| 2026년 8월                                            | CertiK | Kaia (V3) 스마트 계약 - 감사: 허가 없이 이용 가능                                                                                     |
+| 2026년 9월                                            | CertiK | Kaia (V3) 체인 - 감사: 허가 없이 이용 가능                                                                                         |
+
+## 8. 버전 관리 및 게시
+
+### 8.1 간행
+
+이 DLT 프레임워크는 규정 및 헌장의 ‘정의’(‘DLT 프레임워크’의 정의, (b)항)에 명시된 바와 같이, 안정적이고 버전이 명시된 하이퍼링크를 통해 일반에 공개되어야 한다. 이 문서는 이해관계자와 등록 담당자가 언제든지 최신 버전과 과거 버전을 확인할 수 있도록 날짜가 기재되어 있으며 버전 관리가 이루어집니다. 게재된 본문은 등록관에게 제출된 버전과 동일해야 하며, 변경 사항이 있을 때마다 이를 반영하여 최신 상태로 유지되어야 한다.
+
+문서 이용 가능성: 해당 문서는 게시된 URL에서 항상 열람할 수 있도록 유지되어야 합니다. 게시 URL이 변경될 경우, 규정 제25조 제4항에 따라 등록기관 및 토큰 보유자에게 이를 통지하고 정관을 그에 따라 갱신하여야 한다.
+
+### 8.2 버전 이력
+
+| 버전                  | 날짜        | 변경 사항 설명                                                                                                                           | 승인자:                   |
+| ------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| 1.0 | 2026년 8월  | 규정 제25조 제3항 및 정관 제24조 (a)항에 따라 작성된 초기 DLT 프레임워크.                                                | 2026년 9월 10일자 의원 결의안.  |
+| 2.0 | 2026년 12월 | 허가 없이 운영되는 구조; 검증자(Validator)와 GC의 역할 및 자격 요건의 구분; 시스템 계약 등록부 및 부록 A; 관련 시스템 계약 모니터링; v3 감사 내역. | 2026년 12월 21일자 의원 결의안. |
+
+### 8.3 개정 절차
+
+본 DLT 프레임워크를 개정하는 절차는 다음과 같습니다:
+
+- **제안.** 개정안은 DLT 재단 이사회나 설립자가 발의할 수 있으며, 제4.3항에 설명된 온체인 거버넌스 메커니즘을 통해 시행되는 기술적 변경 사항에서 비롯될 수도 있다.
+- **보안 감사 확인.** 제안된 수정안이 IS 회사에 검토를 위해 제출되었습니다. 규정 제25조 제3항 및 정관 제24조 (b)항에 따라, DLT 재단 이사회가 해당 업데이트를 승인하기 전에 IS 회사는 해당 업데이트가 관련 모범 사례에 부합하는지 확인해야 합니다.
+- **이사회 승인.** 본 기본협약의 개정은 헌장 부칙 1(ii)에 따른 ‘유보 사항’에 해당하므로, DLT 재단 이사회는 이사들의 결의에 따라 해당 개정을 승인하며, 토큰 보유자의 결의는 필요하지 않습니다.
+- **공표 및 제출.** 개정된 DLT 프레임워크는 고정 URL(필요한 경우 갱신됨)에 공표되며, 규정 제25조 제4항에 따라 개정 사항이 발효된 날로부터 14일 이내에 그 사본을 등록관에게 제출해야 합니다.
+
+## 9. 위험 관리
+
+이 절에서는 DLT 재단의 DLT 운영에 적용되는 주요 위험 범주를 파악하고, 이에 상응하는 완화 조치를 설명합니다. 본 위험 등록부는 재단이 적절히 검토 및 갱신해야 하며, 제7.3조에 명시된 연례 보안 감사와 관련하여 검토할 수 있도록 제공되어야 한다.
+
+| 위험 등급       | 위험 설명                                                                                                   | 완화 조치                                                                                                                                                                                                                                                                                                 | 잔류 노출                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 스마트 계약의 위험  | 시스템 계약 또는 KVM의 취약점으로 인해 의도하지 않은 동작이 발생하거나 재단 자산이 손실될 수 있는 경우.                           | 시스템 계약에 대한 다중 서명 제어; 상태 변경에 대한 합의 수준 검증; 제6.5조에 따른 배포 후 지속적인 모니터링, 경보 발령 및 사고 탐지. 제6.6조에 따른 사고 대응 및 사업 연속성 절차.                                                                                                                        | 낮음에서 보통. 독립적인 보안 감사는 관련 시스템 계약에서 코드 수준의 위험을 줄여줍니다. 그러나 다중 서명 키의 유출이나 오용, 서명자 간 조율 과정에서의 운영상의 오류, 직접 업그레이드할 수 없는 불변 계약서의 취약점이나 설계상의 결함 등 잔존 위험이 여전히 남아 있습니다. 예상치 못한 런타임, KVM 또는 프로토콜 수준의 취약점도 여전히 남아 있을 수 있습니다. 이러한 위험은 지속적인 모니터링, 핵심 관리 통제, 다중 서명 거버넌스 절차, 그리고 제6.5조에 명시된 사고 대응 조치를 통해 관리됩니다. |
+| 주요 경영 위험    | 시스템 계약의 다중 서명 체계를 제어하는 키의 유출, 분실 또는 오용.                                                 | 시스템 계약은 다중 서명 방식에 따라 관리됩니다. 서명 키는 분리 및 통제된 보관 체계를 통해 보호되며, 관리 거래의 경우 해당 다중 서명 승인 기준과 통제된 서명 절차를 준수해야 합니다. 제6.5조에 따라 배포 후 지속적인 모니터링, 경보 발령 및 사고 탐지를 수행한다. 제6.6조에 따른 사고 대응 및 사업 연속성 절차.                 | 등록 기관에 제출된 중간 수준의 상세 기밀 및 민감 정보                                                                                                                                                                                                                                                                                                                                                               |
+| 거버넌스 리스크    | 거버넌스 메커니즘이 의도된 대로 작동하지 않아, DLT 재단의 규제 의무와 부합하지 않는 결정이 내려졌다.                             | DLT 재단 이사회가 KAIA 거버넌스 이사회의 결정에 대해 검토 및 거부권을 행사하는 2단계 거버넌스 구조; 본 프레임워크의 개정은 DLT 재단 이사회의 전속 사항으로 유지된다.                                                                                                                                                                                  | 낮음. 기관 거버넌스 계층은 모든 분산 원장 기술(DLT) 관련 결정에 대한 감독 기능을 수행합니다.                                                                                                                                                                                                                                                                                   |
+| 규제 리스크      | DLT 프레임워크 또는 DLT 인프라의 개정을 필요로 하는, 해당 ADGM 규정 또는 지침의 변경 사항.                              | 연간 보안 감사 주기; 등록기관에 대한 14일 이내 제출 의무; 규정과 부합하는 개정 절차; ADGM 규제 동향에 대한 지속적인 모니터링                                                                                                                                                                                                                          | 중간. 규제 환경은 지속적으로 변화하고 있으며, 본 프레임워크는 필요에 따라 업데이트될 것입니다.                                                                                                                                                                                                                                                                                                        |
+| 기술 전환 위험    | 백서에 명시된 바와 같이, KAIA 네트워크 및 관련 시스템의 기술적 업그레이드 및 변경으로 인해 발생하는 위험.                         | 기술적 발전은 엄격한 엔지니어링 및 시험 기준에 따라 이루어집니다. 주요 통제 사항으로는 정의된 검증자 매개변수(최소 5,000,000 KAIA 스테이킹 및 해당 네트워크 정책에 따라 결정되는 활성 검증자 수 제한)가 포함됩니다. 재단은 코어 클라이언트 변경 사항 및 시스템 계약에 대한 제3자 보안 감사를 바탕으로 충분한 개발 및 테스트 여유 기간을 확보하여, 운영 위험을 체계적으로 줄이고 관리합니다. | 제7.6절에 기록된 바와 같이, V3 보안 감사가 완료되었습니다. 잔존 위험에 대해서는 지속적으로 모니터링 및 검토가 이루어지고 있습니다.                                                                                                                                                                                                                                                                 |
+| 제3자 네트워크 위험 | DLT 재단 자체가 아닌 제3자(KAIA 거버넌스 위원회 위원)가 운영하는 검증자 및 인프라에 의존함으로써 발생하는 위험. | 검증자(Validator)에 대한 최소 스테이킹 요건; VRF 기반의 예측 불가능한 제안자 선정; 블록 확정 시 서명 정족수를 요구하는 IBFT 합의 방식. 제6.5조에 따라 배포 후 지속적인 모니터링, 경보 발령 및 사고 탐지를 수행한다. 제6.6조에 따른 사고 대응 및 사업 연속성 절차.                                | 중간. 충분히 다양한 검증자 집단의 지속적인 참여에 달려 있습니다.                                                                                                                                                                                                                                                                                                                         |
+
+## 부록 A — 스마트 계약 레지스트리 (상세 내용)
+
+본 부록은 DLT 재단의 포괄적인 스마트 계약 등록부이며, 본 DLT 프레임워크의 일부를 구성합니다. 새로운 계약이 체결되거나 기존 계약이 수정될 때마다 제8.3항에 명시된 개정 절차에 따라 갱신되어야 한다.
+
+### A.1 주소록 V2
+
+| 분야          | 상세 정보                                                                                                                                                                        |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 계약명         | AddressBookV2                                                                                                                                                                |
+| 네트워크        | KAIA 네트워크 (메인넷)                                                                                                                                           |
+| 함수          | BLS 키, 참여 현황 및 거버넌스 관련 정보를 포함한 통합 검증자 및 후보자 등록부.                                                                                                             |
+| 표준 / 사양     | KIP-290                                                                                                                                                                      |
+| 계약 주소 / 확인  | 0x0000000000000000000000000000000000000400 (프록시)                                                                                                          |
+| 배포 / 활성화    | 배포 및 프로토콜 활성화 내역은 관련 배포 기록에 별도로 기록됩니다.                                                                                                                       |
+| 업그레이드 가능성   | 업그레이드 가능한 프록시.                                                                                                                                               |
+| 거버넌스 / 키 관리 | 프로토콜 기반 전환, 노드 관리자 기능 및 지정된 관리 역할은 서로 별개입니다. 재단의 행정 권한은 제6.2조에 따릅니다.                                                         |
+| 감사 참조       | CertiK: Kaia (V3) 스마트 계약 - 감사. 적용 범위 및 검토된 수정 사항은 별도의 평가서에서 명시되며, 이후의 이행 변경 사항은 해당 검토 통제 절차의 적용을 계속 받습니다. |
+| 소스 코드 저장소   | [AddressBookV2 소스](https://github.com/kaiachain/kaia-system-contracts/blob/v3.0.0/contracts-v3.0/src/AddressBookV2/AddressBookV2.sol)                                        |
+
+### A.2 GovParam
+
+| 분야           | 상세 정보                                                                                                                                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 계약명          | GovParam                                                                                                                                                                                                                                               |
+| 네트워크         | KAIA 네트워크 (메인넷)                                                                                                                                                                                                                     |
+| 함수           | 온체인 거버넌스 제안의 이행 가능성을 보장하는 키-값 저장소; 검증자들은 지정된 활성화 블록에서 승인된 네트워크 매개변수 변경 사항을 읽어와 적용합니다.                                                                                                                                                  |
+| 계약 주소        | 0x362976Cc2Ef6751DE6bf6008e3E90e1e02deCa51                                                                                                                                                                                                             |
+| 블록체인 탐색기     | [https://kaiascan.io/address/0x362976cc2ef6751de6bf6008e3e90e1e02deca51?tabId=contract&page=1](https://kaiascan.io/address/0x362976cc2ef6751de6bf6008e3e90e1e02deca51?tabId=contract&page=1) |
+| 배포일          | 2024년 11월 21일                                                                                                                                                                                                                                          |
+| 업그레이드 가능성    | 아니요                                                                                                                                                                                                                                                    |
+| 거버넌스 / 핵심 통제 | 다중 서명 방식; 본 프레임워크의 6.2절 및 기밀 부록을 참조하십시오.                                                                                                                                                                               |
+| 감사 현황        | CertiKAudit(2025-12-24). 감사 해시: 4831f49bbab1f0043ab45195ffc90bc054046bfb                                                                                                                            |
+| 소스 코드 저장소    | [https://github.com/kaiachain/kaia/blob/dev/contracts](https://github.com/kaiachain/kaia/blob/dev/contracts)                                                                                                           |
+
+### A.3 투표
+
+| 분야           | 상세 정보                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| 계약명          | 투표                                                                                                                  |
+| 네트워크         | KAIA 네트워크 (메인넷)                                                                                  |
+| 함수           | KIP-81에 따라 GC 제안, 투표 및 실행을 지원하며, 구성된 스테이킹 추적기를 사용합니다.                                               |
+| 표준 / 사양      | KIP-81                                                                                                              |
+| 계약 주소 / 검증   | 0xca4ef926634a530f12e55a0aee87f195a7b22aa3                                                                          |
+| 배포 / 활성화     | 배포 및 프로토콜 활성화 내역은 관련 배포 기록에 별도로 기록됩니다.                                                              |
+| 업그레이드 가능성    | 기존의 투표 구현 방식은 그대로 유지되며, 허용되는 구성 변경 사항은 해당 거버넌스 통제 방침을 따릅니다.                                         |
+| 거버넌스 / 핵심 통제 | 투표 계약에 따라 구현된 거버넌스 및 지정된 역할.                                                                        |
+| 감사 참조        | 기존 KIP-81 감사 증거는 유지된 구현에 적용되며, v3 통합은 명시된 감사 범위 내에서 평가됩니다.                                          |
+| 소스 코드 저장소    | [투표 출처](https://github.com/kaiachain/kaia-system-contracts/blob/v3.0.0/contracts-klaytn-v1.10/contracts/Voting.sol) |
+
+### A.4 스테이킹트래커 V3
+
+| 분야          | 상세 정보                                                                                                                                                                        |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 계약명         | StakingTrackerV3                                                                                                                                                             |
+| 네트워크        | KAIA 네트워크 (메인넷)                                                                                                                                           |
+| 함수          | 거버넌스 의결권 산정에 사용되는 GC 식별 정보, 유권자 주소 및 스테이킹 가능 잔액을 추적합니다.                                                                                                      |
+| 표준 / 사양     | KIP-81; KIP-290                                                                                                                                                              |
+| 계약 주소 / 검증  | 0xB041D50E0d9Eb0f69e2f0fB1fa4C97F20C4Ecd7C                                                                                                                                   |
+| 배포 / 활성화    | 배포 및 프로토콜 활성화 내역은 관련 배포 기록에 별도로 기록됩니다.                                                                                                                       |
+| 업그레이드 가능성   | 업그레이드 가능한 프록시.                                                                                                                                               |
+| 거버넌스 / 키 관리 | 지정 소유자 및 호출자 권한; 재단의 관리 권한은 제6.2조에 따릅니다.                                                                                                     |
+| 감사 참조       | CertiK: Kaia (V3) 스마트 계약 - 감사. 적용 범위 및 검토된 수정 사항은 별도의 평가서에서 명시되며, 이후의 이행 변경 사항은 해당 검토 통제 절차의 적용을 계속 받습니다. |
+| 소스 코드 저장소   | [StakingTrackerV3 소스](https://github.com/kaiachain/kaia-system-contracts/blob/v3.0.0/contracts-v3.0/src/StakingTrackerV3/StakingTrackerV3.sol)                               |
+
+### A.5 CnStakingV4
+
+| 분야           | 상세 정보                                                                                                                                                                        |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 계약명          | CnStakingV4                                                                                                                                                                  |
+| 네트워크         | KAIA 네트워크 (메인넷)                                                                                                                                           |
+| 함수           | 밸리데이터 스테이킹, 인출 요청 및 이와 관련된 위임 관련 상호작용을 관리합니다.                                                                                                                |
+| 표준 / 사양      | KIP-290; KIP-287                                                                                                                                                             |
+| 계약 주소 / 검증   |                                                                                                                                                                              |
+| 배포 / 활성화     | 배포 및 프로토콜 활성화 내역은 관련 배포 기록에 별도로 기록됩니다.                                                                                                                       |
+| 업그레이드 가능성    | 비콘 프록시; 구현 변경 사항은 관련 공유 비콘을 통해 제어됩니다.                                                                                                                        |
+| 거버넌스 / 핵심 통제 | 검증자별 소유권 및 위임 권한은 공유 업그레이드 권한과는 별개입니다. 재단의 행정 권한은 제6.2조에 따릅니다.                                                               |
+| 감사 참조        | CertiK: Kaia (V3) 스마트 계약 - 감사. 적용 범위 및 검토된 수정 사항은 별도의 평가서에서 명시되며, 이후의 이행 변경 사항은 해당 검토 통제 절차의 적용을 계속 받습니다. |
+| 소스 코드 저장소    | [CnStakingV4 소스](https://github.com/kaiachain/kaia-system-contracts/blob/v3.0.0/contracts-v3.0/src/CnStaking/CnStakingV4/CnStakingV4.sol)                                    |
+
+### A.6 PublicDelegation (V2)
+
+| 분야          | 상세 정보                                                                                                                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 계약명         | PublicDelegation (V2)                                                                                                                                                                 |
+| 네트워크        | KAIA 네트워크 (메인넷)                                                                                                                                                                       |
+| 함수          | 양도 가능한 pdKAIA 주식을 발행하고, 인출 및 재위임을 지원하는 공개 위임 금고입니다. 소스 계약의 이름은 PublicDelegation이며, VERSION 2를 보고합니다.                                                                     |
+| 표준 / 사양     | KIP-290; KIP-163 인터페이스; ERC-20 양도 가능 지분                                                                                                                                                                  |
+| 계약 주소 / 검증  |                                                                                                                                                                                                          |
+| 배포 / 활성화    | 배포 및 프로토콜 활성화 내역은 관련 배포 기록에 별도로 기록됩니다.                                                                                                                                                   |
+| 업그레이드 가능성   | 비콘 프록시.                                                                                                                                                                                  |
+| 거버넌스 / 키 관리 | 사용자 기능 및 운영자 구성은 공유 비콘 업그레이드 권한과는 별개입니다. 재단의 행정 권한은 제6.2조에 따릅니다.                                                                                         |
+| 감사 참조       | CertiK: Kaia (V3) 스마트 계약 - 감사. 적용 범위 및 검토된 수정 사항은 별도의 평가서에서 명시되며, 이후의 이행 변경 사항은 해당 검토 통제 절차의 적용을 계속 받습니다.                             |
+| 소스 코드 저장소   | [PublicDelegation (V2) 소스](https://github.com/kaiachain/kaia-system-contracts/blob/d3818eb3d3780f8527aa7563dff343abef841c85/contracts-v3.0/src/PublicDelegation/PublicDelegation.sol) |
