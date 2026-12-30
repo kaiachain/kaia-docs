@@ -16,7 +16,7 @@ In this guide, you will use Privy wallet toolkit to integrate external wallets s
 ## Prerequisite
 
 * A working Next.js project. You can clone this [create-next-app](https://github.com/privy-io/create-next-app) template provided by Privy to follow along in this tutorial. 
-* An [appID](https://docs.privy.io/guide/console/api-keys#app-id) from the [Privy developer console](https://console.privy.io/)
+* An [appID](https://docs.privy.io/basics/get-started/dashboard/create-new-app) from the [Privy developer console](https://console.privy.io/)
 
 ## Getting Started
 
@@ -39,7 +39,7 @@ npm install --save ethers
 
 ## Initializing Privy and Privy Provider
 
-After successfully installing the needed libraries, next is to wrap your components with a [PrivyProvider](https://docs.privy.io/reference/react-auth/modules#privyprovider). 
+After successfully installing the needed libraries, next is to wrap your components with a [PrivyProvider](https://docs.privy.io/basics/react/setup). 
 
 The PrivyProvider should wrap any component that will use the Privy SDK. To do so, open up the _app.tsx file and paste the code below: 
 
@@ -78,7 +78,7 @@ It’s important to note that the Privy provider takes the following properties:
 
 ## Connecting Wallet
 
-Inside your LoginPage function in your `index.tsx` file, call the [login](https://docs.privy.io/reference/react-auth/interfaces/PrivyInterface#login) method which opens the Privy login modal and prompts the user to login.
+Inside your LoginPage function in your `index.tsx` file, call the [login](https://docs.privy.io/authentication/user-authentication/ui-component) method which opens the Privy login modal and prompts the user to login.
 
 ```ts
  import {usePrivy} from '@privy-io/react-auth';

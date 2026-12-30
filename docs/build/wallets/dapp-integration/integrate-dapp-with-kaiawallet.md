@@ -55,13 +55,13 @@ Example Code: [kaikas-web3modal](https://github.com/kaiachain/kaia-dapp-mono/blo
 
 ### 1.2. Web3-Onboard example
 
-![Web3-Onboard Graphic](https://onboard.blocknative.com/_app/immutable/assets/connect-modal.b7439c5e.svg)
+![Web3-Onboard Graphic](https://web3onboard.thirdweb.com/_app/immutable/assets/connect-modal.b7439c5e.svg)
 
-By [Blocknative](https://www.blocknative.com), [Web3-Onboard](https://onboard.blocknative.com) offers the following **Features:**
+By [Blocknative](https://www.blocknative.com), [Web3-Onboard](https://web3onboard.thirdweb.com) offers the following **Features:**
 
 * Configurable Onboard text
 * Modals for Connect Wallet, Switch Account, & Switch Network
-* [Notification Components](https://onboard.blocknative.com/docs/modules/core#customnotification)
+* [Notification Components](https://web3onboard.thirdweb.com/docs/modules/core#customnotification)
 * (Optional) Register API Key(s) to fetch & render real-time data
 
 **Considerations:**

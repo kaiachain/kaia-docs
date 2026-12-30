@@ -414,7 +414,7 @@ forge build
 
 ### Setting up your wallet as the deployer
 
-Before you can deploy your smart contract to a network, you will need to set up a wallet to be used as the deployer. To do so, you can use the [cast wallet import](https://book.getfoundry.sh/reference/cast/cast-wallet-import) command to import the private key of the wallet into Foundry’s securely encrypted keystore:
+Before you can deploy your smart contract to a network, you will need to set up a wallet to be used as the deployer. To do so, you can use the [cast wallet import](https://getfoundry.sh/reference/cast/wallet/import) command to import the private key of the wallet into Foundry’s securely encrypted keystore:
 
 ```bash
 cast wallet import deployer --interactive

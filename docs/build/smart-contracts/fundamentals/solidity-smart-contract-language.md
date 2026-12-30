@@ -103,8 +103,8 @@ solc --optimize --bin UserStorage.sol
 Some resources for compiling, deploying, and executing smart contracts are listed below.
 
 * [Using the Solidity command-line compiler](https://docs.soliditylang.org/en/latest/using-the-compiler.html)
-* [Compiling contracts using Remix](https://remix-ide.readthedocs.io/en/stable/compile.html)
-* [Running transactions with Remix](https://remix-ide.readthedocs.io/en/stable/run.html)
+* [Compiling contracts using Remix](https://remix-ide.readthedocs.io/en/latest/compile.html)
+* [Running transactions with Remix](https://remix-ide.readthedocs.io/en/latest/run.html)
 * [Remix Learneth Tutorials](https://remix-ide.readthedocs.io/en/latest/remix_tutorials_learneth.html)
 
 NOTE: This section will be updated in the future.

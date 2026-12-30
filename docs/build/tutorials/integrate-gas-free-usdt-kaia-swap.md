@@ -470,6 +470,6 @@ function getExpectedOutput(
 ## Additional Resources
 
 - [ERC20 Permit Standard (EIP-2612)](https://eips.ethereum.org/EIPS/eip-2612)
-- [Kaia Ethers Extension](https://github.com/kaiachain/ethers-ext)
+- [Kaia Ethers Extension](https://github.com/kaiachain/kaia-sdk/tree/dev/ethers-ext)
 
 

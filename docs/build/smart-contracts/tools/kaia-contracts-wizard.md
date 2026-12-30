@@ -286,7 +286,7 @@ In this section we will go through deploying our generated smart contract code u
 
 ### Getting Started
 
-While getting started with foundry, you must have been exposed to the preliminary way of delaying contracts using [forge create](https://book.getfoundry.sh/reference/forge/forge-create.html). Recently, the Foundry team came up with a more user friendly way of declaratively deploying contracts using Solidity called [Solidity Scripting](https://book.getfoundry.sh/tutorials/solidity-scripting#solidity-scripting) i.e writing deployment scripts in solidity instead of JavaScript.  
+While getting started with foundry, you must have been exposed to the preliminary way of delaying contracts using [forge create](https://getfoundry.sh/reference/forge/create). Recently, the Foundry team came up with a more user friendly way of declaratively deploying contracts using Solidity called [Solidity Scripting](https://book.getfoundry.sh/tutorials/solidity-scripting#solidity-scripting) i.e writing deployment scripts in solidity instead of JavaScript.  
 
 In this section, we will deploy our contract using solidity scripting in Foundry. 
 
@@ -438,7 +438,7 @@ If the command was successful for each command, your terminal should look like t
 
 ![](/img/build/tools/deploy-kcw-contracts.png)
 
-Refer to this [guide](https://book.getfoundry.sh/reference/forge/forge-script), to learn more about the script command. 
+Refer to this [guide](https://getfoundry.sh/reference/forge/script), to learn more about the script command. 
 
 ## Conclusion 
 

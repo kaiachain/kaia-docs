@@ -4,7 +4,7 @@ Finschia users can swap their FNSA tokens on Finshia network to KAIA tokens on K
 
 You can access and use Kaiabridge in our [online toolkit](https://toolkit.kaia.io/kaiaBridge).
 
-You can find the contract source codes in [GitHub kaiachain/kaia repository](https://github.com/kaiachain/kaia/tree/dev/contracts/contracts/system_contracts/kaiabridge) and deployed addresses in the [contract addresses](https://docs.kaia.io/references/contract-addresses/) page.
+You can find the contract source codes in [GitHub kaiachain/kaia-system-contracts repository](https://github.com/kaiachain/kaia-system-contracts/tree/main/contracts-v1.0/contracts/kaiabridge) and deployed addresses in the [contract addresses](https://docs.kaia.io/references/contract-addresses/) page.
 
 # User Guide for Kaiabridge
 

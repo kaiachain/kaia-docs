@@ -5,7 +5,7 @@ This guide explains how to setup analytics tool to collect the diagnostics data.
 ## 1. Prepare the analytics tool
 Download the next script:
 ```bash
-curl -O https://raw.githubusercontent.com/kaiachain/kaiaspray/main/analyze.sh
+curl -O https://raw.githubusercontent.com/kaiachain/kaiaspray/main/analytics-tool/analyze.sh
 ```
 Make it executable:
 ```bash
