@@ -86,7 +86,7 @@ If you are new to Kaia or setting up your Kaia Wallet for the first time, we rec
 
 #### 3.2. Recipe: Securely Managing Accounts in a Foundry Project
 
-With [Foundry](https://book.getfoundry.sh), you can import encrypted wallets through the [cast wallet](https://getfoundry.sh/cast/reference/cast-wallet-import) CLI. While encrypting other values such as RPC URLs is not currently available, combining encrypted keys with environment variables still provides a secure setup. 
+With [Foundry](https://book.getfoundry.sh), you can import encrypted wallets through the [cast wallet](https://getfoundry.sh/reference/cast/wallet/import) CLI. While encrypting other values such as RPC URLs is not currently available, combining encrypted keys with environment variables still provides a secure setup. 
 
 ##### Step 1: Install and Initialize Foundry
 

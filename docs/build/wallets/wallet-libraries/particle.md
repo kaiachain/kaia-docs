@@ -10,7 +10,7 @@ sidebar_label: Particle Network
 
 [Particle Network](https://particle.network) provides Wallet Abstraction services to simplify user onboarding.
 
-The [Particle Connect SDK](https://developers.particle.network/api-reference/connect/desktop/web) supports EVM-compatible chains, including Kaia and its testnet. It allows for 2-click onboarding with [social and Web3 login options](https://developers.particle.network/api-reference/connect/desktop/web#wallet-connectors), all within a single modal.
+The [Particle Connect SDK](https://developers.particle.network/social-logins/connect/desktop/web) supports EVM-compatible chains, including Kaia and its testnet. It allows for 2-click onboarding with [social and Web3 login options](https://developers.particle.network/social-logins/connect/desktop/web#wallet-connectors), all within a single modal.
 
 With Particle Network, developers on Kaia can embed social logins for the Kaia Mainnet and testnet, allowing users to generate and use a wallet within your application using only their Google, email, X, etc.
 
@@ -120,7 +120,7 @@ export const ParticleConnectkit = ({ children }: React.PropsWithChildren) => {
 };
 ```
 
-Virtually every property of this component can be configured, from the different login types you support to the visual appearance of the modal; to explore these various options, head over to [Particle's documentation](https://developers.particle.network/api-reference/connect/desktop/web#configuration).
+Virtually every property of this component can be configured, from the different login types you support to the visual appearance of the modal; to explore these various options, head over to [Particle's documentation](https://developers.particle.network/social-logins/connect/desktop/web#configuration).
 
 ## Integrate Particle Connect into Your App
 
@@ -262,7 +262,7 @@ const { disconnect } = useDisconnect();
 
 ### Getting User Info
 
-When a user connects via social accounts, you can use the `useParticleAuth()` hook to access `userinfo`, which includes details about their connection method, account creation date, name, emails, and other [relevant information from Particle Auth](https://developers.particle.network/api-reference/connect/desktop/web#fetch-user-information-with-particle-auth).
+When a user connects via social accounts, you can use the `useParticleAuth()` hook to access `userinfo`, which includes details about their connection method, account creation date, name, emails, and other [relevant information from Particle Auth](https://developers.particle.network/social-logins/connect/desktop/web#fetch-user-information-with-particle-auth).
 
 ```js
 import { useAccount, useParticleAuth, useWallets } from '@particle-network/connectkit';
@@ -327,6 +327,6 @@ const executeTransaction = async () => {
 
 ## Next Steps
 
-You can find a complete list of hooks available on the [Particle Connect docs](https://developers.particle.network/api-reference/connect/desktop/web#key-react-hooks-for-particle-connect).
+You can find a complete list of hooks available on the [Particle Connect docs](https://developers.particle.network/social-logins/connect/desktop/web#key-react-hooks-for-particle-connect).
 
 For additional guides regarding Particle Network (Particle Connect, Particle Auth, and other SDKs), please refer to the [Particle Network docs](https://developers.particle.network) and the [Particle Network GitHub account](https://github.com/Particle-Network). Additionally, you may want to visit the [Particle Network blog](https://blog.particle.network) for additional information on Particle Network's services, upcoming releases, and tech stack.

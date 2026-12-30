@@ -8,10 +8,10 @@ Foundry is a smart contract development framework written in Rust that enables d
 
 Foundry consists of four main CLI tools that allow for fast and modular smart contract development, namely:
 
-* [Forge](https://github.com/foundry-rs/foundry/tree/master/forge):  You can deploy, test, and compile smart contracts using Forge.
-* [Cast](https://github.com/foundry-rs/foundry/tree/master/cast): Cast has made it simple to interact with EVM smart contracts. This includes obtaining chain data, sending transactions, and other things.
-* [Anvil](https://github.com/foundry-rs/foundry/tree/master/anvil): Do you need to spin up a local node? Anvil is a local node environment offered by Foundry.
-* [Chisel](https://github.com/foundry-rs/foundry/blob/master/chisel): Fast, useful, and verbose solidity REPL.
+* [Forge](https://github.com/foundry-rs/foundry/tree/master/crates/forge):  You can deploy, test, and compile smart contracts using Forge.
+* [Cast](https://github.com/foundry-rs/foundry/tree/master/crates/cast): Cast has made it simple to interact with EVM smart contracts. This includes obtaining chain data, sending transactions, and other things.
+* [Anvil](https://github.com/foundry-rs/foundry/tree/master/crates/anvil): Do you need to spin up a local node? Anvil is a local node environment offered by Foundry.
+* [Chisel](https://github.com/foundry-rs/foundry/tree/master/crates/chisel): Fast, useful, and verbose solidity REPL.
 
 In this guide, you will:
 
@@ -81,7 +81,7 @@ Add the following lines to the end of the file:
 [rpc_endpoints]
 kairos = "${KAIROS_RPC_URL}"
 ```
-This creates a [RPC alias](https://book.getfoundry.sh/cheatcodes/rpc.html) for Kaia Kairos Testnet. 
+This creates a [RPC alias](https://getfoundry.sh/reference/cheatcodes/rpc) for Kaia Kairos Testnet. 
 
 ## Importing Account
 
@@ -198,7 +198,7 @@ Enter keystore password: <KEYSTORE_PASSWORD>
 ```
 
 :::note
-For any deployment beyond basic testnet usage in a development environment, it is highly recommended to use a [hardware wallet or a password-protected keystore](https://book.getfoundry.sh/guides/best-practices.html#private-key-management) for enhanced security.
+For any deployment beyond basic testnet usage in a development environment, it is highly recommended to use a [hardware wallet or a password-protected keystore](https://getfoundry.sh/best-practices#key-management) for enhanced security.
 :::
 
 ![](/img/build/get-started/forge-create-deploy.png)
@@ -225,9 +225,9 @@ forge script --chain 1001 script/Counter.s.sol:CounterScript --rpc-url $KAIROS_R
 
 ## Interacting with the contract 
 
-After successfully deploying your smart contract, the next step is typically to interact with it by calling and executing its functions. Let's get straight into interacting with the deployed contracts on Kaia Kairos Network using [Cast](https://book.getfoundry.sh/reference/cast/cast-send.html).  
+After successfully deploying your smart contract, the next step is typically to interact with it by calling and executing its functions. Let's get straight into interacting with the deployed contracts on Kaia Kairos Network using [Cast](https://getfoundry.sh/reference/cast/send).  
 
-In this section, you will learn how to use the [cast call](https://book.getfoundry.sh/reference/cast/cast-call) to execute the `read-only` function and [cast send](https://book.getfoundry.sh/reference/cast/cast-send) to execute `write` functions.
+In this section, you will learn how to use the [cast call](https://getfoundry.sh/reference/cast/call) to execute the `read-only` function and [cast send](https://getfoundry.sh/reference/cast/send) to execute `write` functions.
 
 **A. cast call**
 

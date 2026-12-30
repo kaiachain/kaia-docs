@@ -10,7 +10,7 @@ By utilizing platforms like Team Finance for team token locks, crypto projects c
 ## Getting Started
 In this tutorial, you will learn how to lock liquidity using Team Finance. Let's get started!
 
-1. Navigate to Team Finance [Team token locks](https://team.finance/team-token-locks) and click on **"Create team token lock"**.
+1. Navigate to Team Finance [Team token locks](https://app.team.finance/team-token-locks) and click on **"Create team token lock"**.
 
 ![](/img/build/tools/token-management/team-token-locks/ttl-step-1.jpeg)
 

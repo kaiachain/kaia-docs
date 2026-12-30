@@ -8,7 +8,7 @@ sidebar_label: Reown
 
 ## Introduction
 
-[Reown](https://docs.reown.com/overview) (formerly WalletConnect) is a UX-focused technology company that provides toolkits and infrastructure for building onchain applications and wallets.
+[Reown](https://docs.reown.com/) (formerly WalletConnect) is a UX-focused technology company that provides toolkits and infrastructure for building onchain applications and wallets.
 
 Reown offers two major products:
 - [AppKit](https://docs.reown.com/appkit/overview) - designed for Web3 applications that want to integrate wallet connections and other Web3 functionality across both EVM and non-EVM chains.
@@ -174,7 +174,7 @@ export default async function RootLayout({
 
 ## Create the UI for your app
 
-For our app to have the UI with which your users can interact, you need to set a simple UI and configure the modal. Since we have already set up AppKit, you can use `<appkit-button>` which will serve as a "Connect Wallet" button or you can build your own custom button using the [hooks](https://docs.walletconnect.com/appkit/next/core/hooks) that AppKit provides.
+For our app to have the UI with which your users can interact, you need to set a simple UI and configure the modal. Since we have already set up AppKit, you can use `<appkit-button>` which will serve as a "Connect Wallet" button or you can build your own custom button using the [hooks](https://docs.reown.com/appkit/next/core/hooks) that AppKit provides.
 
 Open the **app/page.tsx** file and remove the existing boilerplate code, and then replace it with the code snippet given below.
 
@@ -223,4 +223,4 @@ npm run dev
 
 ## Next Steps
 
-You have now learned how to create a simple app using AppKit that allows users to connect their wallet and interact with the Kaia network.For more in-depth guides on Reown, please refer to the [Reown Docs](https://docs.reown.com/overview) and [Reown AppKit Github Examples](https://github.com/reown-com/appkit-web-examples).
+You have now learned how to create a simple app using AppKit that allows users to connect their wallet and interact with the Kaia network.For more in-depth guides on Reown, please refer to the [Reown Docs](https://docs.reown.com/) and [Reown AppKit Github Examples](https://github.com/reown-com/appkit-web-examples).

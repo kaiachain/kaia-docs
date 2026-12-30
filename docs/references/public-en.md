@@ -198,7 +198,7 @@ Tatum is the fastest way to build, test and run blockchain apps. We offer the mo
 
 BlockPI Network aims to provide high-quality, robust, and efficient RPC service. To avoid the single-point failure and limitation of scalability, the network is designed to be a distributed structure with expandable RPC nodes.
 
-BlockPI provides free public endpoints to the Kaia community and advanced features to paid users.  BlockPI designed two paid packages, and support Pay As You Go to fulfill flexible user needs. You can check the pricing details for each package (https://docs.blockpi.io/documentations/pricing) and the individual method cost for Kaia  (https://docs.blockpi.io/documentations/request-unit-ru)
+BlockPI provides free public endpoints to the Kaia community and advanced features to paid users.  BlockPI designed two paid packages, and support Pay As You Go to fulfill flexible user needs. You can check the pricing details for each package (https://blockpi.io/pricing) and the individual method cost for Kaia  (https://docs.blockpi.io/pricing/request-unit-ru)
 
 #### Features
 
@@ -211,7 +211,7 @@ BlockPI provides free public endpoints to the Kaia community and advanced featur
 #### References
 
 * [Docs](https://docs.blockpi.io/)
-* [Subscription](https://dashboard.blockpi.io/wallet/overview)
+* [Subscription](https://dashboard.blockpi.io/)
 * [Website](https://blockpi.io/)
 
 ### NodeReal
@@ -270,7 +270,7 @@ GetBlock provides fast, reliable API access to full RPC nodes for over 50 major 
 #### References
 
 * [Website](https://getblock.io/)
-* [Docs](https://getblock.io/docs/getblock-explorer/get-started/)
+* [Docs](https://docs.getblock.io/)
 
 ### QuickNode
 

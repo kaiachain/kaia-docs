@@ -2,7 +2,7 @@
 
 ## Introduction
 
-[Reown](https://docs.reown.com/overview) empowers builders to create secure, user-friendly and insight-rich wallet and app UX. Providing all the tools to launch faster and scale smarter. With **Reown AppKit on Unity**, you can easily connect the onchain ecosystem to your game, enabling smooth wallet interactions that feel natural to players.
+[Reown](https://docs.reown.com/) empowers builders to create secure, user-friendly and insight-rich wallet and app UX. Providing all the tools to launch faster and scale smarter. With **Reown AppKit on Unity**, you can easily connect the onchain ecosystem to your game, enabling smooth wallet interactions that feel natural to players.
 
 In this tutorial, you’ll learn how to integrate the Reown AppKit into a Kaia-based Unity game, step by step, so your players can interact with Web3 directly inside your gameplay.
 
